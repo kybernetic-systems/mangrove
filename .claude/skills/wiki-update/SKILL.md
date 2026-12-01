@@ -33,7 +33,7 @@ Record this in the project's wiki:
    - When superseding, replace the old record's entries with the new record.
    - If no index fits, propose a new index to the user and list it in its parent index.
    - If an index grows past 30 entries, propose splitting it.
-6. **Check the pages that link here.** When you change what a page says, run `node wiki/tools/src/cli.ts backlinks <page>` and check that the pages linking to it are still accurate. Propose any changes they need.
+6. **Check the pages that link here.** When you change what a page says, run `vpr wiki backlinks <page>` and check that the pages linking to it are still accurate. Propose any changes they need.
 7. **Run the `wiki-lint` skill**, and fix what it reports in the pages you changed.
 
 ## When you're done

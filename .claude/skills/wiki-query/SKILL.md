@@ -19,7 +19,7 @@ You can't see the conversation that asked the question, so rely only on the ques
 2. Start at the root index, `wiki/pages/index.md`, which lists the top-level indexes. Each index entry repeats the page's description, so choose from the entries. Follow only the indexes whose topic is relevant.
 3. Read the lead paragraph of each candidate page first, and read on only when the page is relevant.
 4. If the indexes don't lead you to an answer, search `wiki/pages/` for the question's key terms, including the `aliases` in front matter.
-5. To find related pages, list a page's backlinks with `node wiki/tools/src/cli.ts backlinks <page>`. If the tool's dependencies aren't installed, search for `](<page>` instead.
+5. To find related pages, list a page's backlinks with `vpr wiki backlinks <page>`. If the tool's dependencies aren't installed, search for `](<page>` instead.
 6. If a record's front matter has `superseded_by`, follow it and rely on the newest record instead. Mention the older record only when its history matters to the question.
 7. If the question is about how something changed over time, use git history as `wiki/CLAUDE.md` describes.
 

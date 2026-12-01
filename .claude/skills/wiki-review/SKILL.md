@@ -18,7 +18,7 @@ Scope: $ARGUMENTS
 
 The wiki is `wiki/pages/` and `wiki/media/`, and every finding is about a page there. Read other files in the repository only to verify what a wiki page says about them.
 
-For each page in scope, also read its neighbours: the pages it links to, and the pages that link to it, listed by `node wiki/tools/src/cli.ts backlinks <page>`. Problems often show up between a page and its neighbours.
+For each page in scope, also read its neighbours: the pages it links to, and the pages that link to it, listed by `vpr wiki backlinks <page>`. Problems often show up between a page and its neighbours.
 
 Read `wiki/CLAUDE.md` first, for the conventions.
 

@@ -1,5 +1,18 @@
 # Mangrove
 
+## Development
+
+Mangrove is a Tauri app. The front end in `src/` uses React and TanStack Router, the Rust crate is in `src-tauri/`, and Vite+ is the toolchain.
+
+- `vp install` installs the dependencies.
+- `vp check` formats, lints and type-checks the TypeScript; `vp check --fix` fixes what it can.
+- `vp test` runs the TypeScript tests.
+- `vpx tauri dev` runs the app.
+- In `src-tauri/`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` check the Rust.
+- `vpr wiki lint` checks the wiki.
+
+CI runs these checks on every pull request, and all of them must pass. Run the ones that cover your change before you commit.
+
 ## Wiki
 
 This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and its root index is `wiki/pages/index.md`.

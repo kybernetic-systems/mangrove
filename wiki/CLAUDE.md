@@ -129,10 +129,10 @@ The wiki is in git, so every page's history is already recorded. When you need t
 
 ## Tools
 
-Install the dependencies once with `pnpm --dir wiki/tools install`. Then, from the repository root:
+The tool is part of the root package, so `vp install` at the repository root installs its dependencies. Then, from the repository root:
 
-- `node wiki/tools/src/cli.ts lint` checks these conventions. Errors fail CI. Warnings point at things worth a look. By default it compares against `origin/main` to check that merged records and page names stay as they were. Use `--base <ref>` to compare against another ref.
-- `node wiki/tools/src/cli.ts backlinks <page>` lists the pages that link to a page.
+- `vpr wiki lint` checks these conventions. Errors fail CI. Warnings point at things worth a look. By default it compares against `origin/main` to check that merged records and page names stay as they were. Use `--base <ref>` to compare against another ref.
+- `vpr wiki backlinks <page>` lists the pages that link to a page.
 
 ## Skills
 
