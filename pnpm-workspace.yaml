@@ -7,3 +7,9 @@ overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
 minimumReleaseAge: 10080
+skills:
+  dirs:
+    - .claude/skills
+permissions:
+  "@tanstack/react-router":
+    skills: [react-router]
