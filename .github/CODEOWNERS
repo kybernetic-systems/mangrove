@@ -1,1 +1,7 @@
 *	@aaditmshah
+
+# Claude owns the docs, the wiki and its own skills. Aadit stays listed, so
+# GitHub still asks him to review the docs that Claude writes.
+*.md	@aaditmshah-claude @aaditmshah
+/wiki/	@aaditmshah-claude @aaditmshah
+/.claude/skills/	@aaditmshah-claude @aaditmshah
