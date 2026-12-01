@@ -1,7 +1,7 @@
 ---
 name: wiki-review
 description: Review the project's wiki for problems a lint tool can't find, such as contradictions, stale or unsourced claims, missing pages and missing cross-references, and proposes changes. Use it when the user asks for a review of the wiki or some of its pages.
-argument-hint: "[pages to review, or \"all\"; defaults to the pages changed on this branch]"
+argument-hint: '[pages to review, or "all"; defaults to the pages changed on this branch]'
 context: fork
 agent: Explore
 ---

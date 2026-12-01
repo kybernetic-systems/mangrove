@@ -1,20 +1,15 @@
 {
-  "include": ["src", "test"],
-  "compilerOptions": {
-    "target": "esnext",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "types": ["node"],
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 		"noEmit": true,
 		"allowImportingTsExtensions": true,
-		"incremental": true,
-		"isolatedModules": true,
-		"resolveJsonModule": true,
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"verbatimModuleSyntax": true,
 		"skipLibCheck": true,
-    // Type Checking
+		/* Type Checking */
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,
 		"exactOptionalPropertyTypes": true,
@@ -23,8 +18,8 @@
 		"noImplicitReturns": true,
 		"noPropertyAccessFromIndexSignature": true,
 		"noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-		"strict": true,
-  }
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"strict": true
+	}
 }

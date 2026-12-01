@@ -30,9 +30,9 @@ Every page type is one of three kinds:
 
 Page types are added as they're needed, in the same pull request as the first page of the new type. For example, the first paper we cite adds a `paper` type of the source kind. Each type has a kind and, optionally, the `##` sections every page of that type must have. The lint tool reads this table.
 
-| Type | Kind | Purpose | Sections |
-|---|---|---|---|
-| `index` | description | Lists the child indexes or pages for one topic. | |
+| Type    | Kind        | Purpose                                         | Sections |
+| ------- | ----------- | ----------------------------------------------- | -------- |
+| `index` | description | Lists the child indexes or pages for one topic. |          |
 
 ## Page structure
 
