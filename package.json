@@ -10,7 +10,6 @@
 		"@tanstack/react-router": "^1.170.46",
 		"@tanstack/react-router-devtools": "^1.167.4",
 		"@tauri-apps/api": "^2.12.5",
-		"@tauri-apps/plugin-opener": "^2.7.3",
 		"github-slugger": "^2.0.0",
 		"mdast-util-from-markdown": "^2.1.0",
 		"mdast-util-frontmatter": "^2.0.1",
