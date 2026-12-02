@@ -27,3 +27,11 @@ This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and
 - **Project knowledge** goes in the wiki: decisions and their reasons, research, and how things work.
 - **Project management** goes in GitHub: plans, status and discussion of work belong in issues, the project board and pull requests. Look there for context on current work.
 - **Your private auto-memory** keeps only the user's personal working preferences.
+
+## Writing instructions for agents
+
+These rules apply to everything an agent reads as instructions: `CLAUDE.md` files, skills, and the output of tools such as the wiki lint.
+
+- **State the behaviour you want.** Naming a behaviour primes a model toward it, even when the instruction forbids it. This is the pink elephant paradox. Rewrite a prohibition as the behaviour you want: "Never push to `main`" becomes "Push to a branch and open a pull request".
+- **Leave a rule out when another rule already implies it.**
+- **Describing what to look for is fine.** Review checklists and diagnostics name problems, such as "citations that don't support the claim" or "no index lists this page".
