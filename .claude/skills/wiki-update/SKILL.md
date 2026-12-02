@@ -18,18 +18,23 @@ Record this in the project's wiki:
 1. **Look for existing pages on the topic.** Follow the relevant indexes from `wiki/pages/index.md`, and search `wiki/pages/` for key terms and aliases. When a page on the topic exists, extend it:
    - If the page is a description or a source, edit it.
    - If the page is a record, supersede it with a new record.
-2. **Choose a page type** from the table in `wiki/CLAUDE.md`. If none fits, propose a new type to the user, with its name, its kind (record, description or source) and any required sections. Wait for their agreement, then add it to the table in the same change.
+2. **Choose a page type** from the table in `wiki/CLAUDE.md`.
+   - For documentation, use the Diátaxis compass in `wiki/CLAUDE.md`: does the content inform action or cognition, and does it serve study or work? That gives a tutorial, a how-to guide, a reference or an explanation.
+   - When something was decided, write a decision record for the choice, and cite it from the explanations that describe the result.
+   - When content needs two types, write two pages and link them.
+   - If no type fits, propose a new type to the user, with its name, its kind (record, description or source) and any required sections. Wait for their agreement, then add it to the table in the same change.
 3. **Write the page:**
    - Front matter with a `description` of at most 100 characters, plus `aliases` if people might search for other names.
    - A `# Title`, then a lead paragraph that answers the page's main question first.
    - The sections its type requires.
    - Citations: on description and source pages, every claim gets a footnote citing a wiki page, a source page, a repository file, an issue, a pull request, a commit, or a web page with the date you read it. If a fact comes from a paper, book or other external source without a source page, create one.
-   - Records link to their context, such as the issue, the pull request, or the research behind them.
+   - Records link to their context, such as the issue, the pull request, or the research behind them. Their front matter has the `date` of the decision and the names of its `deciders`; ask the user for either when the conversation doesn't say.
    - Media go in `wiki/media/`, named after their content, with alt text.
    - An optional, short `## See also` list of related pages the body doesn't already link to.
 4. **When superseding a record**, set `supersedes` on the new record, and add `superseded_by` to the old record's front matter as its one change.
 5. **Update the indexes.**
    - List the page in every relevant index, as `- [Title](page.md) — description`, with the description repeated word for word. The root index lists only indexes, so pages go in its child indexes.
+   - Group pages by how they relate, such as an explanation and the decisions it cites.
    - When superseding, replace the old record's entries with the new record.
    - If no index fits, propose a new index to the user and list it in its parent index.
    - If an index grows past 30 entries, propose splitting it.
