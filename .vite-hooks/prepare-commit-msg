@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+
+# Offers the gitmoji picker for a plain `git commit` in a terminal.
+
+# Git passes the message's source as $2. It's empty for a plain commit, and
+# "message", "template", "merge", "squash" or "commit" when a message already
+# exists, as with -m, -F, merges and amends. Those keep their message.
+[ -z "${2-}" ] || exit 0
+
+# The picker needs a terminal. A failed redirection makes the shell exit, so
+# probe for one in a subshell first.
+( exec < /dev/tty ) 2>/dev/null || exit 0
+
+exec < /dev/tty
+gitmoji --hook "$1" || true

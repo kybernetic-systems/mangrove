@@ -10,6 +10,7 @@ Mangrove is a Tauri app. The front end in `src/` uses React and TanStack Router,
 - `vpx tauri dev` runs the app.
 - In `src-tauri/`, `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` check the Rust.
 - `vpr wiki lint` checks the wiki.
+- `vp hooks enable` turns on the gitmoji picker for `git commit` in this clone, and `vp hooks disable` turns it off.
 
 CI runs these checks on every pull request, and all of them must pass. Run the ones that cover your change before you commit.
 
