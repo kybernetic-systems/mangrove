@@ -45,7 +45,7 @@ Add a type when a real need for it arises, rather than in case one might. A new 
 
 ### Documentation types
 
-The wiki follows the [Diátaxis](https://diataxis.fr/) framework. Choose a page's type with two questions. Does the content inform action or cognition? Does it serve the reader's acquisition of a skill, while studying, or its application, while working?
+The wiki follows the [Diátaxis](https://diataxis.fr/) framework, which [Diátaxis](pages/explanation-diataxis.md) explains. Choose a page's type with two questions. Does the content inform action or cognition? Does it serve the reader's acquisition of a skill, while studying, or its application, while working?
 
 |               | Acquisition (study) | Application (work) |
 | ------------- | ------------------- | ------------------ |

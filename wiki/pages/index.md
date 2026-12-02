@@ -8,4 +8,4 @@ The project's documentation: what we decided and why, what we researched, and ho
 
 ## Indexes
 
-_None yet._
+- [The wiki](index-wiki.md) — How this wiki is organised, and the framework it follows
