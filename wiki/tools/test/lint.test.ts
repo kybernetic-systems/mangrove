@@ -160,6 +160,22 @@ describe("lint", () => {
 				["url is required on source pages", "authors must be a list of names"],
 			);
 		});
+
+		it("accepts a source page with a url, authors and a year", () => {
+			const issues = lintWith({
+				[TOPICS]: index("Topics", undefined, [
+					"- [Alpha](concept-alpha.md) — The first concept",
+					"- [Paper](paper-knuth.md) — A paper",
+				]),
+				"wiki/pages/paper-knuth.md": page(
+					"A paper",
+					"Paper",
+					"",
+					"url: https://example.com/paper\nauthors:\n  - Knuth\nyear: 1984\n",
+				),
+			});
+			assert.deepEqual(summary(issues), []);
+		});
 	});
 
 	describe("structure", () => {

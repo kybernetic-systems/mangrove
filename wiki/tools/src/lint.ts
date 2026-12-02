@@ -418,7 +418,7 @@ function checkFrontmatter(page: Page, report: Report): void {
 	}
 	if (kind === Kind.source) {
 		const url = "url" in data && data.url;
-		if (url !== "string" || url.trim() === "") {
+		if (typeof url !== "string" || url.trim() === "") {
 			report("error", "frontmatter", file, 1, "url is required on source pages");
 		}
 		if ("authors" in data && !isStringList(data["authors"])) {
