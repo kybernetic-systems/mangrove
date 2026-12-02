@@ -6,7 +6,7 @@ aliases:
 
 # Diátaxis
 
-[Diátaxis](https://diataxis.fr/) is a framework for writing documentation, created by Daniele Procida.[^colophon] It holds that documentation answers four different needs, and so comes in four kinds: tutorials, how-to guides, reference and explanation. Each kind has its own purpose and is written in its own way.[^start] This wiki uses the four kinds as page types.[^conventions]
+[Diátaxis](https://diataxis.fr/) is a framework for writing documentation, created by Daniele Procida.[^colophon] It holds that documentation answers four different needs, and so comes in four kinds: tutorials, how-to guides, reference and explanation. Each kind has its own purpose and is written in its own way.[^start] This wiki uses the four kinds as page types.[^decision][^conventions]
 
 ## The four kinds
 
@@ -96,6 +96,8 @@ Diátaxis can't supply functional quality, but it exposes where it's missing. Fo
 [^colophon]: [Colophon](https://diataxis.fr/colophon/), Diátaxis, read 2026-12-02.
 
 [^start]: [Start here: Diátaxis in five minutes](https://diataxis.fr/start-here/), Diátaxis, read 2026-12-02.
+
+[^decision]: [Use Diátaxis page types and decision records](decision-diataxis-page-types.md)
 
 [^conventions]: [Wiki conventions](../CLAUDE.md#documentation-types)
 
