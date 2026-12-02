@@ -16,6 +16,9 @@ function lintWith(overrides: Record<string, string>, base?: string): Issue[] {
 	return fixture.lint(base);
 }
 
+/** The front matter every record needs. */
+const RECORD = "date: 2026-01-01\ndeciders:\n  - Ada Lovelace\n";
+
 const decisions = (
 	oldExtra: string,
 	newExtra: string,
@@ -25,8 +28,8 @@ const decisions = (
 		"- [Alpha](concept-alpha.md) — The first concept",
 		`- [Decision](${listed}) — ${listed === "decision-new.md" ? "New" : "Old"}`,
 	]),
-	"wiki/pages/decision-old.md": page("Old", "Old", "## Decision\n\nOld.\n", oldExtra),
-	"wiki/pages/decision-new.md": page("New", "New", "## Decision\n\nNew.\n", newExtra),
+	"wiki/pages/decision-old.md": page("Old", "Old", "## Decision\n\nOld.\n", RECORD + oldExtra),
+	"wiki/pages/decision-new.md": page("New", "New", "## Decision\n\nNew.\n", RECORD + newExtra),
 });
 
 describe("lint", () => {
@@ -141,10 +144,10 @@ describe("lint", () => {
 					"The first concept",
 					"Alpha",
 					"",
-					"status: draft\nsupersedes: concept-beta.md\n",
+					`status: draft\nsupersedes: concept-beta.md\n${RECORD}`,
 				),
 			});
-			assert.equal(find(issues, "frontmatter", ALPHA).length, 2);
+			assert.equal(find(issues, "frontmatter", ALPHA).length, 4);
 		});
 
 		it("requires a url on source pages", () => {
@@ -159,6 +162,29 @@ describe("lint", () => {
 				find(issues, "frontmatter", "wiki/pages/paper-knuth.md").map((issue) => issue.message),
 				["url is required on source pages", "authors must be a list of names"],
 			);
+		});
+
+		it("requires a real date and a list of deciders on records", () => {
+			const file = "wiki/pages/decision-new.md";
+			const messages = (frontmatter: string): string[] =>
+				find(
+					lintWith({
+						...decisions("", ""),
+						[file]: page("New", "New", "## Decision\n\nNew.\n", frontmatter),
+					}),
+					"frontmatter",
+					file,
+				).map((issue) => issue.message);
+			assert.deepEqual(messages(RECORD), []);
+			assert.equal(messages("").length, 2);
+			for (const date of ["2026-02-30", "26-01-01", "January 2026"]) {
+				const [message] = messages(`date: ${date}\ndeciders:\n  - Ada Lovelace\n`);
+				assert.match(message!, /^date/);
+			}
+			for (const deciders of ["[]", "Ada Lovelace", "\n  - ''"]) {
+				const [message] = messages(`date: 2026-01-01\ndeciders: ${deciders}\n`);
+				assert.match(message!, /^deciders/);
+			}
 		});
 
 		it("accepts a source page with a url, authors and a year", () => {
@@ -327,18 +353,23 @@ describe("lint", () => {
 					"Old",
 					"Old",
 					"## Decision\n\nOld.\n",
-					"superseded_by: decision-new.md\n",
+					`${RECORD}superseded_by: decision-new.md\n`,
 				),
 			});
 			assert.deepEqual(find(fixture.lint("base"), "immutable", "wiki/pages/decision-old.md"), []);
 
 			fixture.write({
-				"wiki/pages/decision-old.md": page("Old", "Old", "## Decision\n\nChanged.\n"),
+				"wiki/pages/decision-old.md": page("Old", "Old", "## Decision\n\nChanged.\n", RECORD),
 			});
 			assert.equal(find(fixture.lint("base"), "immutable", "wiki/pages/decision-old.md").length, 1);
 
 			fixture.write({
-				"wiki/pages/decision-old.md": page("Changed description", "Old", "## Decision\n\nOld.\n"),
+				"wiki/pages/decision-old.md": page(
+					"Changed description",
+					"Old",
+					"## Decision\n\nOld.\n",
+					RECORD,
+				),
 			});
 			assert.equal(find(fixture.lint("base"), "immutable", "wiki/pages/decision-old.md").length, 1);
 		});

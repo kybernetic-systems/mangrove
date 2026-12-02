@@ -47,7 +47,7 @@ Every page follows this order:
 
 ## Front matter
 
-Front matter holds only what can't be derived. The type comes from the file name, the title from the heading, and dates and authors from git history.
+Front matter holds only what can't be derived. The type comes from the file name, the title from the heading, and the dates and authors of each change from git history.
 
 ```yaml
 ---
@@ -59,8 +59,14 @@ aliases:
 
 - `description` (required): a short description of the page, in 100 characters or fewer. Index entries repeat it word for word.
 - `aliases` (optional): other names and abbreviations people might search for.
-- `supersedes` (records only): the file name of the record this one replaces.
-- `superseded_by` (records only): the file name of the record that replaces this one.
+- For record kinds only:
+  - `date` (required): the day the decision was made, as `YYYY-MM-DD`.
+  - `deciders` (required): a list of the names of the people who made it.
+  - `supersedes` (optional): the file name of the record this one replaces.
+  - `superseded_by` (optional): the file name of the record that replaces this one.
+
+  Git can't supply the date or the deciders: a record is often written after the decision, and committed by someone other than the people who made it.
+
 - For source kinds only:
   - `url` (required): where to find the source, such as a DOI link.
   - `authors` (optional): a list of the authors' names.

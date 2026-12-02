@@ -374,7 +374,9 @@ function checkFrontmatter(page: Page, report: Report): void {
 	}
 	const kind = page.type?.kind;
 	const allowed = new Set(["description", "aliases"]);
-	if (kind === Kind.record) ["supersedes", "superseded_by"].forEach((key) => allowed.add(key));
+	if (kind === Kind.record) {
+		["date", "deciders", "supersedes", "superseded_by"].forEach((key) => allowed.add(key));
+	}
 	if (kind === Kind.source) ["url", "authors", "year"].forEach((key) => allowed.add(key));
 	const data = page.frontmatter;
 	for (const key of Object.keys(data)) {
@@ -416,6 +418,28 @@ function checkFrontmatter(page: Page, report: Report): void {
 			);
 		}
 	}
+	if (kind === Kind.record) {
+		const date = "date" in data && data.date;
+		if (typeof date !== "string" || !isCalendarDate(date)) {
+			report(
+				"error",
+				"frontmatter",
+				file,
+				1,
+				"date is required on records, as the day of the decision in YYYY-MM-DD form",
+			);
+		}
+		const deciders = "deciders" in data && data.deciders;
+		if (!isStringList(deciders) || deciders.length === 0) {
+			report(
+				"error",
+				"frontmatter",
+				file,
+				1,
+				"deciders is required on records, as a list of the names of the people who decided",
+			);
+		}
+	}
 	if (kind === Kind.source) {
 		const url = "url" in data && data.url;
 		if (typeof url !== "string" || url.trim() === "") {
@@ -430,7 +454,14 @@ function checkFrontmatter(page: Page, report: Report): void {
 	}
 }
 
-function isStringList(value: unknown): boolean {
+/** Checks for a real day in YYYY-MM-DD form, so 2026-02-30 fails. */
+function isCalendarDate(value: string): boolean {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+	const date = new Date(`${value}T00:00:00Z`);
+	return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+function isStringList(value: unknown): value is string[] {
 	return (
 		Array.isArray(value) && value.every((item) => typeof item === "string" && item.trim() !== "")
 	);
