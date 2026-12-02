@@ -117,6 +117,21 @@ These are the only fields, so the schema stays the same across pages.
 - Links to headings, such as `example-some-topic.md#some-heading`, are fine.
 - Images live in `wiki/media/` and always have alt text: `![Review flow](../media/review-flow.svg)`. Prefer text formats you can diff, such as Mermaid diagrams or SVG, to binary images.
 
+## Media from outside the project
+
+Media made outside the project, such as a diagram from another website, can go in `wiki/media/` when its license allows copying, as Creative Commons licenses do.
+
+- Credit it in a caption under every image that shows it: the title, the author, a link to where it came from, and the license, with a link to the license.
+- Copy it unchanged. When you have to change it, such as by cropping it, say so in the caption, and share the changed version under the license's terms.
+
+For example:
+
+```markdown
+![The Diátaxis map](../media/diataxis-map.png)
+
+_Diátaxis_, by Daniele Procida, from [Start here](https://diataxis.fr/start-here/), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+```
+
 ## Citations
 
 Every claim a description or source page makes about the project, its code, its history or the outside world is backed by a citation. Statements about the wiki itself, such as what an index covers, are their own provenance. Citations are footnotes:
