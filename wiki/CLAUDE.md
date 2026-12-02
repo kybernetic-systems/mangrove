@@ -152,6 +152,8 @@ The hierarchy comes from index pages.
 - Every page is listed by at least one index. A page can be listed by several indexes.
 - When an index grows past 30 entries, split it into child indexes.
 
+An index groups pages by how they relate. Before listing pages together, ask how they're related, and group them when the relationship tells the reader something, such as an explanation and the decisions it cites. A page's type is already in its file name, so `ls wiki/pages/decision-*` lists every decision.
+
 ## Superseding a record
 
 Once a record is merged into `main`, it stays as it was written. Until then, it can be changed in its pull request like any other file. To replace a merged record:
