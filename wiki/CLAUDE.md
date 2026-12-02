@@ -28,11 +28,47 @@ Every page type is one of three kinds:
 
 ## Page types
 
-Page types are added as they're needed, in the same pull request as the first page of the new type. For example, the first paper we cite adds a `paper` type of the source kind. Each type has a kind and, optionally, the `##` sections every page of that type must have. The lint tool reads this table.
+Each type has a kind and, optionally, the `##` sections every page of that type must have. The lint tool reads this table.
 
-| Type    | Kind        | Purpose                                         | Sections |
-| ------- | ----------- | ----------------------------------------------- | -------- |
-| `index` | description | Lists the child indexes or pages for one topic. |          |
+| Type          | Kind        | Purpose                                                                                              | Sections                                         |
+| ------------- | ----------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `index`       | description | Lists the child indexes or pages for one topic.                                                      |                                                  |
+| `tutorial`    | description | "An experience that takes place under the guidance of a tutor." Learning-oriented.                   |                                                  |
+| `howto`       | description | "Directions that guide the reader through a problem or towards a result." Goal-oriented.             |                                                  |
+| `reference`   | description | "Technical descriptions of the machinery and how to operate it." Information-oriented.               |                                                  |
+| `explanation` | description | "A discursive treatment of a subject, that permits reflection." Understanding-oriented.              |                                                  |
+| `decision`    | record      | One choice made at a point in time, with its context, the options considered and their consequences. | `Context`, `Options`, `Decision`, `Consequences` |
+
+The purposes of the four documentation types are quoted from [Diátaxis](https://diataxis.fr/).
+
+Add a type when a real need for it arises, rather than in case one might. A new type doesn't need a page in the same pull request. For example, the first paper we cite adds a `paper` type of the source kind.
+
+### Documentation types
+
+The wiki follows the [Diátaxis](https://diataxis.fr/) framework. Choose a page's type with two questions. Does the content inform action or cognition? Does it serve the reader's acquisition of a skill, while studying, or its application, while working?
+
+|               | Acquisition (study) | Application (work) |
+| ------------- | ------------------- | ------------------ |
+| **Action**    | `tutorial`          | `howto`            |
+| **Cognition** | `explanation`       | `reference`        |
+
+Each page is one type. When a page starts to need another type, such as a how-to guide that stops to explain, split it and link the two pages.
+
+### Decisions and explanations
+
+- **A decision** records one choice, made at a point in time, with the options considered. Once merged, it stays as written: a changed mind is a new decision that supersedes it.
+- **An explanation** describes how things are now and why, and cites the decisions behind them. When things change, edit it.
+
+For example, "Why GitHub Issues over Jira" is a decision, and "How we track work" is an explanation that cites it.
+
+A decision's lead paragraph states the decision in one sentence. Its sections:
+
+- **Context:** the problem and what mattered, linking to the issue or discussion.
+- **Options:** every option seriously considered, including the chosen one, each with its pros and cons.
+- **Decision:** the option chosen, and why.
+- **Consequences:** what follows, good and bad, including follow-up work.
+
+A decision is merged once it's made; the discussion before that happens in the issue or the pull request. A merged decision is in force until `superseded_by` says otherwise.
 
 ## Page structure
 
