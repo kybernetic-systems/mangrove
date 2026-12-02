@@ -6,7 +6,7 @@ Every change to the wiki goes through a reviewed pull request, like code. The li
 
 ## Folders
 
-- `wiki/pages/` holds every page, in one flat folder with no subfolders.
+- `wiki/pages/` holds every page, in one flat folder.
 - `wiki/media/` holds images and other media, in one flat folder. Media files are named after their content, so several pages can use them.
 - `wiki/tools/` holds the lint and backlinks tool.
 
@@ -41,7 +41,7 @@ Each type has a kind and, optionally, the `##` sections every page of that type 
 
 The purposes of the four documentation types are quoted from [Diátaxis](https://diataxis.fr/).
 
-Add a type when a real need for it arises, rather than in case one might. A new type doesn't need a page in the same pull request. For example, the first paper we cite adds a `paper` type of the source kind.
+Add a type when a real need for it arises. A new type doesn't need a page in the same pull request. For example, the first paper we cite adds a `paper` type of the source kind.
 
 ### Documentation types
 
