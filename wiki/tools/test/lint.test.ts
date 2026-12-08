@@ -230,6 +230,28 @@ describe("lint", () => {
 			);
 		});
 
+		it.fails("counts a footnote's link as a body link, not as See also", () => {
+			const cited = lintWith({
+				[ALPHA]: page(
+					"The first concept",
+					"Alpha",
+					"See [root](index.md).[^1]\n\n## See also\n\n- [Topics](index-topics.md)\n\n[^1]: [Root](index.md)\n",
+				),
+			});
+			const repeated = lintWith({
+				[ALPHA]: page(
+					"The first concept",
+					"Alpha",
+					"Claim.[^1]\n\n## See also\n\n- [Root](index.md)\n\n[^1]: [Root](index.md)\n",
+				),
+			});
+			assert.deepEqual(find(cited, "see-also", ALPHA), []);
+			assert.deepEqual(
+				summary(repeated).filter((line) => line.includes("see-also")),
+				[`warning see-also ${ALPHA}:13`],
+			);
+		});
+
 		it("checks footnotes", () => {
 			const issues = lintWith({
 				[ALPHA]: page(

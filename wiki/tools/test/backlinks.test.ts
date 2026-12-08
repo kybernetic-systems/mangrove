@@ -18,3 +18,22 @@ it("lists the pages that link to a page, with their sections", () => {
 		{ from: "index-topics.md", line: 11, section: "Pages" },
 	]);
 });
+
+it.fails("marks a link inside a footnote", () => {
+	using fixture = new Fixture({
+		...validFiles(),
+		"wiki/pages/concept-beta.md": page(
+			"Beta",
+			"Beta",
+			"A claim.[^1]\n\n## See also\n\n- [Root](index.md)\n\n[^1]: [Alpha](concept-alpha.md)\n",
+		),
+	});
+	// Typed loosely until Backlink has a footnote field.
+	const expected: unknown = [
+		{ from: "concept-beta.md", line: 15, section: "See also", footnote: true },
+	];
+	assert.deepEqual<unknown>(
+		backlinks(fixture.wiki(), "concept-alpha.md").filter(({ from }) => from === "concept-beta.md"),
+		expected,
+	);
+});
