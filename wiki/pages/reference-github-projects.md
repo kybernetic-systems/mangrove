@@ -25,7 +25,7 @@ The skill holds a tested query or command for each of these.[^skill]
 
 - **Status** is a single-select field on the project, with one option per status. A value is set by the option's ID, not its name.[^api] Each option's description holds its WIP limit as text, such as "Limit 1." for Development.[^status]
 - **Issue status:** GitHub also has its own issue statuses, in public preview, which the API reads as `status` on an issue. We use the project's Status field instead.[^project-status][^issues]
-- **Position:** the project's items come back in their manual position order, the only order the API offers, and `updateProjectV2ItemPosition` changes it.[^schema] The Kanban view sorts each column by priority, and GitHub doesn't allow dragging items within a column of a sorted view.[^view][^layout] So on the board, items move up or down only through the API.
+- **Position:** the project's items come back in their manual position order, the only order the API offers, and `updateProjectV2ItemPosition` changes it.[^schema] The Kanban view sorts each column by priority.[^view] Within a column, an item can be dragged above or below other items of the same priority, but not past an item of another priority.[^reorder] GitHub's docs say a sorted board can't be reordered at all.[^layout] Position breaks ties between items of the same priority when pulling.[^pull-order]
 - **Priority and the dates** are issue fields of the organization, not fields of the project, so they're set on the issue.[^skill][^issues]
 
 The IDs can be looked up by name in one query, so the skill doesn't store them.[^skill] The items query takes a filter, such as `is:open is:issue`, so a read skips resolved items.[^skill]
@@ -56,6 +56,10 @@ Flow metrics will be computed from these events and each issue's close reason, w
 [^schema]: [GraphQL reference: Projects](https://docs.github.com/en/graphql/reference/projects), read 2026-12-08, and the schema, queried on 2026-12-08.
 
 [^view]: The Mangrove project's Kanban view, queried on 2026-12-08: its `sortByFields` is Priority, ascending.
+
+[^pull-order]: [Pull the highest-priority unblocked item](decision-pull-order.md)
+
+[^reorder]: Aadit's test on the board, reported on 2026-12-08 in [#34](https://github.com/kybernetic-systems/mangrove/issues/34).
 
 [^layout]: [Customizing the board layout](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout), read 2026-12-08.
 
