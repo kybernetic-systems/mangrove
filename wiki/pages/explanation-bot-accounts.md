@@ -40,6 +40,7 @@ The team, people and bots, has Write access to every repository. So every reposi
 ## See also
 
 - [Set up a bot account](howto-set-up-a-bot-account.md)
+- [Sign your commits](howto-sign-your-commits.md)
 - [How changes reach main](explanation-git-workflow.md)
 
 [^per-person]: [Give each person a bot account](decision-bot-account-per-person.md)

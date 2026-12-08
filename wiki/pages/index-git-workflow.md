@@ -12,6 +12,7 @@ Pages about how changes reach `main`: how it works, how to merge and stack pull 
 
 - [How changes reach main](explanation-git-workflow.md) — How a change reaches main as signed, atomic commits on a linear history, and why
 - [The main ruleset](reference-main-ruleset.md) — Each rule that protects main, its setting, and the decision behind it
+- [Sign your commits](howto-sign-your-commits.md) — Set up SSH keys to push and to sign, so every commit you make is signed and verified
 - [Merge a pull request](howto-merge-a-pull-request.md) — Merge an approved pull request by pushing it to main, and what to do when GitHub refuses
 - [Stack pull requests](howto-stack-pull-requests.md) — Open a pull request that depends on another, keep the stack up to date, and land it bottom up
 

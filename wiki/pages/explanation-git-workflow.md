@@ -53,6 +53,7 @@ What happens on a person's machine is up to them. Git hooks, such as the gitmoji
 - [Merge a pull request](howto-merge-a-pull-request.md)
 - [Stack pull requests](howto-stack-pull-requests.md)
 - [Why Claude has its own account](explanation-bot-accounts.md)
+- [Sign your commits](howto-sign-your-commits.md)
 
 [^bots]: [Give each person a bot account](decision-bot-account-per-person.md)
 

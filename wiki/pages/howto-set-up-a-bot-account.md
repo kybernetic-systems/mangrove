@@ -8,7 +8,7 @@ aliases:
 
 # Set up a bot account
 
-Give your Claude its own GitHub account, so its commits and pull requests are its own and you can review them.[^per-person] You'll create the account, give it keys, log `gh` in as it, and point Claude Code at it. You need an organization owner for step 2.
+Give your Claude its own GitHub account, so its commits and pull requests are its own and you can review them.[^per-person] You'll create the account, give it keys, log `gh` in as it, and point Claude Code at it. You need an organization owner for step 2, and your own commits signed, as [Sign your commits](howto-sign-your-commits.md) sets up.
 
 The examples use placeholders:
 
@@ -57,10 +57,10 @@ git config gpg.ssh.allowedSignersFile .github/allowed_signers
 Log in with a separate configuration folder, so your own `gh` stays logged in as you:[^env]
 
 ```bash
-GH_CONFIG_DIR=~/.config/gh-claude gh auth login
+GH_CONFIG_DIR=~/.config/gh-claude gh auth login --web --git-protocol ssh --skip-ssh-key
 ```
 
-Sign in as `<username>-claude` when it asks.
+Sign in as `<username>-claude` in the browser.
 
 ## 6. Point Claude Code at the bot
 
