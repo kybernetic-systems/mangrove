@@ -9,4 +9,5 @@ The project's documentation: what we decided and why, what we researched, and ho
 ## Indexes
 
 - [The wiki](index-wiki.md) — How this wiki is organised, and the framework it follows
+- [Git workflow](index-git-workflow.md) — How we commit, sign, review and merge changes with git and GitHub, and why
 - [Work tracking](index-work-tracking.md) — How we track work with GitHub Issues and a Kanban board, and why
