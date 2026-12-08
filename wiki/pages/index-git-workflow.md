@@ -21,3 +21,11 @@ Pages about how changes reach `main`: how we commit, sign, review and merge them
 - [Make Claude a code owner of the docs](decision-claude-owns-the-docs.md) — Claude is a code owner of the Markdown files, the wiki and the skills, alongside Aadit
 - [The reviewer merges on approval](decision-reviewer-merges.md) — The reviewer merges each pull request on approval, so a stack is reviewed and merged bottom up
 - [Approve again after every push](decision-approval-after-push.md) — Any push after an approval needs a new approval, including a restack of unchanged commits
+
+### Commits
+
+- [Make every commit atomic](decision-atomic-commits.md) — Each commit is one logical change that passes the checks and can be reverted on its own
+- [Write a gitmoji, a subject and a body](decision-commit-messages.md) — A Unicode gitmoji, an imperative subject, and a body on every commit that says what changed and why
+- [Make git hooks opt-in](decision-opt-in-git-hooks.md) — Git hooks are opt-in for each clone, turned on with vp hooks enable
+- [Link issues with References and Resolve](decision-issue-keywords.md) — Commits end with References #N, and the pull request that finishes an issue says Resolve #N
+- [Fold review fixes into their commits](decision-fixup-commits.md) — Fold review fixes into the commits they fix, with fixup commits and an autosquash rebase
