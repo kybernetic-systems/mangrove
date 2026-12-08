@@ -38,10 +38,11 @@ Each type has a kind and, optionally, the `##` sections every page of that type 
 | `reference`   | description | "Technical descriptions of the machinery and how to operate it." Information-oriented.               |                                                  |
 | `explanation` | description | "A discursive treatment of a subject, that permits reflection." Understanding-oriented.              |                                                  |
 | `decision`    | record      | One choice made at a point in time, with its context, the options considered and their consequences. | `Context`, `Options`, `Decision`, `Consequences` |
+| `publication` | source      | A published work we learned from, such as a guide, a paper, a book or an article.                    |                                                  |
 
 The purposes of the four documentation types are quoted from [Diátaxis](https://diataxis.fr/).
 
-Add a type when a real need for it arises. A new type doesn't need a page in the same pull request. For example, the first paper we cite adds a `paper` type of the source kind.
+Add a type when a real need for it arises. A new type doesn't need a page in the same pull request. For example, the first incident analysis adds an `incident` type of the record kind.
 
 ### Documentation types
 
