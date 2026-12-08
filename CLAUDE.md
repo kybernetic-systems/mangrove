@@ -29,6 +29,10 @@ This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and
 - **Project management** goes in GitHub: plans, status and discussion of work belong in issues, the project board and pull requests. Look there for context on current work.
 - **Your private auto-memory** keeps only the user's personal working preferences.
 
+## Work tracking
+
+Work is tracked on the Mangrove project board. Before you plan, develop or review an item, or open, review or merge a pull request, read the [Definition of Workflow](wiki/pages/reference-definition-of-workflow.md) and follow its policies.
+
 ## Writing instructions for agents
 
 These rules apply to everything an agent reads as instructions: `CLAUDE.md` files, skills, and the output of tools such as the wiki lint.
