@@ -30,3 +30,7 @@ Pages about how we track work: the tools, the Kanban method we follow, and the d
 - [Measure planning, development and the whole workflow](decision-started-and-finished-points.md) — Planning, development and the whole workflow each have their own started and finished points
 - [Pull the highest-priority unblocked item](decision-pull-order.md) — Pull the highest-priority unblocked item next, breaking ties by its position on the board
 - [Assign everyone working on an issue](decision-issue-assignees.md) — An issue's assignees are everyone working on it, and who does what is discussed, not recorded
+
+### How we work
+
+- [Definition of Workflow](reference-definition-of-workflow.md) — How work flows on our board, from work items and statuses to WIP limits, policies and automations

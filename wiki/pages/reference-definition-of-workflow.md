@@ -1,0 +1,192 @@
+---
+description: How work flows on our board, from work items and statuses to WIP limits, policies and automations
+aliases:
+  - DoW
+  - Board
+  - Workflow
+---
+
+# Definition of Workflow
+
+How work flows through the Mangrove board: what a work item is, where it starts and finishes, its statuses, how work in progress is limited, and the policies we follow. The [Kanban Guide](publication-kanban-guide.md) calls this a Definition of Workflow, and requires one of every team.[^guide-dow]
+
+## Work items
+
+A work item is a GitHub issue in the `kybernetic-systems/mangrove` repository, on the organization's project #3, "Mangrove".[^tools]
+
+Each issue has a type, and its template gives it sections:[^templates]
+
+| Type  | Template   | Sections                                                           |
+| ----- | ---------- | ------------------------------------------------------------------ |
+| Task  | Task       | Context, Scope, Acceptance criteria                                |
+| Story | Story      | Context, Scope, Acceptance criteria                                |
+| Bug   | Bug report | What happened, What should happen, Steps to reproduce, Environment |
+
+Planning adds the sections Decisions, Steps and Out of scope.[^templates]
+
+An item can spawn children, as sub-issues. Children start in Backlog and compete for capacity like any other item.[^kanban]
+
+### Labels
+
+Issues use GitHub's default labels, plus any added when a need arises.[^labels] Each issue's labels are chosen on their own merits, even when a label repeats its type.[^labels-independent]
+
+## Started and finished
+
+Planning and development are separate processes, and the whole workflow is a third. Each has its own started and finished points, and its own work in progress.[^points]
+
+| Process        | Started            | Finished                     | Work in progress                                |
+| -------------- | ------------------ | ---------------------------- | ----------------------------------------------- |
+| Planning       | Enters Planning    | Enters Ready for development | Planning                                        |
+| Development    | Enters Development | Enters Resolved              | Development                                     |
+| Whole workflow | Enters Planning    | Enters Resolved              | Planning, Ready for development and Development |
+
+Ready for development is a queue between the two processes, so it's part of the whole workflow but of neither process.[^points] An item aborted before it finishes a process finishes that process, and the whole workflow, when it enters Resolved.[^points] Its issue is closed as completed if it was finished, or as not planned if it was aborted.[^close-reasons]
+
+Ready for development is the commitment point: the reviewer crosses it by approving the plan.[^statuses]
+
+## Statuses
+
+The status is the project's Status field. The issue status GitHub shows in the repository isn't used.[^project-status]
+
+| Status                | Meaning                                               |
+| --------------------- | ----------------------------------------------------- |
+| Backlog               | Not selected for development. Items here are options. |
+| Planning              | Being planned, and the plan reviewed.                 |
+| Ready for development | Planned and approved, waiting to be developed.        |
+| Development           | Being developed, and its pull requests reviewed.      |
+| Resolved              | Finished or aborted. Its issue is closed.             |
+
+Sources: the statuses,[^statuses] and the Kanban Guide's upstream options.[^kanban]
+
+```mermaid
+stateDiagram-v2
+    state "Ready for development" as Ready
+    [*] --> Backlog
+    Backlog --> Planning: pulled
+    Planning --> Planning: changes requested on the plan
+    Planning --> Ready: plan approved by the reviewer
+    Ready --> Development: pulled
+    Development --> Development: changes requested on a pull request
+    Development --> Resolved: last pull request merged, closed as completed
+    Backlog --> Resolved: aborted, closed as not planned
+    Planning --> Resolved: aborted, closed as not planned
+    Ready --> Resolved: aborted, closed as not planned
+    Development --> Resolved: aborted, closed as not planned
+    Resolved --> Backlog: reopened, if closed as not planned
+    Resolved --> [*]
+```
+
+## Controlling work in progress
+
+| Statuses                           | Limit                 |
+| ---------------------------------- | --------------------- |
+| Development                        | 1 item                |
+| Planning and Ready for development | 2 items, between them |
+
+GitHub shows a column's limit without enforcing it, and can't show a limit shared by two columns, so we keep the limits ourselves.[^wip][^visualize] Moving an item from Planning to Ready for development doesn't change the shared count.[^wip]
+
+When no item can be pulled, Claude stops and asks Aadit what to do next. Urgent items wait for Development to free up, like any other item.[^wip]
+
+## Policies
+
+### Pulling
+
+- Pull an item only when its next status has capacity.[^wip]
+- Pull the highest-priority item that nothing blocks, and break ties by position on the board.[^pull-order]
+
+### Planning
+
+- Planning requires no fields.[^issue-15]
+- The author of a plan writes it into the issue. The reviewer approves it by moving the item to Ready for development, or asks for changes on the issue, and the item stays in Planning.[^statuses]
+
+### Development and review
+
+- Pull requests are reviewed while the item is in Development, as each one is ready.[^statuses]
+- An author never reviews their own work.[^issue-15]
+- Requested changes are handled on the pull request, and the item stays in Development.[^statuses]
+
+### Assignees
+
+- An issue's assignees are everyone working on it, from planning to review. Anyone can be assigned or unassigned at any time, in any status.[^assignees]
+- Who plans, implements and reviews is agreed per issue, by discussion.[^assignees]
+
+### Aging
+
+When an item's age passes the service level expectation, we decide whether to continue, split or abort it. Until there's a service level expectation, that's a judgement.[^kanban]
+
+### Finishing, aborting and reopening
+
+- An item finishes when its last pull request merges. Its issue closes as completed, and the item moves to Resolved.[^statuses][^close-reasons]
+- An item can be aborted from any unresolved status. Close its issue as not planned, with the reason in a comment, and the board moves it to Resolved.[^close-reasons][^auto-close] Moving the item to Resolved by hand closes it as completed instead.[^auto-close]
+- Only an issue closed as not planned can be reopened, and it goes back to Backlog. Completed work stays resolved, and follow-up work gets a new item.[^close-reasons]
+
+### Metrics
+
+We don't measure the flow yet. When we do, we'll compute the flow metrics from the issues' timelines, for planning, development and the whole workflow, and leave aborted items out of cycle time and throughput, counting them separately.[^visualize][^points][^close-reasons] We don't track time.[^time]
+
+## Service level expectation
+
+Not set yet. It needs enough finished items to base it on their cycle times.[^kanban]
+
+## Fields
+
+| Field      | Values                    | Use                                                         |
+| ---------- | ------------------------- | ----------------------------------------------------------- |
+| Status     | The five statuses         | Where the item is in the flow.                              |
+| Priority   | Urgent, High, Medium, Low | The order in which items are pulled.                        |
+| Start date | A date                    | Optional. A forecast, which places the item on the roadmap. |
+| Due date   | A date                    | Optional. A forecast, which places the item on the roadmap. |
+
+The dates are forecasts, updated when circumstances change. A commitment, such as a demo or a legal deadline, is written in the issue's description instead.[^issue-15]
+
+## Automations
+
+The project has GitHub's built-in workflows turned on. What we've seen them do:
+
+- **New issues and sub-issues** are added to the project, in Backlog.[^backlog]
+- **Closing an issue** moves it to Resolved.[^closed]
+- **Moving an item to Resolved** closes its issue as completed.[^auto-close]
+- **Linking a pull request to an issue** moves the issue to Development.[^linked]
+- **Merging a pull request** moved its issue to Development a moment before closing the issue moved it to Resolved.[^merged]
+
+[^guide-dow]: [The Kanban Guide](publication-kanban-guide.md#defining-and-visualizing-the-workflow), p. 2.
+
+[^tools]: [Track work with GitHub Issues and Projects](decision-github-issues-and-projects.md)
+
+[^templates]: [The issue templates](../../.github/ISSUE_TEMPLATE/)
+
+[^kanban]: [Follow the Kanban Guide](decision-kanban-guide.md)
+
+[^labels]: [Keep GitHub's default labels](decision-default-labels.md)
+
+[^labels-independent]: [Choose labels independently of other fields](decision-labels-independent-of-type.md)
+
+[^statuses]: [Review inside Planning and Development](decision-board-statuses.md)
+
+[^close-reasons]: [Record outcomes with GitHub's close reasons](decision-close-reasons.md)
+
+[^points]: [Measure planning, development and the whole workflow](decision-started-and-finished-points.md)
+
+[^project-status]: [Use the project's status, not GitHub's issue statuses](decision-project-status.md)
+
+[^wip]: [Limit work in progress to protect the reviewer](decision-wip-limits.md)
+
+[^visualize]: [Use GitHub Projects only to visualize the flow](decision-visualize-the-flow.md)
+
+[^pull-order]: [Pull the highest-priority unblocked item](decision-pull-order.md)
+
+[^issue-15]: [#15](https://github.com/kybernetic-systems/mangrove/issues/15)
+
+[^assignees]: [Assign everyone working on an issue](decision-issue-assignees.md)
+
+[^time]: [Defer time tracking](decision-defer-time-tracking.md)
+
+[^auto-close]: [#9](https://github.com/kybernetic-systems/mangrove/issues/9), closed by the project when moved to Resolved on 2026-12-02.
+
+[^backlog]: [#25](https://github.com/kybernetic-systems/mangrove/issues/25), added to Backlog by the project's automation on 2026-12-02.
+
+[^closed]: [#12](https://github.com/kybernetic-systems/mangrove/issues/12), moved to Resolved by the project's automation when closed on 2026-12-02.
+
+[^linked]: [#6](https://github.com/kybernetic-systems/mangrove/issues/6), moved to Development when [#19](https://github.com/kybernetic-systems/mangrove/pull/19) was opened on 2026-12-01.
+
+[^merged]: [#7](https://github.com/kybernetic-systems/mangrove/issues/7) and [#8](https://github.com/kybernetic-systems/mangrove/issues/8), when their pull requests merged on 2026-12-02.
