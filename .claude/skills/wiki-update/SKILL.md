@@ -20,7 +20,7 @@ Record this in the project's wiki:
    - If the page is a record, supersede it with a new record.
 2. **Choose a page type** from the table in `wiki/CLAUDE.md`.
    - For documentation, choose a tutorial, a how-to guide, a reference or an explanation with the `diataxis` skill.
-   - When something was decided, write a decision record for the choice, and cite it from the explanations that describe the result.
+   - When something was decided, write a decision record for the choice, and cite it from the explanations that describe the result. When choices could change independently, write one record for each.
    - When content needs two types, write two pages and link them.
    - If no type fits, propose a new type to the user, with its name, its kind (record, description or source) and any required sections. Wait for their agreement, then add it to the table in the same change.
 3. **Write the page:**
@@ -31,7 +31,7 @@ Record this in the project's wiki:
    - Records link to their context, such as the issue, the pull request, or the research behind them. Their front matter has the `date` of the decision and the names of its `deciders`; ask the user for either when the conversation doesn't say.
    - Media go in `wiki/media/`, named after their content, with alt text. Media from outside the project need a license that allows copying, and a credit under every image, as `wiki/CLAUDE.md` describes.
    - An optional, short `## See also` list of related pages the body doesn't already link to.
-4. **When superseding a record**, set `supersedes` on the new record, and add `superseded_by` to the old record's front matter as its one change.
+4. **When superseding a record**, set `supersedes` on the new record, and add `superseded_by` to the old record's front matter as its one change. The new record replaces the old one in full: restate in its Decision section whatever of the old decision still holds, and say in its Context what changed.
 5. **Update the indexes.**
    - List the page in every relevant index, as `- [Title](page.md) — description`, with the description repeated word for word. The root index lists only indexes, so pages go in its child indexes.
    - Group pages by how they relate, such as an explanation and the decisions it cites.
