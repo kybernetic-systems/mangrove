@@ -21,6 +21,8 @@ export interface Link {
 	alt: string;
 	/** The `##` section the link is in, or undefined before the first one. */
 	section: string | undefined;
+	/** True when the link is inside a footnote definition. */
+	footnote: boolean;
 }
 
 export interface Document {
@@ -77,6 +79,7 @@ export function parseDocument(text: string): Document {
 
 	const slugger = new GithubSlugger();
 	let section: string | undefined;
+	let footnote = false;
 
 	const visit = (node: Nodes): void => {
 		const line = node.position?.start.line ?? 0;
@@ -90,10 +93,17 @@ export function parseDocument(text: string): Document {
 			}
 			case "link":
 			case "definition":
-				document.links.push({ url: node.url, line, image: false, alt: "", section });
+				document.links.push({ url: node.url, line, image: false, alt: "", section, footnote });
 				break;
 			case "image":
-				document.links.push({ url: node.url, line, image: true, alt: node.alt ?? "", section });
+				document.links.push({
+					url: node.url,
+					line,
+					image: true,
+					alt: node.alt ?? "",
+					section,
+					footnote,
+				});
 				break;
 			case "text":
 				// A reference without a definition stays plain text, so find it in the text.
@@ -109,7 +119,10 @@ export function parseDocument(text: string): Document {
 				break;
 		}
 		if ("children" in node) {
+			const outer = footnote;
+			if (node.type === "footnoteDefinition") footnote = true;
 			for (const child of node.children) visit(child);
+			footnote = outer;
 		}
 	};
 	visit(tree);

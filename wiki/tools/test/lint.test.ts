@@ -230,7 +230,7 @@ describe("lint", () => {
 			);
 		});
 
-		it.fails("counts a footnote's link as a body link, not as See also", () => {
+		it("counts a footnote's link as a body link, not as See also", () => {
 			const cited = lintWith({
 				[ALPHA]: page(
 					"The first concept",

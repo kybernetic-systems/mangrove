@@ -194,11 +194,13 @@ export function lint(wiki: Wiki, options: LintOptions = {}): Issue[] {
 			}
 		}
 
-		// See also repeats a page the body already links to.
+		// See also repeats a page the body already links to. Footnotes belong to the body,
+		// although their definitions come after See also.
+		const inSeeAlso = (link: Link): boolean => link.section === SEE_ALSO && !link.footnote;
 		const bodyTargets = new Set(
-			page.links.filter((link) => link.section !== SEE_ALSO).map((link) => splitUrl(link.url).path),
+			page.links.filter((link) => !inSeeAlso(link)).map((link) => splitUrl(link.url).path),
 		);
-		for (const link of page.links.filter(({ section }) => section === SEE_ALSO)) {
+		for (const link of page.links.filter(inSeeAlso)) {
 			if (bodyTargets.has(splitUrl(link.url).path)) {
 				report(
 					"warning",
@@ -567,6 +569,7 @@ function readIndexEntries(
 				image: false,
 				alt: "",
 				section,
+				footnote: false,
 			});
 			if (target === undefined) {
 				report("error", "index", page.displayPath, line, `${link.url} isn't a wiki page`);

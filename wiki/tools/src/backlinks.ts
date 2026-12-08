@@ -7,6 +7,8 @@ export interface Backlink {
 	line: number;
 	/** The `##` section the link is in, or undefined before the first one. */
 	section: string | undefined;
+	/** True when the link is inside a footnote definition. */
+	footnote: boolean;
 }
 
 /** Lists the links from other pages to a page, in file-name order. */
@@ -16,7 +18,12 @@ export function backlinks(wiki: Wiki, file: string): Backlink[] {
 		if (page.file === file) continue;
 		for (const link of page.links) {
 			if (linkedPage(wiki, page.path, link.url) === file) {
-				result.push({ from: page.file, line: link.line, section: link.section });
+				result.push({
+					from: page.file,
+					line: link.line,
+					section: link.section,
+					footnote: link.footnote,
+				});
 			}
 		}
 	}
