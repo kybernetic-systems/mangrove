@@ -22,3 +22,11 @@ Pages about how we track work: the tools, the Kanban method we follow, and the d
 - [Use the project's status, not GitHub's issue statuses](decision-project-status.md) — The project's Status field is the one source of truth for status, not GitHub's issue statuses
 - [Keep GitHub's default labels](decision-default-labels.md) — Keep GitHub's nine default labels, rather than deleting them and creating our own
 - [Choose labels independently of other fields](decision-labels-independent-of-type.md) — Choose each issue's labels on their own merits, even when a label repeats the issue's type
+
+### The flow
+
+- [Review inside Planning and Development](decision-board-statuses.md) — Five statuses, with plans reviewed in Planning and pull requests reviewed in Development
+- [Limit work in progress to protect the reviewer](decision-wip-limits.md) — One item in Development, and two shared by Planning and Ready for development
+- [Measure planning, development and the whole workflow](decision-started-and-finished-points.md) — Planning, development and the whole workflow each have their own started and finished points
+- [Pull the highest-priority unblocked item](decision-pull-order.md) — Pull the highest-priority unblocked item next, breaking ties by its position on the board
+- [Assign everyone working on an issue](decision-issue-assignees.md) — An issue's assignees are everyone working on it, and who does what is discussed, not recorded

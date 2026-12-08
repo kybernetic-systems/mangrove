@@ -16,7 +16,7 @@ An issue's status is the Status field of the Mangrove project, and the issue sta
 On 2026-11-23, GitHub [released issue statuses and repository boards](https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/) as a public preview. Issue statuses are separate from a project's Status field, so an issue now had two statuses: the one on our board, and GitHub's.
 
 - **GitHub's statuses are fixed:** Backlog, Todo, In progress, In review, Done, Not planned and Duplicate.
-- **The two stay in step only where the names match.** Of our statuses, only Backlog did.
+- **The two stay in step only where the names match.** Of [our statuses](decision-board-statuses.md), only Backlog did.
 - **Built-in automations change the issue status,** for example to In review when an open pull request is linked. They don't follow our workflow.
 
 Aadit sent GitHub feedback asking for configurable statuses, WIP limits and automations we can change. The plan to record this decision is in [#15](https://github.com/kybernetic-systems/mangrove/issues/15).
