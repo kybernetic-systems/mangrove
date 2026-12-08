@@ -4,9 +4,10 @@ description: Where a new person starts, from setting up their machine to their f
 
 # Getting started
 
-Pages for a new person: the how-to guides for setting up their machine.
+Pages for a new person: a guide that takes them to their first merged pull request, and the guides it relies on.
 
 ## Pages
 
+- [Get started](howto-get-started.md) — Go from a new machine to your first merged pull request, by adding your signing keys
 - [Sign your commits](howto-sign-your-commits.md) — Set up SSH keys to push and to sign, so every commit you make is signed and verified
 - [Set up a bot account](howto-set-up-a-bot-account.md) — Set up a GitHub bot account for your Claude, from creating it to checking that Claude acts as it
