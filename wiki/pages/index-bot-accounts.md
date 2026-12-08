@@ -19,7 +19,8 @@ Pages about the bot accounts people work with Claude through: why they exist, ho
 - [Set the bot's identity through the environment](decision-identity-from-environment.md) — Claude works in its person's clone, acting as the bot through environment variables in user settings
 - [Enforce the rules on GitHub](decision-enforce-on-github.md) — Rules on who can push, approve and merge are enforced by GitHub, never by checks on anyone's machine
 - [Accept that Claude runs as its person](decision-shared-unix-user.md) — Claude runs as its person's Unix user and could use their credentials, a risk we accept
-- [Give the team Write access everywhere](decision-team-write-access.md) — The Software Engineering team, people and bots alike, has Write access to every repository
+- [Give the team the All-repository write role](decision-all-repository-write.md) — The Software Engineering team, people and bots, has Write everywhere through All-repository write
+- [Keep signing keys separate](decision-separate-signing-keys.md) — Everyone, people and bots, has one SSH key to authenticate with and a separate one to sign with
 
 ### Related decisions
 

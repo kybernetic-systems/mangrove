@@ -11,7 +11,7 @@ A change reaches `main` as signed, atomic commits, through a pull request that s
 
 ## Who wrote it
 
-Claude works through a bot account of its own, so its work can be reviewed by a person and told apart from a person's work.[^bots] That only means something if a commit's author can be trusted, and git takes the author from whatever the committer's configuration says. So everyone signs every commit, people and bots alike, with the same kind of SSH key they push with.[^sign]
+Claude works through a bot account of its own, so its work can be reviewed by a person and told apart from a person's work.[^bots] That only means something if a commit's author can be trusted, and git takes the author from whatever the committer's configuration says. So everyone signs every commit, people and bots alike, with an SSH key of the same kind they push with, kept separate from it.[^sign][^keys]
 
 Since the bot is a commit's author, the commit doesn't also need a `Co-Authored-By` trailer saying Claude helped.[^trailer]
 
@@ -60,6 +60,8 @@ What happens on a person's machine is up to them. Git hooks, such as the gitmoji
 [^enforce]: [Enforce the rules on GitHub](decision-enforce-on-github.md)
 
 [^sign]: [Sign every commit](decision-sign-every-commit.md)
+
+[^keys]: [Keep signing keys separate](decision-separate-signing-keys.md)
 
 [^trailer]: [Leave out co-author trailers](decision-no-co-author-trailer.md)
 

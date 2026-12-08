@@ -160,7 +160,7 @@ Do step 5 of [Sign your commits](howto-sign-your-commits.md), then step 7 of [Se
 
 [^flow]: [Definition of Workflow: Policies](reference-definition-of-workflow.md#policies)
 
-[^write]: [Give the team Write access everywhere](decision-team-write-access.md)
+[^write]: [Give the team the All-repository write role](decision-all-repository-write.md)
 
 [^issue]: [Definition of Workflow: Pull requests](reference-definition-of-workflow.md#pull-requests)
 

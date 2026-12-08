@@ -29,7 +29,7 @@ Ask an organization owner to add `<username>-claude` to the Software Engineering
 
 ## 3. Give it two SSH keys
 
-Create one key to push with and one to sign with. Claude can't type a passphrase, so leave it empty when asked:
+Create one key to push with and one to sign with.[^keys] Claude can't type a passphrase, so leave it empty when asked:
 
 ```bash
 ssh-keygen -t ed25519 -C "<username>-claude" -f ~/.ssh/id_ed25519_claude
@@ -113,10 +113,12 @@ In your own terminal, the same `git var` and `gh` commands still show you.
 
 [^tos]: [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), section B.3, read 2026-12-08.
 
-[^write]: [Give the team Write access everywhere](decision-team-write-access.md)
+[^write]: [Give the team the All-repository write role](decision-all-repository-write.md)
 
 [^sign]: [Sign every commit](decision-sign-every-commit.md)
 
 [^env]: [Set the bot's identity through the environment](decision-identity-from-environment.md)
+
+[^keys]: [Keep signing keys separate](decision-separate-signing-keys.md)
 
 [^trailer]: [Leave out co-author trailers](decision-no-co-author-trailer.md)

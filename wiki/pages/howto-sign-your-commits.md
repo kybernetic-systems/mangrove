@@ -77,4 +77,4 @@ Git reports a good signature once your `allowed_signers` line is in the branch. 
 
 [^verification]: [About commit signature verification](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification), read 2026-12-08.
 
-[^keys]: [#34](https://github.com/kybernetic-systems/mangrove/issues/34): the keys are kept separate for security, a decision still to be recorded.
+[^keys]: [Keep signing keys separate](decision-separate-signing-keys.md)

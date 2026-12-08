@@ -19,6 +19,7 @@ Pages about how changes reach `main`: how it works, how to merge and stack pull 
 ### Signing and merging
 
 - [Sign every commit](decision-sign-every-commit.md) — Everyone signs every commit with an SSH key, and the main ruleset rejects unsigned commits
+- [Keep signing keys separate](decision-separate-signing-keys.md) — Everyone, people and bots, has one SSH key to authenticate with and a separate one to sign with
 - [Leave out co-author trailers](decision-no-co-author-trailer.md) — Commits and pull requests from a bot account carry no co-author trailer or generated-with footer
 - [Merge by fast-forward](decision-fast-forward-merges.md) — Merge each pull request by fast-forwarding main to it with a push, keeping history linear and signed
 - [Stack pull requests only on a dependency](decision-stack-on-dependency.md) — Stack a pull request on another only when it depends on it, and branch independent work from main

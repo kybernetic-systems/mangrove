@@ -59,7 +59,7 @@ The team, people and bots, has Write access to every repository. So every reposi
 
 [^ruleset]: [The main ruleset](reference-main-ruleset.md)
 
-[^write]: [Give the team Write access everywhere](decision-team-write-access.md)
+[^write]: [Give the team the All-repository write role](decision-all-repository-write.md)
 
 [^merge]: [The reviewer merges on approval](decision-reviewer-merges.md)
 

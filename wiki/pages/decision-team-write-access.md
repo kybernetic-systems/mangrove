@@ -1,6 +1,7 @@
 ---
 description: The Software Engineering team, people and bots alike, has Write access to every repository
 date: 2026-11-22
+superseded_by: decision-all-repository-write.md
 deciders:
   - Aadit Shah
 aliases:
