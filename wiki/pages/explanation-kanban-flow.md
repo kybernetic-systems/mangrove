@@ -13,7 +13,7 @@ Work flows through a Kanban board shaped around one fact: a person reviews more 
 
 We follow the [Kanban Guide](publication-kanban-guide.md), which defines Kanban as optimizing the flow of value through a process.[^guide] It's deliberately minimal: it asks for a Definition of Workflow, active management of the items in it, continuous improvement, and four flow metrics, and leaves the rest to each team.[^guide-dow][^guide-metrics] That suits a project with one developer and an agent. We took one more idea from the larger Kanban Method: everything before the commitment point is an option, and discarding options is expected.[^kanban]
 
-The board lives in GitHub Projects, next to the issues and pull requests, because the bot accounts already work there.[^tools] GitHub can show the flow but can't enforce or measure it, and for now that's enough: the person moving the cards is the person who wrote the policies.[^visualize]
+The board lives in GitHub Projects, next to the issues and pull requests, because the bot accounts already work there.[^tools] GitHub can show the flow but can't enforce or measure it, and for now that's enough: the person moving the cards is the person who wrote the policies.[^visualize] [The board in GitHub's API](reference-github-projects.md) describes what GitHub's API can and can't read.
 
 ## The reviewer is the bottleneck
 

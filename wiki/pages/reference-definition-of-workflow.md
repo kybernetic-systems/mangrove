@@ -151,7 +151,7 @@ The dates are forecasts, updated when circumstances change. A commitment, such a
 
 ## Automations
 
-The project has GitHub's built-in workflows turned on. What we've seen them do:
+The project has GitHub's built-in workflows turned on. [The board in GitHub's API](reference-github-projects.md) describes how the board's data is stored and read. What we've seen the workflows do:
 
 - **New issues and sub-issues** are added to the project, in Backlog.[^backlog]
 - **Closing an issue** moves it to Resolved.[^closed]

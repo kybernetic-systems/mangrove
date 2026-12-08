@@ -12,6 +12,7 @@ Pages about how we track work: how the flow works, and the decisions behind its 
 
 - [How work flows](explanation-kanban-flow.md) — How work flows from idea to resolution, and why the flow is shaped the way it is
 - [Definition of Workflow](reference-definition-of-workflow.md) — How work flows on our board, from work items and statuses to WIP limits, policies and automations
+- [The board in GitHub's API](reference-github-projects.md) — How our board is stored in GitHub, what the API can read and change, and how to read status history
 - [Planning vocabulary](reference-planning-vocabulary.md) — What we mean by estimate, budget, measure, forecast and commitment
 
 ### The method
