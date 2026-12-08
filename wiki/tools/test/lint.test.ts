@@ -327,7 +327,7 @@ describe("lint", () => {
 			const issues = lintWith(
 				decisions("superseded_by: decision-new.md\n", "supersedes: decision-old.md\n"),
 			);
-			assert.deepEqual(summary(issues), ["error index wiki/pages/decision-old.md"]);
+			assert.deepEqual(summary(issues), []);
 		});
 
 		it("requires both directions and no superseded page in an index", () => {

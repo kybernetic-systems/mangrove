@@ -310,7 +310,8 @@ export function lint(wiki: Wiki, options: LintOptions = {}): Issue[] {
 		}
 	}
 	for (const page of wiki.pages.values()) {
-		if (page.file !== ROOT_INDEX && !listed.has(page.file)) {
+		const superseded = page.frontmatter !== undefined && "superseded_by" in page.frontmatter;
+		if (page.file !== ROOT_INDEX && !superseded && !listed.has(page.file)) {
 			report("error", "index", page.displayPath, undefined, "no index lists this page");
 		}
 	}

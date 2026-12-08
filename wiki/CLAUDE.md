@@ -165,7 +165,7 @@ The hierarchy comes from index pages.
   ```
 
 - Every index other than the root is listed by at least one other index, so every index can be reached from `index.md`.
-- Every page is listed by at least one index. A page can be listed by several indexes.
+- Every page is listed by at least one index, except a superseded record, which the record that replaces it links to. A page can be listed by several indexes.
 - When an index grows past 30 entries, split it into child indexes.
 
 An index groups pages by how they relate. Before listing pages together, ask how they're related, and group them when the relationship tells the reader something, such as an explanation and the decisions it cites. A page's type is already in its file name, so `ls wiki/pages/decision-*` lists every decision.
@@ -176,7 +176,7 @@ Once a record is merged into `main`, it stays as it was written. Until then, it 
 
 1. Write a new record of the same type, with `supersedes:` set to the old record's file name.
 2. Add `superseded_by:` with the new record's file name to the old record's front matter. This is the one change a merged record ever receives.
-3. In every index that lists the old record, replace its entry with the new record.
+3. In every index that lists the old record, replace its entry with the new record. The old record stays reachable through the new one.
 
 ## History
 
