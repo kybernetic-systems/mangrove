@@ -62,6 +62,8 @@ Each page is one type. When a page starts to need another type, such as a how-to
 
 For example, "Why GitHub Issues over Jira" is a decision, and "How we track work" is an explanation that cites it.
 
+When choices could change independently of each other, give each its own record, so a later change supersedes only the record it affects. For example, who reviews and who merges are two records, not one record on pull request roles.
+
 A decision's lead paragraph states the decision in one sentence. Its sections:
 
 - **Context:** the problem and what mattered, linking to the issue or discussion.
@@ -172,7 +174,11 @@ An index groups pages by how they relate. Before listing pages together, ask how
 
 ## Superseding a record
 
-Once a record is merged into `main`, it stays as it was written. Until then, it can be changed in its pull request like any other file. To replace a merged record:
+Once a record is merged into `main`, it stays as it was written. Until then, it can be changed in its pull request like any other file.
+
+A new record replaces the old one in full. Its Decision section restates whatever of the old decision still holds, and its Context says what changed, so a reader needs only the new record to know what's in force.
+
+To replace a merged record:
 
 1. Write a new record of the same type, with `supersedes:` set to the old record's file name.
 2. Add `superseded_by:` with the new record's file name to the old record's front matter. This is the one change a merged record ever receives.
