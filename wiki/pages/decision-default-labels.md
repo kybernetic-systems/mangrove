@@ -13,7 +13,7 @@ The repository keeps GitHub's nine default labels, and new labels are added when
 
 ## Context
 
-The repository had GitHub's default labels: `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question` and `wontfix`. No issue used them yet. Several overlap with things the project already models: issue types cover `bug` and `enhancement`, and close reasons cover `duplicate` and `wontfix`.
+The repository had GitHub's default labels: `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question` and `wontfix`. No issue used them yet. Several overlap with things the project already models: issue types cover `bug` and `enhancement`, and [close reasons](decision-close-reasons.md) cover `duplicate` and `wontfix`.
 
 What mattered is that people outside the organization read our issues too. The default labels are the names they recognise, and GitHub uses `good first issue` and `help wanted` to point new contributors to issues.
 

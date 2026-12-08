@@ -11,6 +11,9 @@ Pages about how we track work: the tools, the Kanban method we follow, and the d
 ### The method
 
 - [The Kanban Guide](publication-kanban-guide.md) — The Kanban Guide, edition 2025.5, and what we take from it
+- [Follow the Kanban Guide](decision-kanban-guide.md) — Follow the Kanban Guide, with upstream Kanban's options and our own extensions
+- [Record outcomes with GitHub's close reasons](decision-close-reasons.md) — Record outcomes with GitHub's close reasons, completed or not planned, not a Resolution field
+- [Defer time tracking](decision-defer-time-tracking.md) — Don't track the time spent on work items yet; revisit when someone needs the data
 
 ### The tools
 

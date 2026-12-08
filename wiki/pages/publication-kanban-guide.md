@@ -11,7 +11,7 @@ year: 2025
 
 # The Kanban Guide
 
-_The Kanban Guide_ is a short, deliberately minimal definition of Kanban by John Coleman and Daniel Vacanti. Edition 2025.5 was published on 1 May 2025.[^cover] It defines Kanban as three practices: defining and visualizing a workflow, actively managing the items in it, and improving it, measured by four flow metrics.[^definition][^metrics] Our work tracking follows this edition. It's a different document from Kanban University's _Official Kanban Guide_, which describes the larger Kanban Method.
+_The Kanban Guide_ is a short, deliberately minimal definition of Kanban by John Coleman and Daniel Vacanti. Edition 2025.5 was published on 1 May 2025.[^cover] It defines Kanban as three practices: defining and visualizing a workflow, actively managing the items in it, and improving it, measured by four flow metrics.[^definition][^metrics] Our work tracking follows this edition.[^decision] It's a different document from Kanban University's _Official Kanban Guide_, which describes the larger Kanban Method.
 
 The guide has no section numbers, so this page cites its headings and the page numbers printed in its PDF.
 
@@ -69,13 +69,15 @@ Teams may call them by other names. The metrics are meaningless unless they info
 
 ## What the guide leaves to us
 
-The guide is a minimum. Its endnote says to add other principles, methods and techniques, while keeping its practices, its metrics and the spirit of optimizing value.[^endnote] It prescribes no particular board or states, so a team's own statuses, policies and extensions belong in its DoW.[^dow][^visualize]
+The guide is a minimum. Its endnote says to add other principles, methods and techniques, while keeping its practices, its metrics and the spirit of optimizing value.[^endnote] It prescribes no particular board or states, so a team's own statuses, policies and extensions belong in its DoW.[^dow][^visualize] Ours are in [Follow the Kanban Guide](decision-kanban-guide.md).
 
 ## Editions and license
 
 The 2025.5 edition replaced the editions of July and December 2020. Among its changes, the SLE moved into the DoW, and "Kanban measures" were renamed "flow metrics".[^history][^adaptations]
 
 The guide is © 2019–2025 Orderly Disruption Limited and Daniel S. Vacanti, Inc. Its preface offers it under the Creative Commons Attribution-ShareAlike 4.0 license,[^preface] while its closing License section names the Attribution 4.0 license.[^license] This page quotes it under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), the stricter of the two.
+
+[^decision]: [Follow the Kanban Guide](decision-kanban-guide.md)
 
 [^cover]: [The Kanban Guide, edition 2025.5](https://kanbanguides.org/the-kanban-guide/2025.5/pdf/kanban-guide.v2025.5.en.pdf), cover page, read 2026-12-08.
 
