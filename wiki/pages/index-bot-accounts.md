@@ -12,6 +12,7 @@ Pages about the bot accounts people work with Claude through: why they exist, ho
 
 - [Why Claude has its own account](explanation-bot-accounts.md) — Why each person works with Claude through a bot account, and what that does and doesn't guarantee
 - [Set up a bot account](howto-set-up-a-bot-account.md) — Set up a GitHub bot account for your Claude, from creating it to checking that Claude acts as it
+- [Organization access](reference-organization-access.md) — Who owns the kybernetic-systems organization, the team's access, and each repository's ruleset
 
 ### The decisions
 

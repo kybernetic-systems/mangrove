@@ -39,7 +39,7 @@ Signing protects attribution from everyone else. Every commit is signed, so nobo
 
 The rules on who can push, approve and merge are GitHub's to enforce, through the `main` ruleset and the team's permissions.[^enforce][^ruleset] A hook on Claude's machine once checked its git commands. It was removed, because a check on the client isn't security.[^enforce] Whether a person uses a bot account at all is up to them.[^enforce]
 
-The team, people and bots, has Write access to every repository. So every repository that matters needs a ruleset, or its `main` is unprotected.[^write]
+The team, people and bots, has Write access to every repository. So every repository that matters needs a ruleset, or its `main` is unprotected.[^write] [Organization access](reference-organization-access.md) lists the team and each repository's ruleset.
 
 ## See also
 

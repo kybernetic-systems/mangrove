@@ -25,7 +25,7 @@ Use the account only for Claude. You're responsible for what it does, and GitHub
 
 ## 2. Add it to the team
 
-Ask an organization owner to add `<username>-claude` to the Software Engineering team, which has Write access to every repository.[^write] Then, signed in as the bot, accept the invitation to the organization.
+Ask an [organization owner](reference-organization-access.md#owners) to add `<username>-claude` to the Software Engineering team, which has Write access to every repository.[^write] Then, signed in as the bot, accept the invitation to the organization.
 
 ## 3. Give it two SSH keys
 

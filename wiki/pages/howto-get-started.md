@@ -20,7 +20,7 @@ The commands use placeholders:
 
 ## 1. Join the organization
 
-Ask an organization owner to invite your GitHub account to `kybernetic-systems` and add it to the Software Engineering team.[^write] Accept the invitation from the email GitHub sends you.
+Ask an [organization owner](reference-organization-access.md#owners) to invite your GitHub account to `kybernetic-systems` and add it to the Software Engineering team.[^write] Accept the invitation from the email GitHub sends you.
 
 Ask them for your onboarding issue too. Every pull request belongs to an issue, and they'll review yours.[^issue] The issue moves across the board like any other: it's planned, waits for capacity, and is pulled into Development.[^flow] Steps 2 to 6 don't need it, so do them while it moves.
 

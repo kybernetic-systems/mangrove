@@ -8,7 +8,7 @@ aliases:
 
 # The main ruleset
 
-The ruleset "Default Branch Protection" protects `main`, the repository's default branch. It requires a reviewed pull request, signed commits, linear history and passing checks, and nobody was on its bypass list when merging through it was first tried.[^ruleset][^ff]
+The ruleset "Default Branch Protection" protects `main`, the default branch of the `mangrove` repository. [Organization access](reference-organization-access.md) lists the rulesets of the organization's other repositories. It requires a reviewed pull request, signed commits, linear history and passing checks, and nobody was on its bypass list when merging through it was first tried.[^ruleset][^ff]
 
 ## Branch rules
 
