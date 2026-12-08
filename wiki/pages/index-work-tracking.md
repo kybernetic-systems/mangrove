@@ -35,3 +35,8 @@ Pages about how we track work: the tools, the Kanban method we follow, and the d
 
 - [Definition of Workflow](reference-definition-of-workflow.md) — How work flows on our board, from work items and statuses to WIP limits, policies and automations
 - [Planning vocabulary](reference-planning-vocabulary.md) — What we mean by estimate, budget, measure, forecast and commitment
+
+### Pull requests
+
+- [Pull request roles](decision-pull-request-roles.md) — Who opens, reviews, resolves threads on and merges a pull request, and which fields we use
+- [Approve again after every push](decision-approval-after-push.md) — Any push after an approval needs a new approval, including a restack of unchanged commits

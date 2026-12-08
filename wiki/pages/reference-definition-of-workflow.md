@@ -102,8 +102,17 @@ When no item can be pulled, Claude stops and asks Aadit what to do next. Urgent 
 ### Development and review
 
 - Pull requests are reviewed while the item is in Development, as each one is ready.[^statuses]
-- An author never reviews their own work.[^issue-15]
 - Requested changes are handled on the pull request, and the item stays in Development.[^statuses]
+
+### Pull requests
+
+- Every pull request belongs to an issue, and only the issue goes on the board. An issue can have any number of pull requests, and the last one resolves it.[^pr-roles]
+- The author opens a pull request as a draft, then marks it ready and requests a review.[^pr-roles]
+- Anyone but the author reviews it, and Claude's approval counts.[^pr-roles]
+- The reviewer resolves review threads, and the author replies to each one with the fix.[^pr-roles]
+- The author merges, after approval, by a fast-forward push.[^pr-roles]
+- Any push after an approval, including a restack, needs a new approval.[^approval]
+- Pull requests have no assignees.[^pr-roles]
 
 ### Assignees
 
@@ -178,6 +187,10 @@ The project has GitHub's built-in workflows turned on. What we've seen them do:
 [^issue-15]: [#15](https://github.com/kybernetic-systems/mangrove/issues/15)
 
 [^assignees]: [Assign everyone working on an issue](decision-issue-assignees.md)
+
+[^pr-roles]: [Pull request roles](decision-pull-request-roles.md)
+
+[^approval]: [Approve again after every push](decision-approval-after-push.md)
 
 [^time]: [Defer time tracking](decision-defer-time-tracking.md)
 
