@@ -31,7 +31,7 @@ The deeper problem was what "ready for review" meant. An issue can have any numb
 
 So review moved into the phases it serves, like pair programming: the author drives, and the reviewer navigates. Plans are reviewed in Planning, and pull requests in Development, each as soon as it's ready, and a stack from the bottom up.[^statuses][^merge] The pull request already records whether changes were requested or the work approved, so the board doesn't repeat it.[^statuses]
 
-The reviewer also merges. When a pull request in a stack merges, its branch is deleted, so GitHub moves the next one onto `main`, and our ruleset dismisses its approval.[^merge][^approval] A stack approved all at once would need approving twice. Instead, the reviewer merges each pull request as soon as they approve it, then reviews the next, and the stack lands from the bottom up without waiting for its author.[^merge] For that to work, a pull request marked ready for review must be ready to merge.[^merge]
+The reviewer also merges. When a pull request in a stack merges, its branch is deleted, so GitHub moves the next one onto `main`, and our ruleset dismisses its approval.[^merge][^approval] A stack approved all at once would need approving twice. Instead, the reviewer merges each pull request as soon as they approve it, then reviews the next, and the stack lands from the bottom up without waiting for its author.[^merge] For that to work, a pull request marked ready for review must be ready to merge.[^merge] [How changes reach main](explanation-git-workflow.md) covers the rest of the git workflow.
 
 ## Committing to the work
 

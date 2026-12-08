@@ -49,7 +49,7 @@ gh pr create --draft --base <base> --title "<title>" --body-file <file> --label 
 Mark a pull request ready only when it's ready to merge, because the reviewer merges it as soon as they approve it. Until then, keep it a draft.
 
 1. Check every commit, as the `git-commit` skill describes.
-2. Wait for the required checks: `gh pr checks <n> --required --watch`.
+2. Wait for every check to pass: `gh pr checks <n> --watch`.
 3. Mark it ready, and request the review:
 
    ```bash
