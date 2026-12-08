@@ -20,7 +20,7 @@ The wiki is `wiki/pages/` and `wiki/media/`, and every finding is about a page t
 
 For each page in scope, also read its neighbours: the pages it links to, and the pages that link to it, listed by `vpr wiki backlinks <page>`. Problems often show up between a page and its neighbours.
 
-Read `wiki/CLAUDE.md` first, for the conventions.
+Read `wiki/CLAUDE.md` first, for the conventions, and `.claude/skills/diataxis/SKILL.md`, for how each kind of documentation is written and tested.
 
 ## What to look for
 
@@ -31,9 +31,10 @@ Read `wiki/CLAUDE.md` first, for the conventions.
 5. **Superseded content:** pages that cite or rely on a record whose front matter has `superseded_by`.
 6. **Missing pages:** important concepts that several wiki pages mention but no page explains.
 7. **Missing cross-references:** pages that discuss the same thing without linking to each other.
-8. **Mixed types:** pages that drift into another type's job, such as a how-to guide that stops to explain, a tutorial that offers choices, or a reference that gives instructions. Propose splitting them, using the Diátaxis compass in `wiki/CLAUDE.md`.
-9. **Decisions inside explanations:** explanations that record a choice and its options themselves, rather than citing a decision record. Propose a decision record for the choice.
-10. **Gaps:** questions the pages raise but don't answer. If a web search could fill a gap, say what to search for. You may search to confirm that an answer exists, and report it as a suggestion with its URL.
+8. **Mixed types:** pages that drift into another type's job, such as a how-to guide that stops to explain, a tutorial that offers choices, or a reference that gives instructions, and pages whose type doesn't match the reader's purpose, such as a tutorial whose reader came for a result. Check each page against the `diataxis` skill's guidance for its kind, and propose a change of type or a split.
+9. **Untested steps:** commands in tutorials and how-to guides that fail or print something other than the page says, and tools, logins or settings used before a step sets them up. Run what the machine allows, and say what you couldn't run.
+10. **Decisions inside explanations:** explanations that record a choice and its options themselves, rather than citing a decision record. Propose a decision record for the choice.
+11. **Gaps:** questions the pages raise but don't answer. If a web search could fill a gap, say what to search for. You may search to confirm that an answer exists, and report it as a suggestion with its URL.
 
 ## Report
 

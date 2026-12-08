@@ -19,14 +19,14 @@ Record this in the project's wiki:
    - If the page is a description or a source, edit it.
    - If the page is a record, supersede it with a new record.
 2. **Choose a page type** from the table in `wiki/CLAUDE.md`.
-   - For documentation, use the Diátaxis compass in `wiki/CLAUDE.md`: does the content inform action or cognition, and does it serve study or work? That gives a tutorial, a how-to guide, a reference or an explanation.
+   - For documentation, choose a tutorial, a how-to guide, a reference or an explanation with the `diataxis` skill.
    - When something was decided, write a decision record for the choice, and cite it from the explanations that describe the result.
    - When content needs two types, write two pages and link them.
    - If no type fits, propose a new type to the user, with its name, its kind (record, description or source) and any required sections. Wait for their agreement, then add it to the table in the same change.
 3. **Write the page:**
    - Front matter with a `description` of at most 100 characters, plus `aliases` if people might search for other names.
    - A `# Title`, then a lead paragraph that answers the page's main question first.
-   - The sections its type requires.
+   - The sections its type requires. For documentation, write and test it as the `diataxis` skill describes for its kind.
    - Citations: on description and source pages, every claim gets a footnote citing a wiki page, a source page, a repository file, an issue, a pull request, a commit, or a web page with the date you read it. If a fact comes from a paper, book or other external source without a source page, create one.
    - Records link to their context, such as the issue, the pull request, or the research behind them. Their front matter has the `date` of the decision and the names of its `deciders`; ask the user for either when the conversation doesn't say.
    - Media go in `wiki/media/`, named after their content, with alt text. Media from outside the project need a license that allows copying, and a credit under every image, as `wiki/CLAUDE.md` describes.
