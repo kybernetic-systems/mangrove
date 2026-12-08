@@ -49,7 +49,7 @@ gh pr create --draft --base <base> --title "<title>" --body-file <file> --label 
 Mark a pull request ready only when it's ready to merge, because the reviewer merges it as soon as they approve it. Until then, keep it a draft.
 
 1. Check every commit, as the `git-commit` skill describes.
-2. Wait for every check to pass: `gh pr checks <n> --watch`.
+2. Wait for every check to pass: `gh pr checks <n> --watch`. Then read the list: a cancelled check doesn't make the command fail, so run any cancelled check again.
 3. Mark it ready, and request the review:
 
    ```bash
@@ -130,7 +130,7 @@ Review the ones someone else opened. In a stack, start with the pull request who
    git log -p --reverse origin/main..FETCH_HEAD
    ```
 
-3. Confirm that the required checks pass: `gh pr checks <n> --required`.
+3. Confirm that every required check is listed as passed: `gh pr checks <n> --required`. A cancelled check doesn't make the command fail.
 4. When it changes the wiki, run the `wiki-review` skill on the changed pages.
 
 ### 3. Submit the review

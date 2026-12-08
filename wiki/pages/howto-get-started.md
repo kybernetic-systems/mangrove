@@ -133,6 +133,8 @@ Wait for the checks to pass:[^merge]
 gh pr checks --watch
 ```
 
+Read the list when it finishes: a cancelled check doesn't make the command fail. Run any cancelled check again from its page on GitHub.[^merge]
+
 Then mark it ready, and ask for a review:
 
 ```bash

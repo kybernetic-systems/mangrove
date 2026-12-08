@@ -29,7 +29,9 @@ Ask an organization owner to add `<username>-claude` to the Software Engineering
 
 ## 3. Give it two SSH keys
 
-Create one key to push with and one to sign with.[^keys] Claude can't type a passphrase, so leave it empty when asked:
+Create one key to push with and one to sign with.[^keys] Claude can't type a passphrase or approve a prompt, so leave the passphrase empty when asked, and keep both keys as plain files rather than in a password manager. A password manager's SSH agent, such as 1Password's, can ask a person to approve each use of a key.[^1password]
+
+Create the keys:
 
 ```bash
 ssh-keygen -t ed25519 -C "<username>-claude" -f ~/.ssh/id_ed25519_claude
@@ -120,5 +122,7 @@ In your own terminal, the same `git var` and `gh` commands still show you.
 [^env]: [Set the bot's identity through the environment](decision-identity-from-environment.md)
 
 [^keys]: [Keep signing keys separate](decision-separate-signing-keys.md)
+
+[^1password]: [1Password SSH agent security](https://www.1password.dev/ssh/agent/security/), read 2026-12-09.
 
 [^trailer]: [Leave out co-author trailers](decision-no-co-author-trailer.md)
