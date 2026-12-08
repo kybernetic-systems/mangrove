@@ -1,6 +1,7 @@
 ---
 description: Who opens, reviews, resolves threads on and merges a pull request, and which fields we use
 date: 2026-12-03
+superseded_by: decision-reviewer-merges.md
 deciders:
   - Aadit Shah
 aliases:

@@ -29,7 +29,9 @@ The board once had separate statuses for waiting for review and being reviewed. 
 
 The deeper problem was what "ready for review" meant. An issue can have any number of pull requests. If the issue is ready for review when its first pull request is, its author can't go on with the second; if it isn't, the reviewer can't start on the first.[^statuses] What's reviewed is a plan or a pull request, never the issue.
 
-So review moved into the phases it serves, like pair programming: the author drives, and the reviewer navigates. Plans are reviewed in Planning, and pull requests in Development, each as soon as it's ready.[^statuses] The pull request already records whether changes were requested or the work approved, so the board doesn't repeat it.[^statuses]
+So review moved into the phases it serves, like pair programming: the author drives, and the reviewer navigates. Plans are reviewed in Planning, and pull requests in Development, each as soon as it's ready, and a stack from the bottom up.[^statuses][^merge] The pull request already records whether changes were requested or the work approved, so the board doesn't repeat it.[^statuses]
+
+The reviewer also merges. When a pull request in a stack merges, its branch is deleted, so GitHub moves the next one onto `main`, and our ruleset dismisses its approval.[^merge][^approval] A stack approved all at once would need approving twice. Instead, the reviewer merges each pull request as soon as they approve it, then reviews the next, and the stack lands from the bottom up without waiting for its author.[^merge] For that to work, a pull request marked ready for review must be ready to merge.[^merge]
 
 ## Committing to the work
 
@@ -76,6 +78,10 @@ Most of this rests on the team being one person and an agent. When the team grow
 [^statuses]: [Review inside Planning and Development](decision-board-statuses.md)
 
 [^pull-order]: [Pull the highest-priority unblocked item](decision-pull-order.md)
+
+[^merge]: [The reviewer merges on approval](decision-reviewer-merges.md)
+
+[^approval]: [Approve again after every push](decision-approval-after-push.md)
 
 [^close-reasons]: [Record outcomes with GitHub's close reasons](decision-close-reasons.md)
 

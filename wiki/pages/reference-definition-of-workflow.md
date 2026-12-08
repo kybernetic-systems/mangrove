@@ -101,17 +101,18 @@ When no item can be pulled, Claude stops and asks Aadit what to do next. Urgent 
 
 ### Development and review
 
-- Pull requests are reviewed while the item is in Development, as each one is ready.[^statuses]
+- Pull requests are reviewed while the item is in Development, as each one is ready, and a stack from the bottom up.[^statuses][^pr-roles]
 - Requested changes are handled on the pull request, and the item stays in Development.[^statuses]
 
 ### Pull requests
 
 - Every pull request belongs to an issue, and only the issue goes on the board. An issue can have any number of pull requests, and the last one resolves it.[^pr-roles]
-- The author opens a pull request as a draft, then marks it ready and requests a review.[^pr-roles]
+- The author opens a pull request as a draft, then marks it ready and requests a review. Ready for review means ready to merge: work that isn't ready to land stays a draft.[^pr-roles]
 - Anyone but the author reviews it, and Claude's approval counts.[^pr-roles]
 - The reviewer resolves review threads, and the author replies to each one with the fix.[^pr-roles]
-- The author merges, after approval, by a fast-forward push.[^pr-roles]
-- Any push after an approval, including a restack, needs a new approval.[^approval]
+- The reviewer merges each pull request by a fast-forward push as soon as they approve it, then reviews the next one, so a stack is reviewed and merged from the bottom up.[^pr-roles]
+- Any push after an approval, including a restack, needs a new approval.[^approval] So does a change of base branch, which GitHub makes itself when the pull request below merges and its branch is deleted. That's why a stack is reviewed only from the bottom up.[^pr-roles]
+- When `main` moves on before a pull request is reviewed, or after it's approved, the author rebases it, and the reviewer approves it again. The ruleset requires the latest push to be approved by someone other than whoever pushed it.[^pr-roles]
 - Pull requests have no assignees.[^pr-roles]
 
 ### Assignees
@@ -188,7 +189,7 @@ The project has GitHub's built-in workflows turned on. What we've seen them do:
 
 [^assignees]: [Assign everyone working on an issue](decision-issue-assignees.md)
 
-[^pr-roles]: [Pull request roles](decision-pull-request-roles.md)
+[^pr-roles]: [The reviewer merges on approval](decision-reviewer-merges.md)
 
 [^approval]: [Approve again after every push](decision-approval-after-push.md)
 

@@ -39,5 +39,5 @@ Pages about how we track work: how the flow works, and the decisions behind its 
 
 ### Pull requests
 
-- [Pull request roles](decision-pull-request-roles.md) — Who opens, reviews, resolves threads on and merges a pull request, and which fields we use
+- [The reviewer merges on approval](decision-reviewer-merges.md) — The reviewer merges each pull request on approval, so a stack is reviewed and merged bottom up
 - [Approve again after every push](decision-approval-after-push.md) — Any push after an approval needs a new approval, including a restack of unchanged commits
