@@ -39,7 +39,7 @@ Stacks are where these rules meet. A pull request stacked on another targets its
 
 ## Choices on the machine, rules on GitHub
 
-What happens on a person's machine is up to them. Git hooks, such as the gitmoji picker, are opt-in for each clone.[^hooks] The rules that protect `main`, such as signatures, linear history, review and passing checks, live in the ruleset on GitHub, where they hold for everyone.[^ruleset][^bots]
+What happens on a person's machine is up to them. Git hooks, such as the gitmoji picker, are opt-in for each clone.[^hooks] The rules that protect `main`, such as signatures, linear history, review and passing checks, live in the ruleset on GitHub, where they hold for everyone.[^ruleset][^enforce]
 
 ## What could change
 
@@ -52,8 +52,11 @@ What happens on a person's machine is up to them. Git hooks, such as the gitmoji
 - [How work flows](explanation-kanban-flow.md)
 - [Merge a pull request](howto-merge-a-pull-request.md)
 - [Stack pull requests](howto-stack-pull-requests.md)
+- [Why Claude has its own account](explanation-bot-accounts.md)
 
-[^bots]: [#13](https://github.com/kybernetic-systems/mangrove/issues/13)
+[^bots]: [Give each person a bot account](decision-bot-account-per-person.md)
+
+[^enforce]: [Enforce the rules on GitHub](decision-enforce-on-github.md)
 
 [^sign]: [Sign every commit](decision-sign-every-commit.md)
 

@@ -4,9 +4,14 @@ description: Why each person works with Claude through a bot account of their ow
 
 # Bot accounts
 
-Pages about the bot accounts people work with Claude through, and the decisions behind them.
+Pages about the bot accounts people work with Claude through: why they exist, how to set one up, and the decisions behind them.
 
 ## Pages
+
+### How it works
+
+- [Why Claude has its own account](explanation-bot-accounts.md) — Why each person works with Claude through a bot account, and what that does and doesn't guarantee
+- [Set up a bot account](howto-set-up-a-bot-account.md) — Set up a GitHub bot account for your Claude, from creating it to checking that Claude acts as it
 
 ### The decisions
 
@@ -15,3 +20,9 @@ Pages about the bot accounts people work with Claude through, and the decisions 
 - [Enforce the rules on GitHub](decision-enforce-on-github.md) — Rules on who can push, approve and merge are enforced by GitHub, never by checks on anyone's machine
 - [Accept that Claude runs as its person](decision-shared-unix-user.md) — Claude runs as its person's Unix user and could use their credentials, a risk we accept
 - [Give the team Write access everywhere](decision-team-write-access.md) — The Software Engineering team, people and bots alike, has Write access to every repository
+
+### Related decisions
+
+- [Sign every commit](decision-sign-every-commit.md) — Everyone signs every commit with an SSH key, and the main ruleset rejects unsigned commits
+- [Leave out co-author trailers](decision-no-co-author-trailer.md) — Commits and pull requests from a bot account carry no co-author trailer or generated-with footer
+- [Make Claude a code owner of the docs](decision-claude-owns-the-docs.md) — Claude is a code owner of the Markdown files, the wiki and the skills, alongside Aadit
