@@ -110,9 +110,9 @@ When no item can be pulled, Claude stops and asks Aadit what to do next. Urgent 
 - The author opens a pull request as a draft, then marks it ready and requests a review. Ready for review means ready to merge: work that isn't ready to land stays a draft.[^pr-roles]
 - Anyone but the author reviews it, and Claude's approval counts.[^pr-roles]
 - The reviewer resolves review threads, and the author replies to each one with the fix.[^pr-roles]
-- The reviewer merges each pull request by a fast-forward push as soon as they approve it, then reviews the next one, so a stack is reviewed and merged from the bottom up.[^pr-roles]
+- The reviewer merges each pull request by a fast-forward push as soon as they approve it, then reviews the next one, so a stack is reviewed and merged from the bottom up.[^pr-roles] [Merge a pull request](howto-merge-a-pull-request.md) and [Stack pull requests](howto-stack-pull-requests.md) give the steps.
 - Any push after an approval, including a restack, needs a new approval.[^approval] So does a change of base branch, which GitHub makes itself when the pull request below merges and its branch is deleted. That's why a stack is reviewed only from the bottom up.[^pr-roles]
-- When `main` moves on before a pull request is reviewed, or after it's approved, the author rebases it, and the reviewer approves it again. The ruleset requires the latest push to be approved by someone other than whoever pushed it.[^pr-roles]
+- When `main` moves on before a pull request is reviewed, or after it's approved, the author rebases it, and the reviewer approves it again. [The ruleset](reference-main-ruleset.md) requires the latest push to be approved by someone other than whoever pushed it.[^pr-roles]
 - Pull requests have no assignees.[^pr-roles]
 
 ### Assignees

@@ -4,9 +4,15 @@ description: How we commit, sign, review and merge changes with git and GitHub, 
 
 # Git workflow
 
-Pages about how changes reach `main`: how we commit, sign, review and merge them, and the decisions behind each step.
+Pages about how changes reach `main`: how it works, how to merge and stack pull requests, and the decisions behind each step.
 
 ## Pages
+
+### How it works
+
+- [The main ruleset](reference-main-ruleset.md) — Each rule that protects main, its setting, and the decision behind it
+- [Merge a pull request](howto-merge-a-pull-request.md) — Merge an approved pull request by pushing it to main, and what to do when GitHub refuses
+- [Stack pull requests](howto-stack-pull-requests.md) — Open a pull request that depends on another, keep the stack up to date, and land it bottom up
 
 ### Signing and merging
 
