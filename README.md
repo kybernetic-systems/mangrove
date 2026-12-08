@@ -6,7 +6,7 @@ Mangrove is built by Kybernetic Systems, as a [Tauri](https://tauri.app/) app wi
 
 ## Getting started
 
-New to the project? Start with [Get started](wiki/pages/howto-get-started.md). It takes you from a new machine to your first merged pull request.
+New to the project? Start with [Make your first contribution](wiki/pages/howto-get-started.md). It takes you from a new machine to your first merged pull request.
 
 ## Development
 

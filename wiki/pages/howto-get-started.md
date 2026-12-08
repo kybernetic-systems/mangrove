@@ -1,12 +1,12 @@
 ---
 description: Go from a new machine to your first merged pull request, by adding your signing keys
 aliases:
+  - Get started
   - Onboarding
-  - First contribution
   - First pull request
 ---
 
-# Get started
+# Make your first contribution
 
 Set up your machine and your Claude, and make your first change: adding your signing keys to the repository. When your pull request merges, your commits and your Claude's verify on everyone's machine.
 
