@@ -1,6 +1,5 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "mangrove",
 	"bundle": {
 		"linux": {
 			"deb": {
@@ -17,7 +16,7 @@
 			},
 			"appimage": {
 				"files": {
-					"/usr/share/applications/mangrove.desktop": "linux/systems.kybernetic.mangrove.desktop"
+					"/usr/share/applications/Mangrove.desktop": "linux/systems.kybernetic.mangrove.desktop"
 				}
 			}
 		}
