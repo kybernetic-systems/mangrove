@@ -55,6 +55,10 @@ The desktop can only find a `.desktop` file that's installed. These don't instal
 
 Both send the right app ID. Once the `.desktop` file and icon are installed, such as from the `.deb`, both show Mangrove's icon too.[^pr]
 
+## See also
+
+- [What each platform needs](reference-distribution-platforms.md)
+
 [^lib]: [`src-tauri/src/lib.rs`](../../src-tauri/src/lib.rs)
 
 [^xdg]: [XDG shell protocol](https://wayland.app/protocols/xdg-shell), `xdg_toplevel.set_app_id`, read 2026-12-19.

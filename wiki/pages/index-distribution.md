@@ -10,6 +10,7 @@ Pages about getting Mangrove to the people who use it: what each platform needs,
 
 ### How it works
 
+- [What each platform needs](reference-distribution-platforms.md) — The accounts, signing, build computer and names that each platform needs to distribute Mangrove
 - [Why Mangrove's icon depends on a name](explanation-linux-app-id.md) — How a Linux desktop finds Mangrove's icon, and why the names in our packages have to match
 
 ### The decisions
