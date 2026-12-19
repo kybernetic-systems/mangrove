@@ -1,0 +1,9 @@
+[Desktop Entry]
+# A template for the .desktop file that Tauri always generates. Tauri names it
+# after productName, which can't match the app ID, so the packages install
+# systems.kybernetic.mangrove.desktop as well, and this hides the generated one.
+Type=Application
+Name={{name}}
+Exec={{exec}}
+Icon={{icon}}
+Hidden=true

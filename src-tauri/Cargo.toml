@@ -19,6 +19,9 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "=2.12.5", features = [] }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# The version that Tauri uses, so both share the same library.
+glib = "0.18"
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]

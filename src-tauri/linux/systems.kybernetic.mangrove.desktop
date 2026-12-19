@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Mangrove
+Comment=A local-first app for groups to build shared tools
+Categories=Utility;
+Exec=mangrove
+Icon=mangrove
+StartupWMClass=systems.kybernetic.mangrove
+Terminal=false
