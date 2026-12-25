@@ -8,6 +8,7 @@ The project's documentation: what we decided and why, what we researched, and ho
 
 ## Indexes
 
+- [The product](index-product.md) — What Mangrove is, who it's for, how it keeps history, and the words we use for its parts
 - [Getting started](index-getting-started.md) — Where a new person starts, from setting up their machine to their first merged pull request
 - [The wiki](index-wiki.md) — How this wiki is organised, and the framework it follows
 - [Bot accounts](index-bot-accounts.md) — Why each person works with Claude through a bot account of their own, and how to set one up

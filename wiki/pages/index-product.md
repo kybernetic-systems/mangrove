@@ -1,0 +1,23 @@
+---
+description: What Mangrove is, who it's for, how it keeps history, and the words we use for its parts
+---
+
+# The product
+
+Pages about Mangrove itself: what it is and who it's for, how it records changes and handles conflicts, and the decisions behind them.
+
+## Pages
+
+### What Mangrove is
+
+- [What Mangrove is](explanation-mangrove.md) — What Mangrove is, why it exists, who builds with it and who it's for
+- [Mangrove's vocabulary](reference-product-vocabulary.md) — What we mean by system, component, interface, plugin, patch, copy, conflict and identity
+- [Call the parts of a system components](decision-call-parts-components.md) — The tables, views, forms, workflows and interfaces that make up a system are its components
+- [Use SQL as Mangrove's main language](decision-sql.md) — SQL is Mangrove's main language, and a language of our own would be a business decision
+- [Make owners responsible for their information's security](decision-owners-secure-their-information.md) — Owners, not Mangrove, are responsible for the security of the information they own
+- [The Internet of Landlords](publication-internet-of-landlords.md) — Jathan Sadowski's paper on digital platforms as rentiers, and what we take from it
+
+### History and conflicts
+
+- [How Mangrove keeps history](explanation-history-and-conflicts.md) — How Mangrove records changes as patches, lets each copy choose them, and handles conflicts
+- [Leave conflict resolution to people](decision-people-resolve-conflicts.md) — When changes are ambiguous or leave an invalid state, people resolve it, by hand or by policy

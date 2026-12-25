@@ -1,0 +1,67 @@
+---
+description: How Mangrove records changes as patches, lets each copy choose them, and handles conflicts
+aliases:
+  - Patches
+  - Patch theory
+  - Version control
+  - Conflicts
+---
+
+# How Mangrove keeps history
+
+Every transaction that changes Mangrove's database is recorded as a patch. Each person's copy holds the patches they choose to include, anyone who can read data can read its history, and when patches conflict, a person decides how to resolve it. Mangrove is closer to Pijul than to Dolt: it applies patch theory to data.[^agreed] Pijul is a version control system based on a mathematical theory of changes.[^pijul] Much of how Mangrove will apply that theory is still being researched.
+
+## Patches
+
+A transaction that changes the database becomes a commit, recorded as a patch with its metadata. Every kind of statement that changes the database is part of a patch: changes to data, to the schema and to access alike. Transaction control is what records a patch, one for each transaction. A transaction that only reads, such as the query behind a view, makes no patch.[^agreed] The statements are written in SQL.[^sql]
+
+Whether every transaction should be invertible, including a `DELETE`, isn't decided, nor whether a commit should store its inverse.[^agreed] [#63](https://github.com/kybernetic-systems/mangrove/issues/63) researches both.
+
+## Copies and history
+
+Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed]
+
+When you give someone access, you choose a policy for integrating their patches into your copy, such as by hand or automatically.[^agreed] Which policy should be the default, and whether it depends on the person's role, is researched in [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
+
+## When changes conflict
+
+Two sets of changes are free of conflict only when both of these hold:[^agreed]
+
+- **No ambiguity:** they commute, so applying A then B gives the same state as applying B then A. When the two orders give different results, someone has to choose one.
+- **A valid state:** the result passes every validation, such as the schema's constraints. Changes that commute can still produce an invalid state, and it then has to be brought back to a valid one.
+
+Pijul's notion of commuting is different. In Pijul, "for any two changes A and B, either A and B can be applied in any order, or A depends on B, or B depends on A", and "conflicting changes always commute", because Pijul records the conflict in the repository's state.[^pijul] In Mangrove, changes are ambiguous when the two orders give different results. How the two notions relate is part of [#61](https://github.com/kybernetic-systems/mangrove/issues/61).
+
+A schema change is an ordinary patch, but the patches that depend on it can't commute with it, so it forces an order.[^agreed]
+
+## Who resolves a conflict
+
+A person does, either by hand or through a policy they've defined.[^resolve] A conflict can have more than one resolution, and a CRDT that picks one automatically may pick one the person didn't intend.[^agreed]
+
+A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it applies the edits from both sides of a conflict without resolving it, so no information is lost, and its repositories represent conflicts as a regular state.[^pijul-conflicts] Its manual notes that an automatic rule for choosing a side would keep it a CRDT, but wouldn't model conflicts accurately.[^pijul-theory] A CRDT that represents conflicts this way leaves their resolution to people, as Mangrove's decision requires.
+
+## Still open
+
+- How patch theory applies to tables, rows, keys and constraints: [#61](https://github.com/kybernetic-systems/mangrove/issues/61).
+- What the database is built on: SQLite, Dolt or a database of our own: [#62](https://github.com/kybernetic-systems/mangrove/issues/62).
+- Whether transactions are invertible, and how: [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
+- How fine-grained access is, and how partial access affects the history someone receives: [#64](https://github.com/kybernetic-systems/mangrove/issues/64).
+- Integration policies and their defaults: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
+- How identities sign, rotate and revoke: [#66](https://github.com/kybernetic-systems/mangrove/issues/66).
+
+## See also
+
+- [What Mangrove is](explanation-mangrove.md)
+- [Mangrove's vocabulary](reference-product-vocabulary.md)
+
+[^agreed]: [#67](https://github.com/kybernetic-systems/mangrove/issues/67), "What was agreed".
+
+[^sql]: [Use SQL as Mangrove's main language](decision-sql.md)
+
+[^pijul]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), the introduction, "Change commutation" and "Pijul for Darcs users", read 2026-12-25.
+
+[^resolve]: [Leave conflict resolution to people](decision-people-resolve-conflicts.md)
+
+[^pijul-conflicts]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), "Modeling conflicts", read 2026-12-25.
+
+[^pijul-theory]: [Theory](https://pijul.org/manual/theory.html), "Conflicts and CRDTs", read 2026-12-25.
