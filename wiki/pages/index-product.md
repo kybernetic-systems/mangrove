@@ -21,3 +21,7 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 
 - [How Mangrove keeps history](explanation-history-and-conflicts.md) — How Mangrove records changes as patches, lets each copy choose them, and handles conflicts
 - [Leave conflict resolution to people](decision-people-resolve-conflicts.md) — When changes are ambiguous or leave an invalid state, people resolve it, by hand or by policy
+
+### The database
+
+- [Database options](reference-database-options.md) — How SQLite, Dolt, a database of our own and three other candidates meet Mangrove's needs
