@@ -25,3 +25,4 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 ### The database
 
 - [Database options](reference-database-options.md) — How SQLite, Dolt, a database of our own and three other candidates meet Mangrove's needs
+- [Build Mangrove's database on SQLite](decision-build-on-sqlite.md) — Each copy's data lives in SQLite, and Mangrove records patches in a layer of its own

@@ -62,7 +62,7 @@ Mangrove can still make money, from paid services such as organizing a company's
 
 The first version has no plugins, so its task system is built in Mangrove by hand, and becomes a plugin once plugins exist. It syncs only between devices that are near each other, over NFC, Bluetooth or the same LAN. It's built as a standalone app first, and networking comes after. Relays, and a Mangrove daemon running on a NAS, come later.[^agreed]
 
-What the database is built on is still being compared: SQLite, Dolt, or a database of our own.[^db]
+Each copy's data lives in SQLite, and Mangrove records patches in a layer of its own.[^db]
 
 [^agreed]: [#67](https://github.com/kybernetic-systems/mangrove/issues/67), "What was agreed".
 
@@ -80,4 +80,4 @@ What the database is built on is still being compared: SQLite, Dolt, or a databa
 
 [^security]: [Make owners responsible for their information's security](decision-owners-secure-their-information.md)
 
-[^db]: [#62](https://github.com/kybernetic-systems/mangrove/issues/62)
+[^db]: [Build Mangrove's database on SQLite](decision-build-on-sqlite.md)

@@ -43,7 +43,6 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 ## Still open
 
 - How patch theory applies to tables, rows, keys and constraints: [#61](https://github.com/kybernetic-systems/mangrove/issues/61).
-- What the database is built on: SQLite, Dolt or a database of our own: [#62](https://github.com/kybernetic-systems/mangrove/issues/62).
 - Whether transactions are invertible, and how: [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
 - How fine-grained access is, and how partial access affects the history someone receives: [#64](https://github.com/kybernetic-systems/mangrove/issues/64).
 - Integration policies and their defaults: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
