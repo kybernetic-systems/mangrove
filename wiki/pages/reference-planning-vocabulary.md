@@ -29,11 +29,11 @@ For example, if cycle time became a target, work could be split into meaningless
 
 ## Forecast
 
-An expectation that changes when circumstances change. Our forecast is the service level expectation, such as "85% of items finish within eight days", which holds for every item rather than one at a time.[^kanban][^sle] The Start date and Due date fields are forecasts too: they place items on GitHub's roadmap view, and they're updated when circumstances change.[^dow]
+An expectation that changes when circumstances change. Our forecast is the service level expectation, such as "85% of items finish within eight days", which holds for every item rather than one at a time.[^kanban][^sle] The Start date and Due date fields are forecasts too: they place items on GitHub's roadmap view, and they're updated when circumstances change.[^dow] So is a milestone's due date.[^milestones]
 
 ## Commitment
 
-A promise to others, made only when it can reasonably be kept, and never to an experiment succeeding. A commitment is written in the issue's description, because the Start date and Due date fields are forecasts.[^dow]
+A promise to others, made only when it can reasonably be kept, and never to an experiment succeeding. A commitment is written in the issue's description, because the Start date and Due date fields are forecasts,[^dow] or, for a version, in its milestone's description.[^milestones]
 
 For example, a team commits to a demo on a given date with what already works, rather than promising that a new feature will be in it.
 
@@ -46,3 +46,5 @@ For example, a team commits to a demo on a given date with what already works, r
 [^sle]: [The Kanban Guide](publication-kanban-guide.md#defining-and-visualizing-the-workflow), p. 2.
 
 [^dow]: [Definition of Workflow](reference-definition-of-workflow.md#fields)
+
+[^milestones]: [Definition of Workflow](reference-definition-of-workflow.md#milestones)

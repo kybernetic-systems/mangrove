@@ -30,6 +30,20 @@ An item can spawn children, as sub-issues. Children start in Backlog and compete
 
 Issues use GitHub's default labels, plus any added when a need arises.[^labels] Each issue's labels are chosen on their own merits, even when a label repeats its type.[^labels-independent]
 
+### Milestones
+
+Each version of Mangrove is a GitHub milestone. A milestone isn't a work item, so it's off the board and outside the WIP limits.[^milestones]
+
+These rules were planned in [#72](https://github.com/kybernetic-systems/mangrove/issues/72):
+
+- **The title** is the version number the release will carry, such as `0.1.0`.
+- **The description** says what the version is for: who it's for and what it lets them do. A commitment, such as a promise to the version's users, is written there too.
+- **The due date** is optional, and a forecast, like the Start date and Due date fields.
+- **Its issues** are those the version can't be released without. An issue is in at most one milestone. Research and process items, and the children of an issue in a milestone, join one only when the version needs them. Pull requests aren't given milestones: their issues are.
+- **An aborted issue leaves its milestone,** because a milestone's progress counts every closed issue, whatever its close reason.
+- **The current version** is the open milestone with the lowest version number. Its issues are one sign of what the work needs next when [pulling](#pulling).
+- **When the version is released,** its milestone closes. An issue still open in it turned out not to be needed for the version, so it moves to the next milestone or leaves it. How versions are released is researched in [#55](https://github.com/kybernetic-systems/mangrove/issues/55).
+
 ## Started and finished
 
 Planning and development are separate processes, and the whole workflow is a third. Each has its own started and finished points, and its own work in progress.[^points]
@@ -127,7 +141,7 @@ When an item's age passes the service level expectation, we decide whether to co
 ### Finishing, aborting and reopening
 
 - An item finishes when its last pull request merges. Its issue closes as completed, and the item moves to Resolved.[^statuses][^close-reasons]
-- An item can be aborted from any unresolved status. Close its issue as not planned, with the reason in a comment, and the board moves it to Resolved.[^close-reasons][^auto-close] Moving the item to Resolved by hand closes it as completed instead.[^auto-close]
+- An item can be aborted from any unresolved status. Close its issue as not planned, with the reason in a comment, and the board moves it to Resolved.[^close-reasons][^auto-close] Remove it from its milestone, if it has one. Moving the item to Resolved by hand closes it as completed instead.[^auto-close]
 - Only an issue closed as not planned can be reopened, and it goes back to Backlog. Completed work stays resolved, and follow-up work gets a new item.[^close-reasons]
 
 ### Metrics
@@ -140,14 +154,15 @@ Not set yet. It needs enough finished items to base it on their cycle times.[^ka
 
 ## Fields
 
-| Field      | Values                    | Use                                                         |
-| ---------- | ------------------------- | ----------------------------------------------------------- |
-| Status     | The five statuses         | Where the item is in the flow.                              |
-| Priority   | Urgent, High, Medium, Low | Which items are pulled first.                               |
-| Start date | A date                    | Optional. A forecast, which places the item on the roadmap. |
-| Due date   | A date                    | Optional. A forecast, which places the item on the roadmap. |
+| Field      | Values                    | Use                                                                                             |
+| ---------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
+| Status     | The five statuses         | Where the item is in the flow.                                                                  |
+| Priority   | Urgent, High, Medium, Low | Which items are pulled first.                                                                   |
+| Start date | A date                    | Optional. A forecast, which places the item on the roadmap.                                     |
+| Due date   | A date                    | Optional. A forecast, which places the item on the roadmap.                                     |
+| Milestone  | An open milestone         | Optional. The version that can't be released without the item, as in [Milestones](#milestones). |
 
-The dates are forecasts, updated when circumstances change. A commitment, such as a demo or a legal deadline, is written in the issue's description instead.[^issue-15]
+The dates are forecasts, updated when circumstances change. A commitment, such as a demo or a legal deadline, is written in the issue's description instead,[^issue-15] or, for a version, in its milestone's description.
 
 ## Automations
 
@@ -184,6 +199,8 @@ The project has GitHub's built-in workflows turned on. [The board in GitHub's AP
 [^visualize]: [Use GitHub Projects only to visualize the flow](decision-visualize-the-flow.md)
 
 [^pull-order]: [Choose among the highest-priority items when pulling](decision-choose-among-highest-priority.md)
+
+[^milestones]: [Track versions with GitHub milestones](decision-track-versions-with-milestones.md)
 
 [^issue-15]: [#15](https://github.com/kybernetic-systems/mangrove/issues/15)
 

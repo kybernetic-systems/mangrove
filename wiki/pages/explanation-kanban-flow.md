@@ -7,7 +7,7 @@ aliases:
 
 # How work flows
 
-Work flows through a Kanban board shaped around one fact: a person reviews more slowly than an agent writes. So review happens inside the phases it belongs to, the WIP limits hold new work back until the reviewer is ready, and the only forecast is how long items usually take. This page explains why. The exact statuses and policies are in the [Definition of Workflow](reference-definition-of-workflow.md).
+Work flows through a Kanban board shaped around one fact: a person reviews more slowly than an agent writes. So review happens inside the phases it belongs to, the WIP limits hold new work back until the reviewer is ready, and the main forecast is how long items usually take. This page explains why. The exact statuses and policies are in the [Definition of Workflow](reference-definition-of-workflow.md).
 
 ## Kanban, kept small
 
@@ -35,7 +35,7 @@ The reviewer also merges. When a pull request in a stack merges, its branch is d
 
 ## Committing to the work
 
-Backlog items are options: we haven't committed to any of them.[^kanban] The next one to plan comes from the highest priority that has an item nothing blocks. Among those, whoever pulls chooses the one that should come next, weighing what the work needs, what people have said they want, and the board's order, and gives the reason. People set the priorities, and can say which item they want next, so prioritization stays with people.[^pull-order]
+Backlog items are options: we haven't committed to any of them.[^kanban] The next one to plan comes from the highest priority that has an item nothing blocks. Among those, whoever pulls chooses the one that should come next, weighing what the work needs, what people have said they want, and the board's order, and gives the reason. People set the priorities, and can say which item they want next, so prioritization stays with people.[^pull-order] The items the current version needs are one sign of what comes next. A version is a milestone rather than an item, so it stays outside the flow and its limits.[^milestones]
 
 The commitment point is Ready for development. The reviewer crosses it by approving the plan, so the issue's timeline records who committed to the work, and when.[^statuses] It isn't where the work starts, though. Planning is work too, so planning and development are measured as separate processes, each with its own work in progress, and the whole workflow as a third.[^points] What we commit to is starting the work, not that it will succeed: many items are experiments, and a failed experiment still delivers what it was for, which is knowledge.[^kanban][^close-reasons]
 
@@ -45,7 +45,7 @@ We don't estimate or budget each item. Items are right-sized instead: one that l
 
 The service level expectation also tells us when an item needs attention. An item older than it isn't late: it's one of the 15% we expected. It's a prompt to decide whether to continue, split or abort it.[^kanban] Until we have enough history to set one, that's a judgement.[^dow]
 
-Promises are rarer. A commitment to others, such as a demo, is made only when it can reasonably be kept, and written in the issue's description.[^vocabulary]
+Promises are rarer. A commitment to others, such as a demo, is made only when it can reasonably be kept, and written in the issue's description, or for a version in its milestone's description.[^vocabulary]
 
 ## Finishing and aborting
 
@@ -94,3 +94,5 @@ Most of this rests on the team being one person and an agent. When the team grow
 [^time]: [Defer time tracking](decision-defer-time-tracking.md)
 
 [^assignees]: [Assign everyone working on an issue](decision-issue-assignees.md)
+
+[^milestones]: [Track versions with GitHub milestones](decision-track-versions-with-milestones.md)

@@ -27,6 +27,7 @@ Pages about how we track work: how the flow works, and the decisions behind its 
 - [Track work with GitHub Issues and Projects](decision-github-issues-and-projects.md) — Track work with GitHub Issues and an organization project, rather than Jira, Linear or Plane
 - [Use GitHub Projects only to visualize the flow](decision-visualize-the-flow.md) — GitHub Projects only visualizes the flow; it doesn't enforce our policies or measure the flow
 - [Use the project's status, not GitHub's issue statuses](decision-project-status.md) — The project's Status field is the one source of truth for status, not GitHub's issue statuses
+- [Track versions with GitHub milestones](decision-track-versions-with-milestones.md) — Track each version with a GitHub milestone, rather than a parent issue, an epic type or a label
 - [Keep GitHub's default labels](decision-default-labels.md) — Keep GitHub's nine default labels, rather than deleting them and creating our own
 - [Choose labels independently of other fields](decision-labels-independent-of-type.md) — Choose each issue's labels on their own merits, even when a label repeats the issue's type
 

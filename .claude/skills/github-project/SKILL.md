@@ -1,6 +1,6 @@
 ---
 name: github-project
-description: Work the Mangrove project board: read it, pull the next item within the WIP limits, move items, set priority and dates, finish, abort or reopen items, and read their status history. Use it whenever you look at the board or change an item on it.
+description: Work the Mangrove project board: read it, pull the next item within the WIP limits, move items, set priority and dates, finish, abort or reopen items, read their status history, and create, read and close milestones. Use it whenever you look at the board, change an item on it, or work with a milestone.
 argument-hint: "[what to do, such as read the board, pull the next item, or abort #12]"
 ---
 
@@ -48,11 +48,12 @@ query($org: String!, $number: Int!) {
             ... on IssueFieldSingleSelectValue { field { ... on IssueFieldSingleSelect { name } } name }
             ... on IssueFieldDateValue { field { ... on IssueFieldDate { name } } value } } }
           blockedBy(first: 10) { nodes { number state } }
+          milestone { title }
         } }
       } }
     }
   }
-}' --jq '.data.organization.projectV2.items.nodes[] | "#\(.content.number) [\(.status.name)] \([.content.issueFieldValues.nodes[] | {(.field.name): (.name // .value)}] | add) assignees=\([.content.assignees.nodes[].login] | join(",")) blockedBy=\([.content.blockedBy.nodes[] | select(.state == "OPEN") | .number] | join(",")) item=\(.id)"'
+}' --jq '.data.organization.projectV2.items.nodes[] | "#\(.content.number) [\(.status.name)] \([.content.issueFieldValues.nodes[] | {(.field.name): (.name // .value)}] | add) assignees=\([.content.assignees.nodes[].login] | join(",")) blockedBy=\([.content.blockedBy.nodes[] | select(.state == "OPEN") | .number] | join(",")) milestone=\(.content.milestone.title // "") item=\(.id)"'
 ```
 
 The query reads only open issues. They come back in the project's position order. The Kanban view sorts each column by priority, so to see a column as the board shows it, sort its items by priority and keep the position order among equal priorities. An item's open blockers are the `blockedBy` issues that are still open. Count the items in each status against the [WIP limits](../../../wiki/pages/reference-definition-of-workflow.md#controlling-work-in-progress).
@@ -63,7 +64,7 @@ Follow the [pulling policies](../../../wiki/pages/reference-definition-of-workfl
 
 1. Read the board.
 2. Find a status with capacity: Development pulls from Ready for development, and Planning pulls from Backlog.
-3. Find the highest priority that has items with no open blockers, and choose among those items the one that should come next. Weigh what the work needs next, such as an item others build on or, once versions are tracked, one the current version needs; what people have said they want, in the conversation or the issues; and the board's order, where the user may have arranged items to show a preference.
+3. Find the highest priority that has items with no open blockers, and choose among those items the one that should come next. Weigh what the work needs next, such as an item others build on or one in the current version's milestone, as in step 8; what people have said they want, in the conversation or the issues; and the board's order, where the user may have arranged items to show a preference.
 4. When the item is assigned to you, move it, as in step 4. Otherwise, ask the user who works on it.
 5. Tell the user which item you chose and why.
 
@@ -122,6 +123,8 @@ Follow the [policies on finishing, aborting and reopening](../../../wiki/pages/r
   gh issue close <N> --reason "not planned"
   ```
 
+  When it has a milestone, remove it with `gh issue edit <N> --remove-milestone`, because a milestone's progress counts every closed issue.
+
 - **Reopen** an issue closed as not planned with `gh issue reopen <N>`, then move it to Backlog. An issue closed as completed stays closed, and its follow-up work gets a new issue.
 
 ## 7. Read the status history
@@ -142,3 +145,28 @@ query($owner: String!, $repo: String!, $number: Int!) {
 ```
 
 The times are in UTC. The board's automations made the moves whose actor is `github-project-automation`. The events' `wasAutomated` field is false even for those. The filter keeps only this board's moves, since an issue can be on several projects. For every item's history, run this for each issue on the board.
+
+## 8. Work with milestones
+
+Each version is a milestone, as [Milestones](../../../wiki/pages/reference-definition-of-workflow.md#milestones) describes. `gh` fills in `{owner}` and `{repo}`.
+
+- **List** the milestones, with their numbers, states, due dates and progress:
+
+  ```bash
+  gh api 'repos/{owner}/{repo}/milestones?state=all' \
+    --jq '.[] | "\(.number) \(.title) [\(.state)] due=\(.due_on // "") open=\(.open_issues) closed=\(.closed_issues)"'
+  ```
+
+  The current version is the open milestone with the lowest version number.
+
+- **Read a milestone's issues:** `gh issue list --milestone <title> --state all`.
+- **Create** one, with its description, after agreeing on both with the user:
+
+  ```bash
+  gh api 'repos/{owner}/{repo}/milestones' -f title=<version> -f description=<what the version is for>
+  ```
+
+  Add `-f due_on=<YYYY-MM-DD>T00:00:00Z` for a due date, then list the milestones to check the day GitHub shows.
+
+- **Change** its description or due date: `gh api -X PATCH 'repos/{owner}/{repo}/milestones/<number>' -f description=<text>`, or `-f due_on=<YYYY-MM-DD>T00:00:00Z`.
+- **Close** it when the version is released, as [#55](https://github.com/kybernetic-systems/mangrove/issues/55) researches, after moving any open issue to the next milestone with `gh issue edit <N> --milestone <title>`, or out of it with `--remove-milestone`: `gh api -X PATCH 'repos/{owner}/{repo}/milestones/<number>' -f state=closed`.

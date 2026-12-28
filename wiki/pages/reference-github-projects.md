@@ -8,18 +8,20 @@ aliases:
 
 # The board in GitHub's API
 
-Our board is the organization project Mangrove, read and changed through GitHub's GraphQL API. The status and position live on the project, while priority, dates and everything else live on the issue. The API can read and change everything we use except the WIP limits, and each issue's timeline records every move. The `github-project` skill holds the queries.[^skill]
+Our board is the organization project Mangrove, read and changed through GitHub's GraphQL API. The status and position live on the project, while priority, dates and everything else live on the issue. Milestones live on the repository, and are changed through the REST API. The API can read and change everything we use except the WIP limits, and each issue's timeline records every move. The `github-project` skill holds the queries.[^skill]
 
 ## Where the data lives
 
-| Data                           | Lives on    | Read with                                     | Changed with                                       |
-| ------------------------------ | ----------- | --------------------------------------------- | -------------------------------------------------- |
-| Status                         | The project | `fieldValueByName(name: "Status")` on an item | `updateProjectV2ItemFieldValue`, with an option ID |
-| Position                       | The project | The order of the project's `items`            | `updateProjectV2ItemPosition`                      |
-| Priority, Start date, Due date | The issue   | `issueFieldValues` on the issue               | `setIssueFieldValue`                               |
-| Blockers                       | The issue   | `blockedBy` on the issue                      | `addBlockedBy` and `removeBlockedBy`               |
-| Assignees, type, labels        | The issue   | `gh issue view`                               | `gh issue edit`                                    |
-| Open or closed, and the reason | The issue   | `gh issue view --json state,stateReason`      | `gh issue close --reason` and `gh issue reopen`    |
+| Data                           | Lives on       | Read with                                     | Changed with                                       |
+| ------------------------------ | -------------- | --------------------------------------------- | -------------------------------------------------- |
+| Status                         | The project    | `fieldValueByName(name: "Status")` on an item | `updateProjectV2ItemFieldValue`, with an option ID |
+| Position                       | The project    | The order of the project's `items`            | `updateProjectV2ItemPosition`                      |
+| Priority, Start date, Due date | The issue      | `issueFieldValues` on the issue               | `setIssueFieldValue`                               |
+| Blockers                       | The issue      | `blockedBy` on the issue                      | `addBlockedBy` and `removeBlockedBy`               |
+| Assignees, type, labels        | The issue      | `gh issue view`                               | `gh issue edit`                                    |
+| Open or closed, and the reason | The issue      | `gh issue view --json state,stateReason`      | `gh issue close --reason` and `gh issue reopen`    |
+| An issue's milestone           | The issue      | `gh issue view --json milestone`              | `gh issue edit --milestone`                        |
+| Milestones                     | The repository | The REST API's `milestones`                   | The REST API's `milestones`                        |
 
 The skill holds a tested query or command for each of these.[^skill]
 
@@ -27,6 +29,7 @@ The skill holds a tested query or command for each of these.[^skill]
 - **Issue status:** GitHub also has its own issue statuses, in public preview, which the API reads as `status` on an issue. We use the project's Status field instead.[^project-status][^issues]
 - **Position:** the project's items come back in their manual position order, the only order the API offers, and `updateProjectV2ItemPosition` changes it.[^schema] The Kanban view sorts each column by priority.[^view] Within a column, an item can be dragged above or below other items of the same priority, but not past an item of another priority.[^reorder] GitHub's docs say a sorted board can't be reordered at all.[^layout] A drag within a priority changes the position the API returns, so the board and the API agree on the order of items with the same priority.[^drag] People can arrange items of one priority to show which they'd prefer next, and whoever pulls takes that into account.[^pull-order]
 - **Priority and the dates** are issue fields of the organization, not fields of the project, so they're set on the issue.[^skill][^issues]
+- **Milestones** belong to the repository, and the skill creates, changes and closes them with the REST API.[^skill] The project shows an issue's milestone in its Milestone field.[^fields]
 
 The IDs can be looked up by name in one query, so the skill doesn't store them.[^skill] The items query takes a filter, such as `is:open is:issue`, so a read skips resolved items.[^skill]
 
@@ -46,6 +49,8 @@ Flow metrics will be computed from these events and each issue's close reason, w
 [^skill]: [`.claude/skills/github-project/SKILL.md`](../../.claude/skills/github-project/SKILL.md)
 
 [^api]: [Using the API to manage Projects](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects), read 2026-12-08.
+
+[^fields]: The Mangrove project's fields, queried on 2026-12-28: it has a Milestone field of type `MILESTONE`.
 
 [^status]: The Mangrove project's Status field, queried on 2026-12-08.
 
