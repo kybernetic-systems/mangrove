@@ -35,7 +35,7 @@ Pages about how we track work: how the flow works, and the decisions behind its 
 - [Review inside Planning and Development](decision-board-statuses.md) — Five statuses, with plans reviewed in Planning and pull requests reviewed in Development
 - [Limit work in progress to protect the reviewer](decision-wip-limits.md) — One item in Development, and two shared by Planning and Ready for development
 - [Measure planning, development and the whole workflow](decision-started-and-finished-points.md) — Planning, development and the whole workflow each have their own started and finished points
-- [Pull the highest-priority unblocked item](decision-pull-order.md) — Pull the highest-priority unblocked item next, breaking ties by its position on the board
+- [Choose among the highest-priority items when pulling](decision-choose-among-highest-priority.md) — Pull the highest priority first, and choose among its unblocked items, giving the reason
 - [Assign everyone working on an issue](decision-issue-assignees.md) — An issue's assignees are everyone working on it, and who does what is discussed, not recorded
 
 ### Pull requests

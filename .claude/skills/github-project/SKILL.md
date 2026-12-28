@@ -63,8 +63,9 @@ Follow the [pulling policies](../../../wiki/pages/reference-definition-of-workfl
 
 1. Read the board.
 2. Find a status with capacity: Development pulls from Ready for development, and Planning pulls from Backlog.
-3. Choose the highest-priority item with no open blockers, taking the first in position order among equal priorities.
+3. Find the highest priority that has items with no open blockers, and choose among those items the one that should come next. Weigh what the work needs next, such as an item others build on or, once versions are tracked, one the current version needs; what people have said they want, in the conversation or the issues; and the board's order, where the user may have arranged items to show a preference.
 4. When the item is assigned to you, move it, as in step 4. Otherwise, ask the user who works on it.
+5. Tell the user which item you chose and why.
 
 When no status has capacity, or no item can be pulled, stop and ask the user what to do next.
 

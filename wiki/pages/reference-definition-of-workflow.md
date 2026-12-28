@@ -92,7 +92,7 @@ When no item can be pulled, Claude stops and asks Aadit what to do next. Urgent 
 ### Pulling
 
 - Pull an item only when its next status has capacity.[^wip]
-- Pull the highest-priority item that nothing blocks, and break ties by position on the board.[^pull-order]
+- Pull from the highest priority that has an item nothing blocks. Among those items, choose the one that should come next, by what the work needs, what people have said they want, and the board's order, and give the reason when you pull.[^pull-order]
 
 ### Planning
 
@@ -143,7 +143,7 @@ Not set yet. It needs enough finished items to base it on their cycle times.[^ka
 | Field      | Values                    | Use                                                         |
 | ---------- | ------------------------- | ----------------------------------------------------------- |
 | Status     | The five statuses         | Where the item is in the flow.                              |
-| Priority   | Urgent, High, Medium, Low | The order in which items are pulled.                        |
+| Priority   | Urgent, High, Medium, Low | Which items are pulled first.                               |
 | Start date | A date                    | Optional. A forecast, which places the item on the roadmap. |
 | Due date   | A date                    | Optional. A forecast, which places the item on the roadmap. |
 
@@ -183,7 +183,7 @@ The project has GitHub's built-in workflows turned on. [The board in GitHub's AP
 
 [^visualize]: [Use GitHub Projects only to visualize the flow](decision-visualize-the-flow.md)
 
-[^pull-order]: [Pull the highest-priority unblocked item](decision-pull-order.md)
+[^pull-order]: [Choose among the highest-priority items when pulling](decision-choose-among-highest-priority.md)
 
 [^issue-15]: [#15](https://github.com/kybernetic-systems/mangrove/issues/15)
 

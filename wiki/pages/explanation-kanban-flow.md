@@ -35,7 +35,7 @@ The reviewer also merges. When a pull request in a stack merges, its branch is d
 
 ## Committing to the work
 
-Backlog items are options: we haven't committed to any of them.[^kanban] The next one to plan is the highest-priority item that nothing blocks, with ties broken by its position on the board. People set both, so prioritization stays with people.[^pull-order]
+Backlog items are options: we haven't committed to any of them.[^kanban] The next one to plan comes from the highest priority that has an item nothing blocks. Among those, whoever pulls chooses the one that should come next, weighing what the work needs, what people have said they want, and the board's order, and gives the reason. People set the priorities, and can say which item they want next, so prioritization stays with people.[^pull-order]
 
 The commitment point is Ready for development. The reviewer crosses it by approving the plan, so the issue's timeline records who committed to the work, and when.[^statuses] It isn't where the work starts, though. Planning is work too, so planning and development are measured as separate processes, each with its own work in progress, and the whole workflow as a third.[^points] What we commit to is starting the work, not that it will succeed: many items are experiments, and a failed experiment still delivers what it was for, which is knowledge.[^kanban][^close-reasons]
 
@@ -77,7 +77,7 @@ Most of this rests on the team being one person and an agent. When the team grow
 
 [^statuses]: [Review inside Planning and Development](decision-board-statuses.md)
 
-[^pull-order]: [Pull the highest-priority unblocked item](decision-pull-order.md)
+[^pull-order]: [Choose among the highest-priority items when pulling](decision-choose-among-highest-priority.md)
 
 [^merge]: [The reviewer merges on approval](decision-reviewer-merges.md)
 

@@ -5,6 +5,7 @@ deciders:
   - Aadit Shah
 aliases:
   - Prioritization
+superseded_by: decision-choose-among-highest-priority.md
 ---
 
 # Pull the highest-priority unblocked item
