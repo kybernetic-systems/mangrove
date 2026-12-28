@@ -2,7 +2,6 @@
 description: How Mangrove records changes as patches, lets each copy choose them, and handles conflicts
 aliases:
   - Patches
-  - Patch theory
   - Version control
   - Conflicts
 ---
@@ -30,7 +29,7 @@ Two sets of changes are free of conflict only when both of these hold:[^agreed]
 - **No ambiguity:** they commute, so applying A then B gives the same state as applying B then A. When the two orders give different results, someone has to choose one.
 - **A valid state:** the result passes every validation, such as the schema's constraints. Changes that commute can still produce an invalid state, and it then has to be brought back to a valid one.
 
-Pijul's notion of commuting is different. In Pijul, "for any two changes A and B, either A and B can be applied in any order, or A depends on B, or B depends on A", and "conflicting changes always commute", because Pijul records the conflict in the repository's state.[^pijul] In Mangrove, changes are ambiguous when the two orders give different results. How the two notions relate is part of [#61](https://github.com/kybernetic-systems/mangrove/issues/61).
+Pijul's notion of commuting is different. In Pijul, "for any two changes A and B, either A and B can be applied in any order, or A depends on B, or B depends on A", and "conflicting changes always commute", because Pijul records the conflict in the repository's state.[^pijul] In Mangrove, changes are ambiguous when the two orders give different results. [Patch theory](explanation-patch-theory.md) compares the two: when conflicts are kept in the state, as in Pijul, every pair of changes that don't depend on each other commutes, an ambiguous pair is one whose merged state gives a value more than one candidate, and an invalid pair one whose merged state breaks a constraint.[^patch-theory]
 
 A schema change is an ordinary patch, but the patches that depend on it can't commute with it, so it forces an order.[^agreed]
 
@@ -42,7 +41,7 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 
 ## Still open
 
-- How patch theory applies to tables, rows, keys and constraints: [#61](https://github.com/kybernetic-systems/mangrove/issues/61).
+- How patch theory applies to tables, rows, keys and constraints, analysed in [Patch theory](explanation-patch-theory.md), which lists what remains open.
 - Whether transactions are invertible, and how: [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
 - How fine-grained access is, and how partial access affects the history someone receives: [#64](https://github.com/kybernetic-systems/mangrove/issues/64).
 - Integration policies and their defaults: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
@@ -60,6 +59,8 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 [^pijul]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), the introduction, "Change commutation" and "Pijul for Darcs users", read 2026-12-25.
 
 [^resolve]: [Leave conflict resolution to people](decision-people-resolve-conflicts.md)
+
+[^patch-theory]: [Patch theory](explanation-patch-theory.md), "Worked examples"
 
 [^pijul-conflicts]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), "Modeling conflicts", read 2026-12-25.
 
