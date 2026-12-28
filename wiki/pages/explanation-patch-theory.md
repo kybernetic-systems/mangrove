@@ -71,7 +71,7 @@ Structural rules like these say nothing about keys, foreign keys or checks. Thos
 
 Source: a selection of Bailis and others' Table 2, for invariants in SQL.[^bailis-table] SQLite's session extension reported `CONSTRAINT` for two inserts that broke a `UNIQUE` constraint together, the first row of the table.[^sqlite]
 
-Bailis and others show that changes like those marked "Yes" can't be kept valid on every copy without the copies coordinating.[^bailis-def] Mangrove's copies don't coordinate, so merging their changes can produce an invalid state, which has to be detected, then either kept or resolved. A foreign key could also add a dependency, from a child row to the patch that inserted its parent, as Pijul's hooks add dependencies from a language's meaning.[^pijul-deps]
+Bailis and others show that changes like those marked "Yes" can't be kept valid on every copy without the copies coordinating.[^bailis-def] Mangrove's copies don't coordinate, so merging their changes can produce an invalid state, which has to be detected, then either kept or resolved. Mangrove resolves it first: [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md). A foreign key could also add a dependency, from a child row to the patch that inserted its parent, as Pijul's hooks add dependencies from a language's meaning.[^pijul-deps]
 
 ### Handling an invalid merge
 
@@ -108,7 +108,7 @@ No pair depends on the other, so in Pijul's sense every pair commutes. That chan
 
 In Pijul, a resolution is always a change.[^pijul-conflicts] Darcs counts a conflict as resolved when a patch depends on every patch in it, and not when a patch depends on only one of them.[^darcs-model]
 
-A copy can also resolve a conflict before integrating the patches, rather than keeping it in its state. Then the conflicting state exists only while a person resolves it, and the copy stores the result. What follows from that, as our analysis:
+A copy can also resolve a conflict before integrating the patches, rather than keeping it in its state, as Mangrove does.[^resolve-first] Then the conflicting state exists only while a person resolves it, and the copy stores the result. What follows from that, as our analysis:
 
 - **The resolution is a patch,** which depends on every patch in the conflict. Other copies that take the conflicting patches together with the resolution don't have to resolve the conflict again.
 - **Patches are taken as a set:** a copy can take either conflicting patch alone, but one that takes both also takes a resolution.
@@ -139,7 +139,7 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 
 - Whether rows are identified by the patch that inserted them, and how that fits primary keys people choose.
 - Whether two equal values in a cell count as one.
-- How a conflict is shown, whether in a copy's state or to the person resolving it.
+- How a conflict is shown to the person resolving it.
 - How patches waiting for a resolution are shown, and how a resolution made by someone else is accepted.
 - Whether SQLite's session extension can record patches in this model, since it identifies rows by their primary key. [Build Mangrove's database on SQLite](decision-build-on-sqlite.md) starts from it, and leaves this to #61's findings.
 - How dropping a column or a table merges with concurrent changes to it.
@@ -195,6 +195,8 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 [^bailis-table]: [Coordination Avoidance in Database Systems](publication-coordination-avoidance.md), Table 2, p. 190, and Section 5, p. 191.
 
 [^sqlite]: [Database options](reference-database-options.md), "What the experiment showed"
+
+[^resolve-first]: [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md)
 
 [^sqlite-decision]: [Build Mangrove's database on SQLite](decision-build-on-sqlite.md)
 

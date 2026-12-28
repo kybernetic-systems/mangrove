@@ -92,8 +92,8 @@ So SQLite reports both kinds of conflict, ambiguity and invalid states, and leav
 
 - **The patch log:** which patches each copy has, who made them, and their metadata, in a format we design and document.
 - **Schema patches:** recording schema changes ourselves, and applying them before the patches that depend on them.
-- **Dependencies:** which patches depend on which, so that a copy can choose patches safely. [#61](https://github.com/kybernetic-systems/mangrove/issues/61) researches this.
-- **Conflicts in Mangrove's terms:** telling a real conflict from a pair that ends in the same state, and holding back changes that would leave an invalid state.
+- **Dependencies:** which patches depend on which, so that a copy can choose patches safely. [Patch theory](explanation-patch-theory.md) explains how they could work for tables.
+- **Conflicts in Mangrove's terms:** telling a real conflict from a pair that ends in the same state, and having a person resolve each conflict, with a patch, before the copy integrates it.[^resolve-first]
 - **Access:** who can read and change what, and who can read the history.
 - **Sync** between copies.
 
@@ -176,6 +176,8 @@ A database of our own would fit patch theory exactly, but everything would have 
 [^rebaser]: [`sqlite3rebaser_create`](https://www.sqlite.org/session/sqlite3rebaser_create.html), read 2026-12-25.
 
 [^experiment]: An experiment run on 2026-12-26, on Linux, with `rusqlite` 0.44.0 and SQLite 3.55.0, as described under "Repeating the experiment". The Android build used NDK 30.
+
+[^resolve-first]: [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md)
 
 [^serverless]: [SQLite is serverless](https://www.sqlite.org/serverless.html), read 2026-12-26.
 

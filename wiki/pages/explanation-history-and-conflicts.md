@@ -27,9 +27,11 @@ When you give someone access, you choose a policy for integrating their patches 
 Two sets of changes are free of conflict only when both of these hold:[^agreed]
 
 - **No ambiguity:** they commute, so applying A then B gives the same state as applying B then A. When the two orders give different results, someone has to choose one.
-- **A valid state:** the result passes every validation, such as the schema's constraints. Changes that commute can still produce an invalid state, and it then has to be brought back to a valid one.
+- **A valid state:** the result passes every validation, such as the schema's constraints. Changes that commute can still produce an invalid state, and a person then resolves it before their copy integrates the changes.[^resolve-first]
 
 Pijul's notion of commuting is different. In Pijul, "for any two changes A and B, either A and B can be applied in any order, or A depends on B, or B depends on A", and "conflicting changes always commute", because Pijul records the conflict in the repository's state.[^pijul] In Mangrove, changes are ambiguous when the two orders give different results. [Patch theory](explanation-patch-theory.md) compares the two: when conflicts are kept in the state, as in Pijul, every pair of changes that don't depend on each other commutes, an ambiguous pair is one whose merged state gives a value more than one candidate, and an invalid pair one whose merged state breaks a constraint.[^patch-theory]
+
+When patches conflict, a person resolves the conflict before their copy integrates them. The resolution is itself a patch, which depends on every patch in the conflict, so other copies take it with them and don't resolve the conflict again. A copy never holds a conflict, so its data always meets its constraints, and views and forms never show a broken state.[^resolve-first]
 
 A schema change is an ordinary patch, but the patches that depend on it can't commute with it, so it forces an order.[^agreed]
 
@@ -37,7 +39,7 @@ A schema change is an ordinary patch, but the patches that depend on it can't co
 
 A person does, either by hand or through a policy they've defined.[^resolve] A conflict can have more than one resolution, and a CRDT that picks one automatically may pick one the person didn't intend.[^agreed]
 
-A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it applies the edits from both sides of a conflict without resolving it, so no information is lost, and its repositories represent conflicts as a regular state.[^pijul-conflicts] Its manual notes that an automatic rule for choosing a side would keep it a CRDT, but wouldn't model conflicts accurately.[^pijul-theory] A CRDT that represents conflicts this way leaves their resolution to people, as Mangrove's decision requires.
+A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it applies the edits from both sides of a conflict without resolving it, so no information is lost, and its repositories represent conflicts as a regular state.[^pijul-conflicts] Its manual notes that an automatic rule for choosing a side would keep it a CRDT, but wouldn't model conflicts accurately.[^pijul-theory] A CRDT that represents conflicts this way leaves their resolution to people, as Mangrove's decision requires. Mangrove differs here: a person resolves a conflict before their copy integrates it, so a copy never holds one, at the cost of conflicting patches waiting for a resolution.[^resolve-first]
 
 ## Still open
 
@@ -59,6 +61,8 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 [^pijul]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), the introduction, "Change commutation" and "Pijul for Darcs users", read 2026-12-25.
 
 [^resolve]: [Leave conflict resolution to people](decision-people-resolve-conflicts.md)
+
+[^resolve-first]: [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md)
 
 [^patch-theory]: [Patch theory](explanation-patch-theory.md), "Worked examples"
 

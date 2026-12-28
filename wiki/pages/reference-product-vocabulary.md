@@ -36,7 +36,7 @@ A reusable set of systems. Installing a plugin gives you systems that you're fre
 
 ### Patch
 
-The record of one transaction that changed the database, with its metadata. A transaction that only reads, such as the query behind a view, makes no patch.[^agreed] [How Mangrove keeps history](explanation-history-and-conflicts.md) explains patches.
+The record of one transaction that changed the database, with its metadata. A transaction that only reads, such as the query behind a view, makes no patch.[^agreed] [How Mangrove keeps history](explanation-history-and-conflicts.md) explains patches, and [Patch theory](explanation-patch-theory.md) the theory behind them.
 
 ### Copy
 
@@ -44,7 +44,11 @@ What each person keeps on their own devices: the data they're allowed to see, ma
 
 ### Conflict
 
-What two sets of changes have when they're ambiguous, because applying them in different orders gives different states, or when together they produce an invalid state.[^agreed] A person resolves it, by hand or through a policy.[^resolve]
+What two sets of changes have when they're ambiguous, because applying them in different orders gives different states, or when together they produce an invalid state.[^agreed] A person resolves it, by hand or through a policy,[^resolve] before their copy integrates the patches, and the resolution is itself a patch.[^resolve-first]
+
+### Resolution
+
+A patch that resolves a conflict. It depends on every patch in the conflict, so other copies take it with them and don't resolve the conflict again.[^resolve-first]
 
 ### Integration policy
 
@@ -79,6 +83,8 @@ The user or organization that a piece of data or a system belongs to. The owner 
 [^agreed]: [#67](https://github.com/kybernetic-systems/mangrove/issues/67), "What was agreed".
 
 [^components]: [Call the parts of a system components](decision-call-parts-components.md)
+
+[^resolve-first]: [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md)
 
 [^resolve]: [Leave conflict resolution to people](decision-people-resolve-conflicts.md)
 
