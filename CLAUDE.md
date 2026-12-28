@@ -18,7 +18,7 @@ CI runs these checks on every pull request, and all of them must pass. Run the o
 
 This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and its root index is `wiki/pages/index.md`.
 
-- **Check the wiki first.** Before answering a question about the project, such as what was decided and why, what was researched, or how something works, use the `wiki-query` skill.
+- **Query the wiki with its skill.** To find out what the wiki says, such as what was decided and why, what was researched, or how something works, use the `wiki-query` skill, so the answer keeps its provenance. Read pages directly when you're editing them, or finding the lines a change makes stale.
 - **Keep the provenance.** When you pass on what the wiki says, keep the labels and the citations: what the wiki **states**, what you **inferred** and from what, and what was **not found**.
 - **Ask before you update the wiki.** When a session produces something worth keeping, such as a decision and its reasons, research findings, or an explanation of how something works, ask the user whether to add it to the wiki. Use the `wiki-update` skill only after they agree.
 - **Keep the wiki in good shape.** After changing the wiki, run the `wiki-lint` skill. When the user asks for a deeper review, use the `wiki-review` skill.
@@ -27,11 +27,15 @@ This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and
 
 - **Project knowledge** goes in the wiki: decisions and their reasons, research, and how things work.
 - **Project management** goes in GitHub: plans, status and discussion of work belong in issues, the project board and pull requests. Look there for context on current work.
-- **Your private auto-memory** keeps only the user's personal working preferences.
+- **Your private auto-memory** keeps only what's specific to the user, such as their personal preferences. Guidance that would help anyone working on the project goes in this file or a skill, through an issue and a pull request. When it's unclear which, ask the user.
 
 ## Work tracking
 
 Work is tracked on the Mangrove project board. Before you plan, develop or review an item, or open, review or merge a pull request, read the [Definition of Workflow](wiki/pages/reference-definition-of-workflow.md) and follow its policies.
+
+Work the board with the `work-loop` skill. When someone says they merged, reviewed or moved something, run the loop until every item assigned to you waits on someone else, then ask what to do next.
+
+When a question doesn't block the next step, record it as open, in its issue or page or as a research item, and move on. Development covers the whole life cycle, from planning to maintenance, so answers can come during it.
 
 ## Writing instructions for agents
 
