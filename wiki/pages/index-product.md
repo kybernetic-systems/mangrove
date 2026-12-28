@@ -6,6 +6,10 @@ description: What Mangrove is, who it's for, how it keeps history, and the words
 
 Pages about Mangrove itself: what it is and who it's for, how it records changes and handles conflicts, and the decisions behind them.
 
+## Indexes
+
+- [Inverting patches](index-inverting-patches.md) — How patches could be inverted, and the research on undo and keeping old values behind it
+
 ## Pages
 
 ### What Mangrove is

@@ -140,7 +140,7 @@ A database of our own would fit patch theory exactly, but everything would have 
 ## Still open
 
 - How schema patches, dependencies and Mangrove's conflicts would be recorded on top of SQLite: [Patch theory](explanation-patch-theory.md#still-open) lists what's still open.
-- Whether patches should be invertible: [#63](https://github.com/kybernetic-systems/mangrove/issues/63). Changesets can be inverted and detect conflicts over old values; patchsets do neither.
+- Whether patches should be invertible: [Inverting patches](reference-inverting-patches.md). Changesets can be inverted and detect conflicts over old values; patchsets do neither.
 - Whether the session extension runs on Android phones and builds for iOS inside a Tauri app. It built for Android, but wasn't run there.
 - Whether Dolt runs schema changes inside transactions.
 - Turso's newer database, which its team describes as having offline sync, wasn't looked at: it's in beta.[^libsql]

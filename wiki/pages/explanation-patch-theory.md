@@ -52,7 +52,7 @@ This section and the worked examples are our analysis. They follow Pijul's rules
 - **Rows are identified by the patch that inserted them,** as Pijul identifies a line by its change and position.[^pijul-theory] A primary key is then data, which a constraint keeps unique, rather than what identifies the row.
 - **Rows have no order.** Many of Pijul's conflicts are about order: two lines inserted in the same place.[^pijul-crdt] A table is a set of rows, and a row's cells are named by their columns, so that kind of conflict doesn't arise.
 - **An update replaces a cell's value,** as Pijul replaces a line by deleting it and adding another. So it depends on the patch that set the value it replaces.[^pijul-deps]
-- **A delete marks a row as deleted,** as Pijul marks an edge dead, so the row's content stays.[^pijul-theory] It depends on the patch that inserted the row.
+- **A delete marks a row as deleted,** as Pijul marks an edge dead, so the row's content stays.[^pijul-theory] It depends on the patches that set the row's values: the insert, and any updates since. Whether a copy keeps deleted rows or rebuilds them from those patches is open in [Inverting patches](reference-inverting-patches.md).
 - **Tables and columns are identified by the patch that created them,** with their names separate, as Pijul separates a file's name from its inode.[^pijul-theory] A rename then commutes with the changes to the data. Renaming one column to two names, or giving two columns one name, is a conflict, as it is for files in Pijul.[^pijul-conflicts]
 - **A change that uses a column depends on the patch that created it,** as an added line depends on its context.[^pijul-deps] This is why a schema change forces an order.[^history]
 
@@ -143,8 +143,8 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 - How patches waiting for a resolution are shown, and how a resolution made by someone else is accepted.
 - Whether SQLite's session extension can record patches in this model, since it identifies rows by their primary key. [Build Mangrove's database on SQLite](decision-build-on-sqlite.md) starts from it, and leaves this to #61's findings.
 - How dropping a column or a table merges with concurrent changes to it.
-- Whether patches can be inverted: [#63](https://github.com/kybernetic-systems/mangrove/issues/63). Pijul keeps a deleted line's content, removes a change from history only along with every change that depends on it, and keeps change labels on edges so that a reverted deletion merges correctly.[^pijul-theory][^pijul-unrecord] Darcs relates conflicts to inverses: if A conflicts with B, B depends on A's inverse.[^darcs-conflictors]
-- **Not read:** formal work on Darcs' theory, such as Jacobson's formalization with inverse semigroups, Swierstra and Löh's "The semantics of version control", and Angiuli and others' "Homotopical patch theory"; and research on version control for relational databases, such as OrpheusDB and Decibel.
+- Whether patches can be inverted: [Inverting patches](reference-inverting-patches.md). Pijul keeps a deleted line's content, removes a change from history only along with every change that depends on it, and keeps change labels on edges so that a reverted deletion merges correctly.[^pijul-theory][^pijul-unrecord] Darcs relates conflicts to inverses: if A conflicts with B, B depends on A's inverse.[^darcs-conflictors]
+- Formal work on Darcs' theory and research on versioned relational databases, such as [Jacobson's formalization](publication-darcs-patch-theory-inverse-semigroups.md), [Swierstra and Löh's semantics](publication-semantics-of-version-control.md), [OrpheusDB](publication-orpheusdb.md) and [Decibel](publication-decibel.md), were read for [Inverting patches](reference-inverting-patches.md), and haven't yet been weighed for merging tables.
 
 [^pijul-why]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), the introduction, read 2026-12-28.
 

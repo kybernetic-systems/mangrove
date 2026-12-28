@@ -14,11 +14,11 @@ Every transaction that changes Mangrove's database is recorded as a patch. Each 
 
 A transaction that changes the database becomes a commit, recorded as a patch with its metadata. Every kind of statement that changes the database is part of a patch: changes to data, to the schema and to access alike. Transaction control is what records a patch, one for each transaction. A transaction that only reads, such as the query behind a view, makes no patch.[^agreed] The statements are written in SQL.[^sql]
 
-Whether every transaction should be invertible, including a `DELETE`, isn't decided, nor whether a commit should store its inverse.[^agreed] [#63](https://github.com/kybernetic-systems/mangrove/issues/63) researches both.
+Whether every transaction should be invertible, including a `DELETE`, isn't decided, nor whether a commit should store its inverse.[^agreed] [Inverting patches](reference-inverting-patches.md) compares the ways, for [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
 
 ## Copies and history
 
-Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed]
+Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed] So a deleted row's values stay readable in the history, in the patch that inserted it.[^inverting]
 
 When you give someone access, you choose a policy for integrating their patches into your copy, such as by hand or automatically.[^agreed] Which policy should be the default, and whether it depends on the person's role, is researched in [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 
@@ -44,7 +44,7 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 ## Still open
 
 - How patch theory applies to tables, rows, keys and constraints, analysed in [Patch theory](explanation-patch-theory.md), which lists what remains open.
-- Whether transactions are invertible, and how: [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
+- Whether transactions are invertible, and how: [Inverting patches](reference-inverting-patches.md) says what we'd need to find out first.
 - How fine-grained access is, and how partial access affects the history someone receives: [#64](https://github.com/kybernetic-systems/mangrove/issues/64).
 - Integration policies and their defaults: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 - How identities sign, rotate and revoke: [#66](https://github.com/kybernetic-systems/mangrove/issues/66).
@@ -69,3 +69,5 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 [^pijul-conflicts]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), "Modeling conflicts", read 2026-12-25.
 
 [^pijul-theory]: [Theory](https://pijul.org/manual/theory.html), "Conflicts and CRDTs", read 2026-12-25.
+
+[^inverting]: [Inverting patches](reference-inverting-patches.md), "Deleted data and erasure".
