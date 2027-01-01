@@ -45,7 +45,7 @@ Our reading: Mangrove's history of patches behaves like transaction time, and an
 
 ## Where we use it
 
-[Inverting patches](reference-inverting-patches.md) uses it for the difference between a correction and a change, for compensating rather than changing the past, and for vacuuming as a way to erase history.
+[Inverting patches](reference-inverting-patches.md) uses it for the difference between a correction and a change, for compensating rather than changing the past, and for vacuuming as a way to erase history. [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md) uses its warning about vacuuming.
 
 [^p4]: Section 1.1, p. 4.
 

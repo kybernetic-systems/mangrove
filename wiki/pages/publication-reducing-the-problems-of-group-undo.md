@@ -55,7 +55,7 @@ We read the copy Aadit supplied on 2026-12-29. Page numbers are the printed ones
 - **DistEdit,** Prakash and Knister's editor, reorders a linear history to move the command to the end. Its transformations are undefined for commands on regions that touch or overlap, it costs time quadratic in the length of the history, and it doesn't solve the Order Puzzle.[^p138]
 - **Abowd and Dix** keep placeholders for deleted characters, so undo can reinsert them in order. The list of placeholders has to be updated with every later command, even if it's never used.[^p138]
 
-Our reading: Mangrove's patches change rows and cells, not positions in a text. If a row is identified by the patch that inserted it, an inverse needs no shifting, so the problem of Example 1 doesn't arise. The concurrent-deletes case does: two patches that delete the same row, where one is undone. Abowd and Dix's placeholders resemble keeping deleted rows marked deleted, and GINA's test resembles SQLite checking old values when it applies a changeset.
+Our reading: Mangrove's patches change rows and cells, not positions in a text. A row is identified by a key made when it's inserted,[^uuid] so an inverse needs no shifting, so the problem of Example 1 doesn't arise. The concurrent-deletes case does: two patches that delete the same row, where one is undone. Abowd and Dix's placeholders resemble keeping deleted rows marked deleted, and GINA's test resembles SQLite checking old values when it applies a changeset.
 
 ## Where we use it
 
@@ -76,3 +76,5 @@ Our reading: Mangrove's patches change rows and cells, not positions in a text. 
 [^p137]: "Complexity", "Evaluation" and "Discussion", p. 137.
 
 [^p138]: "Discussion", p. 138.
+
+[^uuid]: [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md)

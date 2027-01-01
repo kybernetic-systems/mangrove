@@ -79,12 +79,13 @@ Two copies of a small task list were changed in different ways, then each applie
 | Two deletes of one row                            | `NOTFOUND`, `NOTFOUND`       | Yes                                 | Free of conflict, but reported |
 | A child row inserted, its parent deleted          | `FOREIGN_KEY`, `FOREIGN_KEY` | Yes, both with a broken foreign key | Invalid together               |
 
-Four more results:
+Five more results:
 
 - **A read-only transaction** recorded no changes.
 - **Inverting** a changeset of an update, a delete and an insert, then applying the inverse, returned the copy to where it started. Inverting a patchset failed with `SQLITE_CORRUPT`.
 - **A schema change** recorded nothing. A's `ALTER TABLE` added a column, and its next insert was recorded. Applied to B, which didn't have the column, the insert was skipped, with no conflict and no error.
 - **Rolling back** a transaction with an `ALTER TABLE` in it left the table as it was.
+- **UUIDv7 keys,** tried on 2027-01-01 in a `WITHOUT ROWID` table with a 16-byte `BLOB` key and a `UNIQUE` title: the session extension recorded and inverted changes to it. Two inserts with different keys and the same title gave `CONSTRAINT`, inserts with different titles merged cleanly, and only an insert with a key already present gave `CONFLICT`.
 
 So SQLite reports both kinds of conflict, ambiguity and invalid states, and leaves them to a handler. But it reports some pairs that end in the same state, and it misses a schema change and the changes that depend on it. A handler that omits a foreign key conflict commits an invalid state.
 
@@ -135,12 +136,12 @@ A database of our own would fit patch theory exactly, but everything would have 
 6. For inverting, record an update, a delete and an insert in one transaction, then apply the changeset's inverse to the same copy and compare it with how it started. Then record a delete as a patchset, and invert it.
 7. For a schema change, record an `ALTER TABLE … ADD COLUMN` on A in one session, then an insert that uses the new column in another, and apply both to B.
 8. For rolling back, run an `ALTER TABLE … ADD COLUMN` in a transaction, roll it back, and count the table's columns.
-9. To build for Android, add the target `aarch64-linux-android` with `rustup`, and point Cargo's linker and the C compiler for that target at the Android NDK's `clang`.
+9. For UUIDv7 keys, create a `WITHOUT ROWID` table with a `BLOB` primary key and a `UNIQUE` title, generate keys with `now_v7` from the `uuid` crate, version 1.30.1, and repeat steps 3 and 4 for inserts with the same title, with different titles and with the same key, then invert an update.
+10. To build for Android, add the target `aarch64-linux-android` with `rustup`, and point Cargo's linker and the C compiler for that target at the Android NDK's `clang`.
 
 ## Still open
 
 - How schema patches, dependencies and Mangrove's conflicts would be recorded on top of SQLite: [Patch theory](explanation-patch-theory.md#still-open) lists what's still open.
-- Whether patches should be invertible: [Inverting patches](reference-inverting-patches.md). Changesets can be inverted and detect conflicts over old values; patchsets do neither.
 - Whether the session extension runs on Android phones and builds for iOS inside a Tauri app. It built for Android, but wasn't run there.
 - Whether Dolt runs schema changes inside transactions.
 - Turso's newer database, which its team describes as having offline sync, wasn't looked at: it's in beta.[^libsql]

@@ -10,16 +10,17 @@ aliases:
 
 # Inverting patches
 
-A patch can be inverted when Mangrove can work out the patch that undoes it, which needs what the patch replaced. There are four ways to get it. A patch can store its inverse, as SQLite's changesets do, which makes a large delete as big as the insert that added the rows. It can store only what's new, as patchsets do, which is smallest but detects no changed cells and needs a replay of the history to undo. It can refer to the patches whose values it replaces, as Pijul and Automerge do, which stays small only with short references, and isn't built on SQLite. Or it can't be inverted at all.
+A patch can be inverted when Mangrove can work out the patch that undoes it, which needs what the patch replaced. There are four ways to get it. A patch can store its inverse, as SQLite's changesets do, which makes a large delete as big as the insert that added the rows. It can store only what's new, as patchsets do, which is smallest but detects no changed cells and needs a replay of the history to undo. It can refer to the patches whose values it replaces, as Pijul and Automerge do, which stays small only with short references, and isn't built on SQLite. Or it can't be inverted at all. Mangrove stores each patch's inverse in it, as changesets do,[^inverses] and lets each user decide whether to keep snapshots and prune the patches before them.[^snapshots]
 
-Every inverse of a patch that replaces values is partial: it applies only while the data still holds what its patch left, so undoing a patch that later patches changed is a conflict, and an inverse that applies cleanly can still leave wrong data behind, in work that read what it undid. Who can read deleted data doesn't depend on inverses, because a history keeps a row's values in the patch that inserted it. The research doesn't settle how Mangrove should invert patches yet: [What we'd need to find out](#what-wed-need-to-find-out) lists what would.
+Every inverse of a patch that replaces values is partial: it applies only while the data still holds what its patch left, so undoing a patch that later patches changed is a conflict, and an inverse that applies cleanly can still leave wrong data behind, in work that read what it undid. Who can read deleted data doesn't depend on inverses, because a history keeps a row's values in the patch that inserted it, until that patch is pruned.
 
 ## What inverses are for
 
+- **Switching branches.** To switch from branch A to branch B, a copy undoes the patches only A has and applies the patches only B has, in one transaction.[^inverses] Our analysis: no patch both branches have can depend on one only A has, because a branch holds every patch its patches depend on. But the copy may have applied shared patches after A's, so it undoes its latest patches, newest first, back to A's first, then re-applies the shared ones and applies B's. The inverse of the latest patch always applies, if the patch recorded everything it did,[^jacobson-p4] so the undoing never meets the conflicts in [Undoing after later changes](#undoing-after-later-changes). Re-applying and applying can conflict like any merge.
 - **Undoing a patch long after it was made,** by applying its inverse as a new patch. In version 2.5, `darcs rollback` recorded a new patch reversing the selected changes. In version 2.18.6, it applies their inverse to the working tree for the user to record.[^darcs-rollback] Dolt's revert makes a new commit that reverses the changes in the commits given.[^dolt-revert]
 - **Leaving a patch out of a copy,** or removing it from one. Pijul removes a change only together with every change that depends on it.[^pijul-unrecord] Darcs' `obliterate` removes patches from the local repository only.[^darcs-man]
 - **Seeing what a patch replaced,** for auditing. A changeset shows the old and new values of each changed field, which a patchset doesn't.[^sqlite-intro]
-- **Merging,** in Darcs, which requires every patch to have an inverse: to merge, it inverts one patch and commutes the inverse with the other.[^darcs-theory] Two Darcs patches conflict when one's inverse and the other can't be commuted.[^jacobson-p7] In our analysis, Mangrove doesn't need inverses to merge if its rows are identified by the patch that inserted them, as patch theory proposes, because a patch then names what it changes without depending on its position.[^patch-theory-rows]
+- **Merging,** in Darcs, which requires every patch to have an inverse: to merge, it inverts one patch and commutes the inverse with the other.[^darcs-theory] Two Darcs patches conflict when one's inverse and the other can't be commuted.[^jacobson-p7] In our analysis, Mangrove doesn't need inverses to merge, because its rows are identified by a key made when they're inserted, so a patch names what it changes without depending on its position.[^uuid][^patch-theory-rows]
 
 ## What an inverse needs
 
@@ -41,7 +42,7 @@ Each patch holds the old values it replaced, as a changeset does: every value of
 - **Size:** a delete stores every value of every row it deletes. Deleting 1,000 rows gave a changeset as large as the insert that added them: 246,905 bytes for rows of about 250 bytes, and 39,905 bytes for small rows like a task's.[^exp]
 - **Deleted data:** a delete carries the deleted values to every copy that takes it.[^sqlite-intro]
 - **Conflicts:** found by comparing values, as [Undoing after later changes](#undoing-after-later-changes) shows.[^exp]
-- **On SQLite:** the session extension records changesets and inverts them.[^sqlite-invert] Rebasing, which carries one copy's conflict resolutions to other copies, works only on changesets.[^sqlite-rebase]
+- **On SQLite:** the session extension records changesets and inverts them.[^sqlite-invert] Rebasing, which carries one copy's conflict resolutions to other copies, is experimental, and works only on changesets.[^sqlite-rebase]
 
 ### 2. Patches store only what's new, and inverses come from the history
 
@@ -57,7 +58,7 @@ Each patch holds only new values, as a patchset does: a delete stores only the p
 
 [#63](https://github.com/kybernetic-systems/mangrove/issues/63) framed this option as deleting by marking data deleted, as Pijul does. It's broader: each patch names the earlier patches or operations whose values it replaces or deletes, rather than copying the values.
 
-- **Prior art:** Pijul's deletion marks the edges to some content as dead, rather than removing it, and records the flags each edge had before and after. Its inverse is a new change with no content of its own, which depends on the original.[^pijul-theory][^pijul-change] In Automerge, each operation lists the operations it overwrites, by their identifiers, and a delete is only that list.[^automerge-spec] Patch theory's analysis of tables, which is ours and undecided, proposes the same for rows.[^patch-theory]
+- **Prior art:** Pijul's deletion marks the edges to some content as dead, rather than removing it, and records the flags each edge had before and after. Its inverse is a new change with no content of its own, which depends on the original.[^pijul-theory][^pijul-change] In Automerge, each operation lists the operations it overwrites, by their identifiers, and a delete is only that list.[^automerge-spec] Patch theory's analysis of tables first proposed the same for rows, before option 1 was chosen.[^patch-theory]
 - **Two ways to undo a delete:**
   - **3a. Keep deleted rows, marked deleted,** as Pijul keeps dead content in its graph. Undoing a delete unmarks the rows. The cost moves into the copy, which keeps every deleted row. cr-sqlite keeps such markers for deleted rows in its clock tables.[^crsqlite]
   - **3b. Rebuild deleted rows from the patches they refer to:** the insert, and any later updates. That's replay limited to the patches named, so it costs less than option 2's, but more than 3a.
@@ -83,15 +84,15 @@ Undoing is a new patch that someone writes by hand.
 
 ## Comparison
 
-|                                                | 1. Stores its inverse | 2. Inverse from history | 3. Refers to what it replaces      | 4. Not invertible |
-| ---------------------------------------------- | --------------------- | ----------------------- | ---------------------------------- | ----------------- |
-| Undo needs                                     | The patch             | Replaying the history   | The patches it names, or kept rows | A person          |
-| Detects a cell changed since                   | By value              | No                      | By which patch set it              | Not applicable    |
-| Large delete, small rows, measured or modelled | 39,905 B              | 11,012 B                | 12,044 to 181,012 B                | 11,012 B          |
-| Deleted values in the delete                   | Yes                   | No                      | No                                 | No                |
-| Deleted values in the history                  | Yes                   | Yes                     | Yes                                | Yes               |
-| Works with SQLite's tools                      | Changesets, rebasing  | Patchsets               | Mangrove's own layer               | Patchsets         |
-| Needs a record of which patch set each value   | Not to invert         | Not to invert           | Yes, to invert                     | No                |
+|                                                | 1. Stores its inverse             | 2. Inverse from history | 3. Refers to what it replaces      | 4. Not invertible |
+| ---------------------------------------------- | --------------------------------- | ----------------------- | ---------------------------------- | ----------------- |
+| Undo needs                                     | The patch                         | Replaying the history   | The patches it names, or kept rows | A person          |
+| Detects a cell changed since                   | By value                          | No                      | By which patch set it              | Not applicable    |
+| Large delete, small rows, measured or modelled | 39,905 B                          | 11,012 B                | 12,044 to 181,012 B                | 11,012 B          |
+| Deleted values in the delete                   | Yes                               | No                      | No                                 | No                |
+| Deleted values in the history                  | Yes                               | Yes                     | Yes                                | Yes               |
+| Works with SQLite's tools                      | Changesets, experimental rebasing | Patchsets               | Mangrove's own layer               | Patchsets         |
+| Needs a record of which patch set each value   | Not to invert                     | Not to invert           | Yes, to invert                     | No                |
 
 ## Sizes
 
@@ -151,7 +152,7 @@ Later work that only read what a patch wrote isn't found by any of these conflic
 
 ## Deleted data and erasure
 
-An insert records every value of the new row,[^sqlite-intro] so under every option the history keeps a deleted row's values in the patch that inserted it, and in the patches that updated it. Options 1 and 3 differ only in how the delete is stored: a copy of the values, or a reference to them. So who can read deleted data is decided by who can read the history, and anyone with read access sees the history.[^history]
+An insert records every value of the new row,[^sqlite-intro] so under every option the history keeps a deleted row's values in the patch that inserted it, and in the patches that updated it, until those patches are pruned. Options 1 and 3 differ only in how the delete is stored: a copy of the values, or a reference to them. So who can read deleted data is decided by who can read the history, and anyone with read access sees the history.[^history]
 
 Erasing data for good is a different operation in every system read:
 
@@ -173,6 +174,17 @@ What the law asks:
 
 These are guidance and a national decision, not legal advice for Mangrove.
 
+## Snapshots
+
+A snapshot is a copy of the database at one point. SQLite takes one from a live database with `VACUUM INTO`, whose output is "a consistent snapshot of the original database", or with its backup API.[^sqlite-vacuum][^sqlite-backup] Mangrove offers snapshots, pruning and exporting both, and each user decides whether and when to use them: never, snapshots only, snapshots with pruning, or snapshots and old patches kept in a data warehouse.[^snapshots]
+
+- **Going back in time:** load the nearest snapshot and undo or apply a few patches, rather than undoing every patch since. To go back from a snapshot, a copy needs the patches before it, and their inverses.[^snapshots] Storing some versions whole is what makes old versions cheap to recreate.[^versioning]
+- **New peers:** a snapshot names the patches it contains, so a new peer can take it instead of every patch, and still depend on those patches. It holds only what the peer may read, which [#70](https://github.com/kybernetic-systems/mangrove/issues/70) researches.[^snapshots]
+- **Pruning:** deleting the patches before a snapshot saves space and removes old data. Finck notes that pruning a blockchain doesn't anonymise data, because a node keeps what it needs to rebuild the old state.[^finck-p35] Snodgrass warns that removing old states changes what past states look like afterwards, and logs each removal.[^snodgrass-vacuum] Pruning can keep each patch's identity and delete its contents, as XTDB's first version and Pijul keep content apart from the history,[^xtdb1][^pijul-partials] so later patches can still depend on it.[^snapshots] A changeset applies to the current state, by key and old values, not by replaying history, so a copy that pruned can still take a patch it never received, such as one another copy made before the snapshot.[^sqlite-apply] It can't undo that patch past the snapshot.
+- **What pruning costs:** before the point a copy pruned to, it can reach only the states it kept snapshots of, and it can't switch to a branch that split off before that point unless it has a snapshot of that branch.[^snapshots]
+
+Our analysis: because a delete stores the values it deleted, pruning erases a value from a copy only once the value is deleted, a snapshot is taken after the delete, and the delete itself is pruned.
+
 ## Schema changes
 
 Our analysis: dropping a table or a column removes its values. Under option 1, its inverse stores every value it dropped. Under option 3, the values stay in the patches that added them, or in the copy as in 3a, and a concurrent update to a dropped cell is found only if the drop names every patch that set a value in the column. Under options 2 and 4, the values are found only by replaying the history. The session extension doesn't record schema changes at all, so Mangrove records them itself.[^sqlite-decision]
@@ -187,25 +199,29 @@ The experiments ran on 2026-12-28, with rusqlite 0.44.0 and its bundled SQLite 3
 4. **Undoing after later changes:** for each case in the table above, record a changeset, make the later change, then apply the changeset's inverse, omitting conflicts, and note the conflict types reported.
 5. **Algebra:** invert a changeset twice and compare the bytes, and concatenate a changeset with its inverse.
 
-The model of option 3's delete adds references to the patchset's 11,012 bytes. A row gets one reference for each patch that set a value in it: 1, 2 and 5 in the three cases. The references are either a list of the distinct 32-byte patch hashes, with an index into it for each reference, of a fixed width of 1 byte for up to 128 patches and 2 bytes for up to 16,384, or a 4-byte identifier for each reference.
+The model of option 3's delete adds references to the patchset's 11,012 bytes. A row gets one reference for each patch that set a value in it: 1, 2 and 5 in the three cases. The references are either a list of the distinct 32-byte patch hashes, with an index into it for each reference, every index as wide as a varint needs for the largest: 1 byte for up to 128 patches and 2 bytes for up to 16,384, or a 4-byte identifier for each reference.
 
-## What we'd need to find out
+## What was chosen
 
-This section is our analysis. Making every patch invertible looks worth it: inverses let a copy undo a patch, leave one out, and see what it replaced. Option 3 looks like the best way, because it inverts without copying deleted values, as Pijul does, and can reuse the record of which patch set each value that dependencies need. But it isn't settled, so there's no decision yet. These would settle it:
+- **Option 1:** every patch stores its inverse, as changesets do. Switching branches needs inverses that are local to each patch, and SQLite already records and inverts changesets, and has an experimental rebaser for them. Option 3's smaller deletes don't matter at a family's scale, and snapshots with pruning handle the copies of deleted values.[^inverses]
+- **Snapshots and pruning,** with when to use them left to each user's policy.[^snapshots]
+- **Rows identified by a UUIDv7 primary key,** which the session extension needs a primary key for, with a natural key, where the data has one, as a unique constraint.[^uuid]
 
-- **Measure option 3 on SQLite,** in [#83](https://github.com/kybernetic-systems/mangrove/issues/83): build its record of which patch set each value, with short references, and measure the size of patches and of that record, and the cost of writes, against changesets.
-- **Choose between 3a and 3b,** also measured in #83: keeping deleted rows in the copy, or rebuilding them from the patches they came from.
-- **Decide what undo means to people:** undoing your own last change, or reverting any patch; whether a correction differs from a change; and who may undo whose patches.
-- **Decide what happens to work that read an undone patch:** undo it too, re-run it, flag it to a person, or leave it; and whether patches record what they read, by row or by cell.
-- **Decide how inverses and erasure fit together,** in [#84](https://github.com/kybernetic-systems/mangrove/issues/84).
+[#83](https://github.com/kybernetic-systems/mangrove/issues/83), which would have measured option 3, was closed as not planned.
 
 ## Still open
 
-- How a patch refers to what it replaces: which patch, or which operation in it, and how a reference is written.
+- What undo means to people: undoing your own last change, or reverting any patch; whether a correction differs from a change; and who may undo whose patches.
+- What happens to work that read an undone patch: undo it too, re-run it, flag it to a person, or leave it; and whether patches record what they read, by row or by cell.
+- How inverses, snapshots and erasure fit together: [#84](https://github.com/kybernetic-systems/mangrove/issues/84).
+- The default policy for snapshots and pruning.[^snapshots]
+- How the record of which patch set each value, which dependencies need, is kept, and what it costs: provenance records can cost more than the data.[^provenance]
+- How a patch that changes access is inverted.
+- Whether a prune leaves a record in the history, as Snodgrass logs each vacuuming.[^snodgrass-vacuum]
 - What the inverse of a resolution is. Undoing a resolution brings back the conflict it resolved, which a copy can't hold.[^resolve]
 - Whether two people who undo the same patch make one inverse or two. Two inverses that restore the same value would conflict with each other. Logoot-Undo makes one, by counting undos for each patch,[^logoot-count] while in Sun's editor each undo counts, so an even number leaves the operation in place.[^sun00-p196]
 - What undoing one of two patches that made the same change does. Ressel and Gunzenhäuser, and Sun, keep a character deleted when one of two concurrent deletes of it is undone, because a change and its undo shouldn't affect anyone else's work.[^ressel-p135][^sun02-p339]
-- What a patch records for values no patch wrote explicitly, such as defaults, generated columns and rows deleted by a cascading foreign key.
+- What a patch records for values no patch wrote explicitly, such as defaults, generated columns and rows deleted by a cascading foreign key, so that its inverse restores everything it did.
 - Whether redoing an undo is the inverse of the inverse, which changesets already allow.[^exp] Ressel and Gunzenhäuser, and Sun, redo by undoing the undo, and Sun keeps an undo only as a mark on the original.[^ressel-p132][^sun00-p195]
 
 [^darcs-rollback]: The `darcs rollback` source, in [darcs 2.18.6](https://hackage-content.haskell.org/package/darcs-2.18.6/docs/src/Darcs.UI.Commands.Rollback.html) and [darcs 2.5](https://hackage.haskell.org/package/darcs-2.5/docs/src/Darcs-Commands-Rollback.html), read on 2026-12-28.
@@ -387,3 +403,15 @@ This section is our analysis. Making every patch invertible looks worth it: inve
 [^snodgrass-p421]: [Snodgrass 1999](publication-time-oriented-database-applications.md), pp. 19, 421.
 
 [^snodgrass-vacuum]: [Snodgrass 1999](publication-time-oriented-database-applications.md), pp. 269–272.
+
+[^inverses]: [Store each patch's inverse in it](decision-store-inverses-in-patches.md)
+
+[^snapshots]: [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md)
+
+[^uuid]: [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md)
+
+[^sqlite-vacuum]: SQLite, ["VACUUM"](https://www.sqlite.org/lang_vacuum.html), "VACUUM with an INTO clause", read on 2027-01-01.
+
+[^sqlite-backup]: SQLite, ["Using the SQLite Online Backup API"](https://www.sqlite.org/backup.html), read on 2027-01-01.
+
+[^finck-p35]: [Finck 2019](publication-blockchain-and-the-gdpr.md), p. 35.

@@ -26,6 +26,9 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 - [How Mangrove keeps history](explanation-history-and-conflicts.md) — How Mangrove records changes as patches, lets each copy choose them, and handles conflicts
 - [Leave conflict resolution to people](decision-people-resolve-conflicts.md) — When changes are ambiguous or leave an invalid state, people resolve it, by hand or by policy
 - [Resolve conflicts before integrating them](decision-resolve-conflicts-before-integrating.md) — A person resolves each conflict before their copy integrates it, and the resolution is a patch
+- [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md) — Every row has a UUIDv7 primary key, and its natural key, if it has one, is a unique constraint
+- [Store each patch's inverse in it](decision-store-inverses-in-patches.md) — Every patch stores what it replaced, as SQLite's changesets do, so it can be inverted on its own
+- [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md) — Mangrove can snapshot a copy and prune patches before a snapshot, and each user decides when
 - [Patch theory](explanation-patch-theory.md) — How Darcs and Pijul define patches, dependencies and conflicts, and how that could apply to tables
 - [A Categorical Theory of Patches](publication-categorical-theory-of-patches.md) — Mimram and Di Giusto's paper on merging patches into files that can hold conflicts
 - [Coordination Avoidance in Database Systems](publication-coordination-avoidance.md) — Bailis and others' paper on which database invariants survive merging divergent copies

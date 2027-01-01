@@ -14,11 +14,11 @@ Every transaction that changes Mangrove's database is recorded as a patch. Each 
 
 A transaction that changes the database becomes a commit, recorded as a patch with its metadata. Every kind of statement that changes the database is part of a patch: changes to data, to the schema and to access alike. Transaction control is what records a patch, one for each transaction. A transaction that only reads, such as the query behind a view, makes no patch.[^agreed] The statements are written in SQL.[^sql]
 
-Whether every transaction should be invertible, including a `DELETE`, isn't decided, nor whether a commit should store its inverse.[^agreed] [Inverting patches](reference-inverting-patches.md) compares the ways, for [#63](https://github.com/kybernetic-systems/mangrove/issues/63).
+Every transaction is invertible, including a `DELETE`: each patch stores the old values it replaced, as SQLite's changesets do, so a copy can undo its latest patches to switch branches.[^inverses] [Inverting patches](reference-inverting-patches.md) compares the ways to invert patches. Rows are identified by a UUIDv7 key, and a table's natural key, where the data has one, is a unique constraint, so two copies adding the same row conflict on it.[^uuid]
 
 ## Copies and history
 
-Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed] So a deleted row's values stay readable in the history, in the patch that inserted it.[^inverting]
+Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed] So a deleted row's values stay readable in the history, in the patches that inserted and deleted it, until those patches are pruned.[^inverting] Each person can also keep snapshots of their copy, and prune the patches before a snapshot, if and when their policy says.[^snapshots]
 
 When you give someone access, you choose a policy for integrating their patches into your copy, such as by hand or automatically.[^agreed] Which policy should be the default, and whether it depends on the person's role, is researched in [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 
@@ -44,7 +44,8 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 ## Still open
 
 - How patch theory applies to tables, rows, keys and constraints, analysed in [Patch theory](explanation-patch-theory.md), which lists what remains open.
-- Whether transactions are invertible, and how: [Inverting patches](reference-inverting-patches.md) says what we'd need to find out first.
+- What undo means to people, and what happens to work that read an undone patch: [Inverting patches](reference-inverting-patches.md).
+- How to erase data from every copy: [#84](https://github.com/kybernetic-systems/mangrove/issues/84).
 - How fine-grained access is, and how partial access affects the history someone receives: [#64](https://github.com/kybernetic-systems/mangrove/issues/64).
 - Integration policies and their defaults: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 - How identities sign, rotate and revoke: [#66](https://github.com/kybernetic-systems/mangrove/issues/66).
@@ -71,3 +72,9 @@ A CRDT doesn't have to pick one, though. Pijul is a CRDT,[^pijul-theory] yet it 
 [^pijul-theory]: [Theory](https://pijul.org/manual/theory.html), "Conflicts and CRDTs", read 2026-12-25.
 
 [^inverting]: [Inverting patches](reference-inverting-patches.md), "Deleted data and erasure".
+
+[^inverses]: [Store each patch's inverse in it](decision-store-inverses-in-patches.md)
+
+[^uuid]: [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md)
+
+[^snapshots]: [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md)

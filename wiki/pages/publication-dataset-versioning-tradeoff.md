@@ -29,7 +29,7 @@ We read the published PDF on 2026-12-28.
 
 ## Where we use it
 
-[Inverting patches](reference-inverting-patches.md) uses it for the cost of rebuilding old values from patches, and for caching some of them.
+[Inverting patches](reference-inverting-patches.md) uses it for the cost of rebuilding old values from patches, and [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md) for keeping snapshots.
 
 [^p1348]: Section 2, p. 1348, including Table 1.
 

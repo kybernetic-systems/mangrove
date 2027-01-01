@@ -50,6 +50,14 @@ What two sets of changes have when they're ambiguous, because applying them in d
 
 A patch that resolves a conflict. It depends on every patch in the conflict, so other copies take it with them and don't resolve the conflict again.[^resolve-first]
 
+### Branch
+
+A line of work in a copy. Switching from one branch to another undoes the patches only the old branch has and applies the ones only the new branch has, in one operation.[^inverses] How branches relate to the patches a copy includes isn't decided yet.
+
+### Snapshot
+
+A copy of the database at one point, which names the patches it contains. People can keep snapshots to go back in time, to give a new peer, or to prune the patches before them, if and when their policy says.[^snapshots]
+
 ### Integration policy
 
 How someone's patches are brought into your copy, such as by hand or automatically. You choose it when you give them access.[^agreed] The default isn't decided: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
@@ -89,3 +97,7 @@ The user or organization that a piece of data or a system belongs to. The owner 
 [^resolve]: [Leave conflict resolution to people](decision-people-resolve-conflicts.md)
 
 [^security]: [Make owners responsible for their information's security](decision-owners-secure-their-information.md)
+
+[^inverses]: [Store each patch's inverse in it](decision-store-inverses-in-patches.md)
+
+[^snapshots]: [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md)

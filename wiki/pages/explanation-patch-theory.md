@@ -8,7 +8,7 @@ aliases:
 
 # Patch theory
 
-Patch theory treats a history as a set of patches rather than a sequence of snapshots: any two patches either commute, so they can be applied in either order, or one depends on the other. Pijul adds that a merge always succeeds, because a conflict becomes part of the state instead of stopping the merge. Applied to tables, this suggests identifying each row by the patch that inserted it, treating an update like replacing a line, and checking keys and other constraints as invariants. Merging two copies' changes then gives a state in which what Mangrove calls a conflict is visible: a value with more than one candidate, a change to a deleted row, or a broken constraint. A copy can keep that state, as Pijul does, or have a person resolve it first, with a patch that depends on every patch in the conflict. The research was done for [#61](https://github.com/kybernetic-systems/mangrove/issues/61). How it applies to tables is our analysis, and is marked as such.
+Patch theory treats a history as a set of patches rather than a sequence of snapshots: any two patches either commute, so they can be applied in either order, or one depends on the other. Pijul adds that a merge always succeeds, because a conflict becomes part of the state instead of stopping the merge. Applied to tables, this suggests identifying each row by something made when it's inserted, which Mangrove makes a UUIDv7 key, treating an update like replacing a line, and checking keys and other constraints as invariants. Merging two copies' changes then gives a state in which what Mangrove calls a conflict is visible: a value with more than one candidate, a change to a deleted row, or a broken constraint. A copy can keep that state, as Pijul does, or have a person resolve it first, with a patch that depends on every patch in the conflict. The research was done for [#61](https://github.com/kybernetic-systems/mangrove/issues/61). How it applies to tables is our analysis, and is marked as such.
 
 ## Patches, dependencies and commuting
 
@@ -49,10 +49,10 @@ This section and the worked examples are our analysis. They follow Pijul's rules
 
 ### What a patch changes
 
-- **Rows are identified by the patch that inserted them,** as Pijul identifies a line by its change and position.[^pijul-theory] A primary key is then data, which a constraint keeps unique, rather than what identifies the row.
+- **Rows are identified by a key made when they're inserted,** a UUIDv7, as Pijul identifies a line by the change that added it.[^pijul-theory][^uuid] A key people choose, such as a person's email address, is then data, which a `UNIQUE` constraint keeps unique, rather than what identifies the row.
 - **Rows have no order.** Many of Pijul's conflicts are about order: two lines inserted in the same place.[^pijul-crdt] A table is a set of rows, and a row's cells are named by their columns, so that kind of conflict doesn't arise.
 - **An update replaces a cell's value,** as Pijul replaces a line by deleting it and adding another. So it depends on the patch that set the value it replaces.[^pijul-deps]
-- **A delete marks a row as deleted,** as Pijul marks an edge dead, so the row's content stays.[^pijul-theory] It depends on the patches that set the row's values: the insert, and any updates since. Whether a copy keeps deleted rows or rebuilds them from those patches is open in [Inverting patches](reference-inverting-patches.md).
+- **A delete removes the row and stores its values,** so the delete can be inverted, where Pijul marks an edge dead and keeps its content.[^pijul-theory][^inverses] It depends on the patches that set the row's values: the insert, and any updates since.
 - **Tables and columns are identified by the patch that created them,** with their names separate, as Pijul separates a file's name from its inode.[^pijul-theory] A rename then commutes with the changes to the data. Renaming one column to two names, or giving two columns one name, is a conflict, as it is for files in Pijul.[^pijul-conflicts]
 - **A change that uses a column depends on the patch that created it,** as an added line depends on its context.[^pijul-deps] This is why a schema change forces an order.[^history]
 
@@ -68,6 +68,8 @@ Structural rules like these say nothing about keys, foreign keys or checks. Thos
 | Foreign key      | Its parent is deleted                 | Yes                       |
 | Foreign key      | Its parent is deleted, with a cascade | No                        |
 | `AUTO_INCREMENT` | Both insert                           | Yes                       |
+
+This is why Mangrove's keys are UUIDv7s, which copies make without coordinating.[^uuid]
 
 Source: a selection of Bailis and others' Table 2, for invariants in SQL.[^bailis-table] SQLite's session extension reported `CONSTRAINT` for two inserts that broke a `UNIQUE` constraint together, the first row of the table.[^sqlite]
 
@@ -85,8 +87,8 @@ Each row is a pair of changes made on two copies of a task list, with rows ident
 
 | Change on A, change on B                | Depends on the other?                      | Ambiguous?                              | Valid after both?                               | The merged state                   | SQLite reported           |
 | --------------------------------------- | ------------------------------------------ | --------------------------------------- | ----------------------------------------------- | ---------------------------------- | ------------------------- |
-| Inserts with different keys             | No                                         | No                                      | Yes                                             | Both rows                          | Nothing                   |
-| Inserts with the same key               | No                                         | No                                      | No: key not unique                              | Both rows, breaking the key        | `CONFLICT`                |
+| Inserts with different natural keys     | No                                         | No                                      | Yes                                             | Both rows                          | Nothing                   |
+| Inserts with the same natural key       | No                                         | No                                      | No: natural key not unique                      | Both rows, breaking the key        | `CONSTRAINT`              |
 | Different values in the same cell       | No                                         | Yes                                     | Yes                                             | The cell has two candidates        | `DATA`                    |
 | The same value in the same cell         | No                                         | Only if equal values don't count as one | Yes                                             | The cell has the value twice       | `DATA`                    |
 | Different cells in one row              | No                                         | No                                      | Yes                                             | Both changes                       | Nothing                   |
@@ -101,7 +103,7 @@ No pair depends on the other, so in Pijul's sense every pair commutes. That chan
 
 - **Applied one after the other as ordinary SQL,** an ambiguous pair gives different results in the two orders, which is how Mangrove defines it.[^history] Merged as in Pijul, it gives one state in which a value has more than one candidate, such as a cell with two values or a deleted row with a new value.
 - **Invalid pairs** aren't ambiguous, but break a constraint.
-- **Identifying rows by patch** turns inserts with the same key, which [Database options](reference-database-options.md) classes as ambiguous, into an invalid pair. Bailis and others give the same example: in a payroll, two copies each insert a different user with ID 5, and their merge breaks the key.[^bailis-example]
+- **Identifying rows by a key made when they're inserted** turns inserts of the same row, which [Database options](reference-database-options.md) classes as ambiguous, into an invalid pair on their natural key.[^uuid] Bailis and others give the same example: in a payroll, two copies each insert a different user with ID 5, and their merge breaks the key.[^bailis-example]
 - **The same value twice** is free of conflict only if equal values count as one.
 
 ## Resolving a conflict
@@ -137,13 +139,13 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 
 ## Still open
 
-- Whether rows are identified by the patch that inserted them, and how that fits primary keys people choose.
 - Whether two equal values in a cell count as one.
 - How a conflict is shown to the person resolving it.
 - How patches waiting for a resolution are shown, and how a resolution made by someone else is accepted.
-- Whether SQLite's session extension can record patches in this model, since it identifies rows by their primary key. [Build Mangrove's database on SQLite](decision-build-on-sqlite.md) starts from it, and leaves this to #61's findings.
+- Whether changesets fit tables and columns identified by the patch that created them, since a changeset matches a table by its name and primary-key columns, and skips a change to a table that doesn't match.[^sqlite-tables]
+- How a resolution merges two rows that turned out to be the same, keeping one key and pointing the other row's foreign keys at it.[^uuid]
 - How dropping a column or a table merges with concurrent changes to it.
-- Whether patches can be inverted: [Inverting patches](reference-inverting-patches.md). Pijul keeps a deleted line's content, removes a change from history only along with every change that depends on it, and keeps change labels on edges so that a reverted deletion merges correctly.[^pijul-theory][^pijul-unrecord] Darcs relates conflicts to inverses: if A conflicts with B, B depends on A's inverse.[^darcs-conflictors]
+- How undoing an old patch works, now that every patch stores its inverse:[^inverses] [Inverting patches](reference-inverting-patches.md) lists what's open. Pijul keeps a deleted line's content, removes a change from history only along with every change that depends on it, and keeps change labels on edges so that a reverted deletion merges correctly.[^pijul-theory][^pijul-unrecord] Darcs relates conflicts to inverses: if A conflicts with B, B depends on A's inverse.[^darcs-conflictors]
 - Formal work on Darcs' theory and research on versioned relational databases, such as [Jacobson's formalization](publication-darcs-patch-theory-inverse-semigroups.md), [Swierstra and Löh's semantics](publication-semantics-of-version-control.md), [OrpheusDB](publication-orpheusdb.md) and [Decibel](publication-decibel.md), were read for [Inverting patches](reference-inverting-patches.md), and haven't yet been weighed for merging tables.
 
 [^pijul-why]: [Why Pijul?](https://pijul.org/manual/why_pijul.html), the introduction, read 2026-12-28.
@@ -205,3 +207,9 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 [^dolt-merges]: [Merges](https://www.dolthub.com/docs/sql-reference/version-control/merges), read 2026-12-25.
 
 [^pijul-unrecord]: [`pijul unrecord`](https://pijul.org/manual/reference/unrecord.html), read 2026-12-28.
+
+[^uuid]: [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md)
+
+[^inverses]: [Store each patch's inverse in it](decision-store-inverses-in-patches.md)
+
+[^sqlite-tables]: [Database options](reference-database-options.md), "What the session extension records"

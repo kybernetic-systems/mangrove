@@ -8,9 +8,12 @@ This index lists the comparison of ways to invert patches, and the publications 
 
 ## Pages
 
-### The comparison
+### The comparison and what was chosen
 
 - [Inverting patches](reference-inverting-patches.md) — How patches could be inverted, what each way stores and costs, and what happens to deleted data
+- [Store each patch's inverse in it](decision-store-inverses-in-patches.md) — Every patch stores what it replaced, as SQLite's changesets do, so it can be inverted on its own
+- [Offer snapshots and pruning, and leave when to use them to policy](decision-leave-snapshots-to-policy.md) — Mangrove can snapshot a copy and prune patches before a snapshot, and each user decides when
+- [Identify rows by a UUIDv7 key](decision-identify-rows-by-uuidv7.md) — Every row has a UUIDv7 primary key, and its natural key, if it has one, is a unique constraint
 
 ### Inverses in patch theory
 
