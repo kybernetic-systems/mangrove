@@ -1,0 +1,75 @@
+0. The build and the connection's defaults:
+   SQLite: 3.55.0
+   foreign-key compile option: DEFAULT_FOREIGN_KEYS
+   foreign_keys: 1
+   defensive: false
+1. A broken foreign key, with the default settings:
+   error: FOREIGN KEY constraint failed
+2. A broken foreign key, with foreign keys turned off:
+   ok
+   broken foreign keys found by foreign_key_check: 1
+3. A broken CHECK:
+   error: CHECK constraint failed: amount > 0
+4. A broken CHECK, with ignore_check_constraints on:
+   ok
+5. A duplicate primary key, with ignore_check_constraints still on:
+   error: UNIQUE constraint failed: item.id
+6. A duplicate UNIQUE value:
+   error: UNIQUE constraint failed: item.code
+7. A NULL in a NOT NULL column:
+   error: NOT NULL constraint failed: item.name
+8. An UPDATE that would duplicate a UNIQUE value:
+   error: UNIQUE constraint failed: item.code
+   rows stored: 2
+8b. UPDATEs that would duplicate a primary key, or store a NULL:
+   error: UNIQUE constraint failed: item.id
+   error: NOT NULL constraint failed: item.name
+8c. An upsert whose insert would duplicate a UNIQUE value updates the existing row instead:
+   ok
+   rows with code a: 1:upserted
+8d. UPDATE OR REPLACE that would duplicate a UNIQUE value deletes the row it clashes with:
+   ok
+   ids and codes: 1:a,3:h
+9. INSERT OR IGNORE with a duplicate primary key:
+   ok
+   names with id 1: upserted
+10. INSERT OR REPLACE with a duplicate UNIQUE value:
+   ok
+   ids and codes: 3:h,6:a
+11. A NULL in a NOT NULL ON CONFLICT REPLACE column with a default:
+   ok
+   name stored: unnamed
+12. The same without a default:
+   error: NOT NULL constraint failed: undefaulted.name
+13. Two NULL keys in a rowid table with a TEXT PRIMARY KEY:
+   ok
+   rows stored: 2
+14. A NULL key in a WITHOUT ROWID table:
+   error: NOT NULL constraint failed: unkeyed.id
+15. A NULL key in a STRICT rowid table:
+   error: NOT NULL constraint failed: strict.id
+15b. A duplicate key in a WITHOUT ROWID table, and in a STRICT table:
+   error: UNIQUE constraint failed: wr.id
+   error: UNIQUE constraint failed: strict.id
+16. Declaring NOT NULL over a stored NULL by editing the schema, with defensive mode as it starts:
+   ok
+   declaration: CREATE TABLE loose (name TEXT NOT NULL)
+   integrity_check: NULL value in loose.name
+17. The same with defensive mode on:
+   error: table sqlite_master may not be modified
+   declaration: CREATE TABLE loose (name TEXT)
+18. Applying a changeset whose insert clashes with a local UNIQUE value:
+   UNIQUE : SQLITE_CHANGESET_CONSTRAINT; applied; then 1:local
+   UNIQUE ON CONFLICT REPLACE: no conflict reported; applied; then 2:remote
+   UNIQUE ON CONFLICT IGNORE: no conflict reported; applied; then 1:local
+19. Applying a changeset that breaks a foreign key, with foreign keys on, when the handler omits the conflict:
+   SQLITE_CHANGESET_FOREIGN_KEY; applied; then 1 row, 1 broken
+20. Applying a changeset whose insert duplicates a local primary key:
+   omitted: SQLITE_CHANGESET_CONFLICT; applied; then 1:local
+   replaced: SQLITE_CHANGESET_CONFLICT; applied; then 1:remote
+21. Applying a changeset into a table whose trigger ignores a clashing insert:
+   no conflict reported; applied; then 1:local
+22. Applying a changeset that deletes a parent whose local child cascades:
+   no conflict reported; applied; then 0 parents, 0 children
+23. Recording an insert whose primary key is NULL, in a rowid table:
+   empty changeset; no conflict reported; applied; then 0 rows

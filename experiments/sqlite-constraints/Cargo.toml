@@ -1,0 +1,11 @@
+[package]
+name = "sqlite-constraints"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Rusqlite's bundled build is the likeliest way for Mangrove to use SQLite, so the experiment uses it.
+[dependencies]
+rusqlite = { version = "=0.44.0", features = ["bundled", "session"] }
+
+[workspace]
