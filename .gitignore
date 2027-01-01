@@ -3,3 +3,6 @@ node_modules/
 dist/
 
 *.tsbuildinfo
+
+# Papers and other sources supplied for reading; their publication pages keep what we took from them.
+wiki/sources/
