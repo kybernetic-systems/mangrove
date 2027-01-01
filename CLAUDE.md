@@ -21,6 +21,7 @@ This project has a wiki in `wiki/`. Its conventions are in `wiki/CLAUDE.md`, and
 - **Query the wiki with its skill.** To find out what the wiki says, such as what was decided and why, what was researched, or how something works, use the `wiki-query` skill, so the answer keeps its provenance. Read pages directly when you're editing them, or finding the lines a change makes stale.
 - **Keep the provenance.** When you pass on what the wiki says, keep the labels and the citations: what the wiki **states**, what you **inferred** and from what, and what was **not found**.
 - **Ask before you update the wiki.** When a session produces something worth keeping, such as a decision and its reasons, research findings, or an explanation of how something works, ask the user whether to add it to the wiki. Use the `wiki-update` skill only after they agree.
+- **Research with its skill.** For research an issue covers, or any research for the project, use the `research` skill. The research an issue covers counts as agreed to be recorded, so it writes its pages without asking again.
 - **Keep the wiki in good shape.** After changing the wiki, run the `wiki-lint` skill. When the user asks for a deeper review, use the `wiki-review` skill.
 
 ## Where knowledge belongs

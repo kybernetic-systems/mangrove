@@ -249,10 +249,12 @@ The tool is part of the root package, so `vp install` at the repository root ins
 
 ## Skills
 
-Claude works with the wiki through five skills in `.claude/skills/`:
+Claude works with the wiki through seven skills in `.claude/skills/`:
 
 - `wiki-query` answers a question from the wiki, with provenance.
 - `wiki-update` adds or changes pages, after the user has agreed that something should be recorded.
 - `wiki-lint` runs the lint tool and reports the results.
 - `wiki-review` looks for problems a tool can't find, such as contradictions, stale claims and missing pages, and proposes changes.
+- `research` researches a question into the wiki: it reads sources in parallel, follows citations, writes publication, concept and problem pages, and has the result questioned. Its readers are `source-reader` agents, defined in `.claude/agents/`, which can only read files, and a hook keeps them to the wiki, the experiments and the session's scratchpad.
+- `socratic-review` questions pages through adversarial reviewers who ask rather than correct. Its reviewers are `socratic-reviewer` agents, which have no tools to edit files.
 - `diataxis` chooses the kind of a documentation page, writes and tests it, and improves existing documentation. It works outside the wiki too, such as on the README.
