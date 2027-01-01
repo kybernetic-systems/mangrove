@@ -9,6 +9,8 @@ export interface Backlink {
 	section: string | undefined;
 	/** True when the link is inside a footnote definition. */
 	footnote: boolean;
+	/** The relation, when the link is a connection. */
+	relation?: string;
 }
 
 /** Lists the links from other pages to a page, in file-name order. */
@@ -23,6 +25,7 @@ export function backlinks(wiki: Wiki, file: string): Backlink[] {
 					line: link.line,
 					section: link.section,
 					footnote: link.footnote,
+					...(link.relation === undefined ? {} : { relation: link.relation }),
 				});
 			}
 		}

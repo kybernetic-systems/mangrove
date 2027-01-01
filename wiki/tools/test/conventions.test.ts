@@ -20,6 +20,22 @@ describe("the wiki's conventions", () => {
 		}
 	});
 
+	it("define the relations for connections without errors", () => {
+		assert.deepEqual(wiki.relationErrors, []);
+		assert.deepEqual(wiki.relations.get("Addresses"), {
+			name: "Addresses",
+			joins: [["concept", "problem"]],
+			ourReading: true,
+		});
+		assert.isFalse(wiki.relations.get("Has been combined with")?.ourReading);
+	});
+
+	it("require connections on concepts and problems", () => {
+		for (const name of ["concept", "problem"]) {
+			assert.deepInclude(wiki.types.get(name), { kind: "description", sections: ["Connections"] });
+		}
+	});
+
 	it("define decisions as records with four sections", () => {
 		assert.deepEqual(wiki.types.get("decision"), {
 			name: "decision",

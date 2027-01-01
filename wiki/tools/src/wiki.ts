@@ -25,6 +25,15 @@ export interface PageType {
 	sections: string[];
 }
 
+/** A relation a connection can use. */
+export interface Relation {
+	name: string;
+	/** The pairs of page types it can join, each from the page it's on to the linked page. */
+	joins: [from: string, to: string][];
+	/** True when a connection can rest on our reading, rather than a cited source. */
+	ourReading: boolean;
+}
+
 export interface Page extends Document {
 	/** File name, such as `index-git.md`. */
 	file: string;
@@ -47,6 +56,10 @@ export interface Wiki {
 	types: Map<string, PageType>;
 	/** Problems found while reading the page-type table. */
 	typeErrors: string[];
+	/** The relations a `## Connections` section may use, by name, from the conventions. */
+	relations: Map<string, Relation>;
+	/** Problems found while reading the relations table. */
+	relationErrors: string[];
 	pages: Map<string, Page>;
 	/** Entries in the pages folder that aren't Markdown files. */
 	strayEntries: string[];
@@ -62,6 +75,7 @@ export function loadWiki(wikiDir: string, repoRoot: string): Wiki {
 	const conventionsPath = join(wikiDir, "CLAUDE.md");
 	const conventions = parseDocument(readFileSync(conventionsPath, "utf8"));
 	const { types, errors } = readTypes(conventions);
+	const { relations, errors: relationErrors } = readRelations(conventions);
 
 	const pages = new Map<string, Page>();
 	const strayEntries: string[] = [];
@@ -95,6 +109,8 @@ export function loadWiki(wikiDir: string, repoRoot: string): Wiki {
 		conventions,
 		types,
 		typeErrors: errors,
+		relations,
+		relationErrors,
 		pages,
 		strayEntries,
 		mediaFiles,
@@ -148,6 +164,64 @@ function readTypes(conventions: Document): { types: Map<string, PageType>; error
 		}
 	}
 	return { types, errors };
+}
+
+/** The first table under a `##` heading of the conventions, or undefined when there's none. */
+function tableUnder(conventions: Document, heading: string): RootContent | undefined {
+	const children = conventions.tree.children;
+	const start = children.findIndex(
+		(node) => node.type === "heading" && node.depth === 2 && toString(node) === heading,
+	);
+	if (start === -1) return undefined;
+	for (let i = start + 1; i < children.length; i++) {
+		const node = children[i]!;
+		if (node.type === "heading" && node.depth <= 2) return undefined;
+		if (node.type === "table") return node;
+	}
+	return undefined;
+}
+
+/**
+ * Reads the relations from the table under the `## Connections` heading: the name, the pairs of
+ * page types it joins, such as `concept → problem`, and whether it can rest on our reading.
+ */
+function readRelations(conventions: Document): {
+	relations: Map<string, Relation>;
+	errors: string[];
+} {
+	const relations = new Map<string, Relation>();
+	const errors: string[] = [];
+	const table = tableUnder(conventions, "Connections");
+	if (table?.type !== "table") return { relations, errors };
+	for (const row of table.children.slice(1)) {
+		const [nameCell, joinsCell, readingCell] = row.children;
+		const name = nameCell === undefined ? "" : toString(nameCell).trim();
+		const reading = readingCell === undefined ? "" : toString(readingCell).trim();
+		const line = row.position?.start.line ?? 0;
+		const joins: [string, string][] = [];
+		let badPair = false;
+		for (const code of inlineCodes(joinsCell)) {
+			const match = /^([a-z]+) → ([a-z]+)$/.exec(code);
+			if (match === null) badPair = true;
+			else joins.push([match[1]!, match[2]!]);
+		}
+		if (!/^[A-Z][a-z]*(?: [a-z]+)*$/.test(name)) {
+			errors.push(
+				`line ${line}: relation "${name}" must be words in sentence case, such as "Builds on"`,
+			);
+		} else if (relations.has(name)) {
+			errors.push(`line ${line}: relation "${name}" is listed twice`);
+		} else if (badPair || joins.length === 0) {
+			errors.push(
+				`line ${line}: relation "${name}" needs the pairs of page types it joins, in code, such as \`concept → problem\``,
+			);
+		} else if (reading !== "Allowed" && reading !== "No") {
+			errors.push(`line ${line}: relation "${name}" says "Allowed" or "No" for our reading`);
+		} else {
+			relations.set(name, { name, joins, ourReading: reading === "Allowed" });
+		}
+	}
+	return { relations, errors };
 }
 
 function inlineCodes(cell: TableCell | undefined): string[] {

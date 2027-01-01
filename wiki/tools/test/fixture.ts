@@ -17,7 +17,16 @@ export const CONVENTIONS = `# Wiki conventions
 | \`index\` | description | Lists pages. | |
 | \`decision\` | record | A decision. | \`Decision\` |
 | \`concept\` | description | Explains a concept. | |
+| \`problem\` | description | An open problem. | |
 | \`paper\` | source | A paper. | |
+
+## Connections
+
+| Relation | Joins | Our reading | Use it when |
+|---|---|---|---|
+| Builds on | \`concept → concept\` | Allowed | It starts from the other. |
+| Addresses | \`concept → problem\` | Allowed | It solves the other. |
+| Has been combined with | \`concept → concept\` | No | Someone combined them. |
 `;
 
 /** A page with front matter, a title and a lead paragraph. */

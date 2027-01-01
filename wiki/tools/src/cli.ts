@@ -62,7 +62,11 @@ switch (command) {
 			process.exit(2);
 		}
 		for (const link of backlinks(wiki, file)) {
-			const where = link.footnote ? "footnote" : link.section;
+			const where = link.footnote
+				? "footnote"
+				: link.relation === undefined
+					? link.section
+					: `${link.section}: ${link.relation}`;
 			const section = where === undefined ? "" : `  (${where})`;
 			console.log(`${link.from}:${link.line}${section}`);
 		}

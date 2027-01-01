@@ -16,6 +16,17 @@ export function repositoryRoot(directory: string): string | undefined {
 	return git(directory, ["rev-parse", "--show-toplevel"])?.trim();
 }
 
+/**
+ * Returns where the origin remote lives on the web, as host and path without a scheme, such as
+ * `github.com/owner/repo`, or undefined when there's no origin.
+ */
+export function originLocation(repoRoot: string): string | undefined {
+	const url = git(repoRoot, ["remote", "get-url", "origin"])?.trim();
+	if (url === undefined || url === "") return undefined;
+	const match = /^(?:[a-z+]+:\/\/)?(?:[^@/]+@)?([^/:]+)[:/](.+?)(?:\.git)?\/?$/i.exec(url);
+	return match === null ? undefined : `${match[1]}/${match[2]}`.toLowerCase();
+}
+
 export function refExists(repoRoot: string, ref: string): boolean {
 	return git(repoRoot, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]) !== undefined;
 }

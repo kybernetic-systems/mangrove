@@ -1,7 +1,7 @@
 import { describe, it, assert } from "vite-plus/test";
 
 import type { Issue } from "../src/lint.ts";
-import { Fixture, index, page, summary, validFiles } from "./fixture.ts";
+import { CONVENTIONS, Fixture, index, page, summary, validFiles } from "./fixture.ts";
 
 const ALPHA = "wiki/pages/concept-alpha.md";
 const ROOT = "wiki/pages/index.md";
@@ -264,6 +264,259 @@ describe("lint", () => {
 				find(issues, "footnote", ALPHA).map((issue) => issue.severity),
 				["error", "error", "warning"],
 			);
+		});
+	});
+
+	describe("connections", () => {
+		const BETA = "wiki/pages/concept-beta.md";
+		const GAMMA = "wiki/pages/problem-gamma.md";
+		const CITE = "[^a]\n\n[^a]: [Site](https://example.com), read 2027-01-01.";
+		const withConnections = (items: string, file = BETA): Record<string, string> => ({
+			[TOPICS]: index("Topics", undefined, [
+				"- [Alpha](concept-alpha.md) — The first concept",
+				"- [Beta](concept-beta.md) — The second concept",
+				"- [Gamma](problem-gamma.md) — The problem",
+			]),
+			[BETA]: page("The second concept", "Beta", "## Details\n\nText.\n"),
+			[GAMMA]: page("The problem", "Gamma", "## Details\n\nText.\n"),
+			[file]: page(
+				file === GAMMA ? "The problem" : "The second concept",
+				file === GAMMA ? "Gamma" : "Beta",
+				`## Connections\n\n${items}\n`,
+			),
+		});
+
+		it("accepts cited connections, and connections labelled as our reading", () => {
+			const issues = lintWith(
+				withConnections(
+					[
+						"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]",
+						"- **Addresses** [Gamma](problem-gamma.md): Our reading: it solves it.",
+						"",
+						"[^a]: [Site](https://example.com), read 2027-01-01.",
+					].join("\n"),
+				),
+			);
+			assert.deepEqual(summary(issues), []);
+		});
+
+		it("accepts a section with no connections yet", () => {
+			assert.deepEqual(summary(lintWith(withConnections("_None yet._"))), []);
+		});
+
+		it("reports a connection whose why is neither cited nor labelled as our reading", () => {
+			const issues = lintWith(
+				withConnections("- **Builds on** [Alpha](concept-alpha.md): it starts there."),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /cites a source in a footnote/);
+		});
+
+		it("reports a relation the conventions don't list", () => {
+			const issues = lintWith(
+				withConnections(`- **Inspired** [Alpha](concept-alpha.md): it was inspired by it.${CITE}`),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /"Inspired" isn't a relation/);
+		});
+
+		it("reports a relation to a page of a type it doesn't go to", () => {
+			const issues = lintWith(
+				withConnections(`- **Addresses** [Alpha](concept-alpha.md): it solves it.${CITE}`),
+			);
+			assert.match(
+				find(issues, "connections", BETA)[0]!.message,
+				/"Addresses" joins concept → problem, not concept → concept/,
+			);
+		});
+
+		it("reports a relation from a page of a type it doesn't go from", () => {
+			const issues = lintWith(
+				withConnections(
+					`- **Builds on** [Alpha](concept-alpha.md): it starts there.${CITE}`,
+					GAMMA,
+				),
+			);
+			assert.match(
+				find(issues, "connections", GAMMA)[0]!.message,
+				/"Builds on" joins concept → concept, not problem → concept/,
+			);
+		});
+
+		it("reports a page that connects to itself", () => {
+			const issues = lintWith(
+				withConnections(`- **Builds on** [Beta](concept-beta.md): it starts here.${CITE}`),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /can't connect to itself/);
+		});
+
+		it("reports connections that don't follow the shape", () => {
+			const issues = lintWith(
+				withConnections(
+					[
+						"- Builds on [Alpha](concept-alpha.md): no bold.",
+						"- **Builds on** Alpha: no link.",
+						"- **Builds on** [Alpha](concept-alpha.md)",
+						"- **Builds on** [Alpha](concept-alpha.md): ",
+					].join("\n"),
+				),
+			);
+			const found = find(issues, "connections", BETA);
+			assert.equal(found.length, 4);
+			assert.match(found[0]!.message, /a connection is/);
+		});
+
+		it("reports a connection to something other than a wiki page", () => {
+			const issues = lintWith(
+				withConnections(`- **Builds on** [Site](https://example.com): it's outside.${CITE}`),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /isn't a wiki page/);
+		});
+
+		it("checks lists only in the Connections section", () => {
+			const issues = lintWith({
+				[ALPHA]: page("The first concept", "Alpha", "## Details\n\n- **Anything** goes here.\n"),
+			});
+			assert.deepEqual(summary(issues), []);
+		});
+
+		it("reports relations in the conventions that aren't in sentence case", () => {
+			using fixture = new Fixture({
+				...validFiles(),
+				"wiki/CLAUDE.md": CONVENTIONS.replace("| Addresses |", "| ADDRESSES |"),
+			});
+			const issues = fixture.lint();
+			assert.match(find(issues, "connections", "wiki/CLAUDE.md")[0]!.message, /sentence case/);
+		});
+
+		it("reports relations in the conventions without the pairs of types they join", () => {
+			using fixture = new Fixture({
+				...validFiles(),
+				"wiki/CLAUDE.md": CONVENTIONS.replace("`concept → problem`", "concept to problem"),
+			});
+			const issues = fixture.lint();
+			assert.match(
+				find(issues, "connections", "wiki/CLAUDE.md")[0]!.message,
+				/pairs of page types/,
+			);
+		});
+
+		it("reports our reading on a relation that needs a cited source", () => {
+			const issues = lintWith(
+				withConnections(
+					"- **Has been combined with** [Alpha](concept-alpha.md): Our reading: maybe.",
+				),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /needs a cited source/);
+		});
+
+		it("reports a connection cited only to concept and problem pages", () => {
+			const issues = lintWith(
+				withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: [Gamma](problem-gamma.md)",
+				),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /cites no source/);
+		});
+
+		it("reports a connection whose footnote has no link", () => {
+			const issues = lintWith(
+				withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: A talk.",
+				),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /cites no source/);
+		});
+
+		it("accepts a connection cited to a source page", () => {
+			const issues = lintWith({
+				...withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: [Paper](paper-one.md), p. 2.",
+				),
+				[TOPICS]: index("Topics", undefined, [
+					"- [Alpha](concept-alpha.md) — The first concept",
+					"- [Beta](concept-beta.md) — The second concept",
+					"- [Gamma](problem-gamma.md) — The problem",
+					"- [One](paper-one.md) — A paper",
+				]),
+				"wiki/pages/paper-one.md": page("A paper", "One", "", "url: https://example.com\n"),
+			});
+			assert.deepEqual(summary(issues), []);
+		});
+
+		it("reports a connection cited only to a same-page anchor or the conventions", () => {
+			const issues = lintWith(
+				withConnections(
+					[
+						"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]",
+						"- **Addresses** [Gamma](problem-gamma.md): it solves it.[^b]",
+						"",
+						"[^a]: [Above](#connections)",
+						"[^b]: [Conventions](../CLAUDE.md)",
+					].join("\n"),
+				),
+			);
+			assert.equal(find(issues, "connections", BETA).length, 2);
+		});
+
+		it("reports a connection cited only to the project's own issue", () => {
+			using fixture = new Fixture({
+				...validFiles(),
+				...withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: [Issue](https://github.com/example/project/issues/1)",
+				),
+			});
+			fixture.git("remote", "add", "origin", "git@github.com:Example/project.git");
+			assert.match(find(fixture.lint(), "connections", BETA)[0]!.message, /cites no source/);
+		});
+
+		it("reports a connection written as a paragraph", () => {
+			const issues = lintWith(withConnections("Builds on [Alpha](concept-alpha.md)."));
+			assert.match(find(issues, "connections", BETA)[0]!.message, /as a list item/);
+		});
+
+		it("reports a locator that is only a word such as section", () => {
+			const issues = lintWith({
+				...withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: [Paper](paper-one.md), the section on merging.",
+				),
+				[TOPICS]: index("Topics", undefined, [
+					"- [Alpha](concept-alpha.md) — The first concept",
+					"- [Beta](concept-beta.md) — The second concept",
+					"- [Gamma](problem-gamma.md) — The problem",
+					"- [One](paper-one.md) — A paper",
+				]),
+				"wiki/pages/paper-one.md": page("A paper", "One", "", "url: https://example.com\n"),
+			});
+			assert.match(find(issues, "connections", BETA)[0]!.message, /without a page or section/);
+		});
+
+		it("reports a publication cited without a page or section", () => {
+			const issues = lintWith({
+				...withConnections(
+					"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]\n\n[^a]: [Paper](paper-one.md)",
+				),
+				[TOPICS]: index("Topics", undefined, [
+					"- [Alpha](concept-alpha.md) — The first concept",
+					"- [Beta](concept-beta.md) — The second concept",
+					"- [Gamma](problem-gamma.md) — The problem",
+					"- [One](paper-one.md) — A paper",
+				]),
+				"wiki/pages/paper-one.md": page("A paper", "One", "", "url: https://example.com\n"),
+			});
+			assert.match(find(issues, "connections", BETA)[0]!.message, /without a page or section/);
+		});
+
+		it("reports a connection with a nested list", () => {
+			const issues = lintWith(
+				withConnections(
+					[
+						"- **Builds on** [Alpha](concept-alpha.md): it starts there.[^a]",
+						"  - **Builds on** [Alpha](concept-alpha.md): nested.",
+						"",
+						"[^a]: [Site](https://example.com), read 2027-01-01.",
+					].join("\n"),
+				),
+			);
+			assert.match(find(issues, "connections", BETA)[0]!.message, /one list item/);
 		});
 	});
 

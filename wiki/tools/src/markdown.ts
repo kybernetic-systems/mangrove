@@ -23,6 +23,8 @@ export interface Link {
 	section: string | undefined;
 	/** True when the link is inside a footnote definition. */
 	footnote: boolean;
+	/** The relation of a connection, when the link is a connection in a `## Connections` section. */
+	relation?: string;
 }
 
 export interface Document {
@@ -80,6 +82,7 @@ export function parseDocument(text: string): Document {
 	const slugger = new GithubSlugger();
 	let section: string | undefined;
 	let footnote = false;
+	const relations = connectionRelations(tree);
 
 	const visit = (node: Nodes): void => {
 		const line = node.position?.start.line ?? 0;
@@ -93,7 +96,17 @@ export function parseDocument(text: string): Document {
 			}
 			case "link":
 			case "definition":
-				document.links.push({ url: node.url, line, image: false, alt: "", section, footnote });
+				document.links.push({
+					url: node.url,
+					line,
+					image: false,
+					alt: "",
+					section,
+					footnote,
+					...(node.type === "link" && relations.has(node)
+						? { relation: relations.get(node)! }
+						: {}),
+				});
 				break;
 			case "image":
 				document.links.push({
@@ -128,6 +141,36 @@ export function parseDocument(text: string): Document {
 	visit(tree);
 
 	return document;
+}
+
+/**
+ * Finds the connections: in a `## Connections` section, each top-level list item that starts with
+ * a relation in bold, a space and a link. Maps each connection's link to its relation.
+ */
+export function connectionRelations(tree: Root): Map<Nodes, string> {
+	const relations = new Map<Nodes, string>();
+	let inConnections = false;
+	for (const node of tree.children) {
+		if (node.type === "heading" && node.depth <= 2) {
+			inConnections = node.depth === 2 && toString(node) === "Connections";
+			continue;
+		}
+		if (!inConnections || node.type !== "list") continue;
+		for (const item of node.children) {
+			const paragraph = item.children[0];
+			if (paragraph?.type !== "paragraph") continue;
+			const [relation, space, link] = paragraph.children;
+			if (
+				relation?.type === "strong" &&
+				space?.type === "text" &&
+				space.value === " " &&
+				link?.type === "link"
+			) {
+				relations.set(link, toString(relation));
+			}
+		}
+	}
+	return relations;
 }
 
 /** True when a URL has a scheme, such as `https:` or `mailto:`, or is protocol-relative. */

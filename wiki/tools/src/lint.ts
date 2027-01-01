@@ -1,9 +1,17 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
+import type { Nodes } from "mdast";
 import { toString } from "mdast-util-to-string";
 
-import { changedFiles, lastChanged, listFiles, refExists, showFile } from "./git.ts";
+import {
+	changedFiles,
+	lastChanged,
+	listFiles,
+	originLocation,
+	refExists,
+	showFile,
+} from "./git.ts";
 import type { Document, Link } from "./markdown.ts";
 import { isExternal, parseDocument, splitUrl } from "./markdown.ts";
 import type { Page, Wiki } from "./wiki.ts";
@@ -46,10 +54,14 @@ export function lint(wiki: Wiki, options: LintOptions = {}): Issue[] {
 		issues.push({ severity, rule, file, ...(line === undefined ? {} : { line }), message });
 	};
 	const conventionsFile = relative(wiki.repoRoot, wiki.conventionsPath);
+	const project = originLocation(wiki.repoRoot);
 	const pagesFolder = relative(wiki.repoRoot, wiki.pagesDir);
 	const mediaFolder = relative(wiki.repoRoot, wiki.mediaDir);
 
 	for (const error of wiki.typeErrors) report("error", "types", conventionsFile, undefined, error);
+	for (const error of wiki.relationErrors) {
+		report("error", "connections", conventionsFile, undefined, error);
+	}
 	for (const entry of wiki.strayEntries) {
 		report(
 			"error",
@@ -167,6 +179,14 @@ export function lint(wiki: Wiki, options: LintOptions = {}): Issue[] {
 
 		checkFrontmatter(page, report);
 		checkStructure(page, report);
+		checkConnections(
+			page,
+			wiki,
+			conventionsFile,
+			project,
+			(link) => pageTarget(page, link),
+			report,
+		);
 
 		// Footnotes.
 		const defined = new Set(page.footnoteDefinitions.map((definition) => definition.id));
@@ -532,6 +552,163 @@ function checkStructure(page: Page, report: Report): void {
 				after.position?.start.line,
 				"footnote definitions belong at the end of the page",
 			);
+		}
+	}
+}
+
+const CONNECTION_SHAPE = '"- **Relation** [Page](page.md): why, with a footnote"';
+
+/**
+ * Checks each item of a page's `## Connections` section: a listed relation that joins this page's
+ * type to the linked page's, a link to another wiki page, and why, cited or labelled as ours.
+ */
+function checkConnections(
+	page: Page,
+	wiki: Wiki,
+	conventionsFile: string,
+	project: string | undefined,
+	pageTarget: (link: Link) => string | undefined,
+	report: Report,
+): void {
+	const error = (line: number | undefined, message: string): void =>
+		report("error", "connections", page.displayPath, line, message);
+	const typeOf = (url: string): string | undefined => {
+		const target = pageTarget({
+			url,
+			line: 0,
+			image: false,
+			alt: "",
+			section: undefined,
+			footnote: true,
+		});
+		return target === undefined ? undefined : wiki.pages.get(target)?.typeName;
+	};
+	const definitions = new Map<string, Nodes>();
+	for (const node of page.tree.children) {
+		if (node.type === "footnoteDefinition") definitions.set(node.identifier, node);
+	}
+
+	let inConnections = false;
+	for (const node of page.tree.children) {
+		if (node.type === "heading" && node.depth <= 2) {
+			inConnections = node.depth === 2 && toString(node) === "Connections";
+			continue;
+		}
+		if (!inConnections || node.type === "footnoteDefinition") continue;
+		if (node.type !== "list") {
+			if (toString(node).trim() !== "None yet.") {
+				error(
+					node.position?.start.line,
+					"write each connection as a list item, or _None yet._ when there are none",
+				);
+			}
+			continue;
+		}
+		for (const item of node.children) {
+			const line = item.position?.start.line;
+			const paragraph = item.children[0];
+			const children = paragraph?.type === "paragraph" ? paragraph.children : [];
+			const [relation, space, link, reason] = children;
+			if (
+				item.children.length !== 1 ||
+				relation?.type !== "strong" ||
+				space?.type !== "text" ||
+				space.value !== " " ||
+				link?.type !== "link" ||
+				reason === undefined ||
+				!/^: \S/.test(toString(reason))
+			) {
+				error(line, `a connection is one list item, ${CONNECTION_SHAPE}`);
+				continue;
+			}
+
+			const name = toString(relation);
+			const definition = wiki.relations.get(name);
+			if (definition === undefined) {
+				error(line, `"${name}" isn't a relation in the Connections table of ${conventionsFile}`);
+			}
+
+			const footnotes = children.flatMap((child) =>
+				child.type === "footnoteReference" ? [child.identifier] : [],
+			);
+			const ours = toString(reason).startsWith(": Our reading:");
+			if (footnotes.length === 0 && !ours) {
+				error(
+					line,
+					'a connection\'s why cites a source in a footnote, or starts with "Our reading:"',
+				);
+			} else if (ours && definition?.ourReading === false) {
+				error(line, `"${name}" needs a cited source, not our reading`);
+			}
+			for (const id of footnotes) {
+				const urls: string[] = [];
+				const collect = (child: Nodes): void => {
+					if (child.type === "link") urls.push(child.url);
+					if ("children" in child) for (const grandchild of child.children) collect(grandchild);
+				};
+				const footnote = definitions.get(id);
+				if (footnote !== undefined) collect(footnote);
+				// A source is published work outside the project, or an experiment: a link to a
+				// publication page, a web page other than a page of a wiki or the project's own
+				// repository, such as its issues, or a file in experiments/.
+				const experiments = join(wiki.repoRoot, "experiments") + sep;
+				const isSource = (url: string): boolean => {
+					if (isExternal(url)) {
+						const location = url.replace(/^[a-z+]+:\/\/(?:www\.)?/i, "").toLowerCase();
+						const internal =
+							project !== undefined && (location === project || location.startsWith(`${project}/`));
+						return !internal && !/\/wiki\/pages\//.test(url);
+					}
+					const { path } = splitUrl(url);
+					if (path === "") return false;
+					if (resolve(dirname(page.path), path).startsWith(experiments)) return true;
+					const type = typeOf(url);
+					return type !== undefined && wiki.types.get(type)?.kind === Kind.source;
+				};
+				if (footnote !== undefined && !urls.some(isSource)) {
+					error(
+						line,
+						`footnote [^${id}] cites no source; cite the publication, web page or experiment that states the connection`,
+					);
+				}
+				const citesPublication = urls.some((url) => {
+					const type = typeOf(url);
+					return type !== undefined && wiki.types.get(type)?.kind === Kind.source;
+				});
+				const locator =
+					/(?:\bpp?\.|§|\b(?:[Ss]ections?|[Cc]hapters?|[Tt]ables?|[Ff]igures?|[Ff]ig\.|[Pp]arts?)\s)\s*(?:\d|[IVXL]+\b|[A-Z]\b)/;
+				if (footnote !== undefined && citesPublication && !locator.test(toString(footnote))) {
+					error(line, `footnote [^${id}] cites a publication without a page or section`);
+				}
+			}
+
+			const target = pageTarget({
+				url: link.url,
+				line: line ?? 0,
+				image: false,
+				alt: "",
+				section: "Connections",
+				footnote: false,
+			});
+			if (target === undefined) {
+				error(line, `${link.url} isn't a wiki page`);
+				continue;
+			}
+			if (target === page.file) {
+				error(line, "a page can't connect to itself");
+				continue;
+			}
+			const from = page.typeName;
+			const to = wiki.pages.get(target)?.typeName;
+			if (
+				definition !== undefined &&
+				from !== undefined &&
+				to !== undefined &&
+				!definition.joins.some(([a, b]) => a === from && b === to)
+			) {
+				const pairs = definition.joins.map(([a, b]) => `${a} → ${b}`).join(", ");
+				error(line, `"${name}" joins ${pairs}, not ${from} → ${to}`);
+			}
 		}
 	}
 }
