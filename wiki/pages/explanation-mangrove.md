@@ -54,7 +54,7 @@ Phones, laptops and desktops are all equal: none of them comes first.[^agreed] P
 
 ## Open source and money
 
-The product itself will always be free and open source.[^why] The GPL is being considered, but no licence has been chosen, and no issue covers the choice yet.[^agreed]
+The product itself will always be free and open source.[^why] Its code is licensed under the GNU Affero General Public License, version 3 or later, and its wiki under CC BY-SA 4.0, both held by Kybernetic Systems Private Limited.[^code-license][^wiki-license]
 
 Mangrove can still make money, from paid services such as organizing a company's business on Mangrove, maintaining its infrastructure, and setting up and maintaining systems.[^why][^agreed] Donations, training, education and certification are other sources.[^agreed]
 
@@ -81,3 +81,7 @@ Each copy's data lives in SQLite, and Mangrove records patches in a layer of its
 [^security]: [Make owners responsible for their information's security](decision-owners-secure-their-information.md)
 
 [^db]: [Build Mangrove's database on SQLite](decision-build-on-sqlite.md)
+
+[^code-license]: [License the code under the AGPL, version 3 or later](decision-license-the-code-under-the-agpl.md)
+
+[^wiki-license]: [License the wiki under CC BY-SA 4.0](decision-license-the-wiki-under-cc-by-sa.md)

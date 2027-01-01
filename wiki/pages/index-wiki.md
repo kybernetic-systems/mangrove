@@ -1,5 +1,5 @@
 ---
-description: How this wiki is organised, the framework it follows, and where research goes
+description: How this wiki is organised, the framework it follows, where research goes, and its license
 ---
 
 # The wiki
@@ -17,3 +17,7 @@ Pages about the wiki itself: how it's organised, and why. The conventions for wr
 
 - [Organize knowledge as a graph of concepts and problems](decision-organize-knowledge-as-a-graph.md) — Ideas and open problems get pages of their own, joined by named connections, to help synthesis
 - [Publish research in the public wiki](decision-publish-research-in-the-wiki.md) — Research, including unpublished ideas, is kept in the public wiki, not in a private place
+
+### The license
+
+- [License the wiki under CC BY-SA 4.0](decision-license-the-wiki-under-cc-by-sa.md) — The wiki's pages and the project's own media are licensed under CC BY-SA 4.0

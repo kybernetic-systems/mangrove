@@ -1,6 +1,7 @@
 [package]
 name = "mangrove"
 version = "0.1.0"
+license = "AGPL-3.0-or-later"
 description = "A local-first app for groups to build shared tools"
 edition = "2024"
 

@@ -9,7 +9,8 @@ Every change to the wiki goes through a reviewed pull request, like code. The li
 - `wiki/pages/` holds every page, in one flat folder.
 - `wiki/media/` holds images and other media, in one flat folder. Media files are named after their content, so several pages can use them.
 - `wiki/tools/` holds the lint and backlinks tool.
-- `wiki/sources/` holds copies of sources to read, such as papers someone downloaded for the agents, named after their authors and title, such as `chengzheng-sun-undo-any-operation-at-any-time-in-group-editors.pdf`. Git ignores it: the repository is public, and committing a paper would redistribute it. Before adding a paper, check that its licence or the publisher's terms allow giving it to AI tools to read. A source's publication page keeps what we took from it, with page numbers, and its `url` says where to find it.
+- `wiki/LICENSE` is the license of the wiki's pages and the project's own media, CC BY-SA 4.0. The rest of the repository, including `wiki/tools/` and this file, is under the AGPL, as the decisions in [Licensing](pages/index-licensing.md) record.
+- `wiki/sources/` holds copies of sources to read, such as papers someone downloaded for the agents, named after their authors and title, such as `chengzheng-sun-undo-any-operation-at-any-time-in-group-editors.pdf`. Git ignores it: the repository is public, and committing a paper would redistribute it. Before adding a paper, check that its license or the publisher's terms allow giving it to AI tools to read. A source's publication page keeps what we took from it, with page numbers, and its `url` says where to find it.
 
 ## Page names
 

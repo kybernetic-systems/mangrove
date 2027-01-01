@@ -24,7 +24,7 @@ What Mangrove's database could be built on, and how each option meets Mangrove's
 | Runs inside the app on every platform | Expected: built for Android, untried on iOS                 | Not documented                                                          | Depends on what it's built on |
 | An open, documented format            | Yes, for the data; the patch log's format is ours to design | Not documented for other readers                                        | To be designed                |
 | Independent of any company            | Yes                                                         | Sends usage metrics to DoltHub unless turned off                        | Yes                           |
-| Compatible with the GPL               | Public domain                                               | Apache 2.0: with GPLv3, not GPLv2                                       | Ours                          |
+| Compatible with the GPL, version 3    | Public domain                                               | Apache 2.0: with GPLv3, not GPLv2                                       | Ours                          |
 | What we'd build                       | The patch log, schema patches, dependencies, access, sync   | A way to run it everywhere, or a server                                 | Everything                    |
 
 ## SQLite with a patch layer of our own
@@ -110,7 +110,7 @@ Dolt is a SQL database with version control, written in Go.[^dolt-arch]
 - **Choosing commits:** a clone can be shallow, but there's no documented way to clone some tables only. Commits can be cherry-picked and reverted.[^dolt-faq][^dolt-procs]
 - **History and access:** the log and diffs are system tables.[^dolt-tables] Grants work on databases and tables, not columns, and version control functions aren't checked against them yet.[^dolt-access] Whether table grants limit who can read the log and diffs isn't documented.
 - **Independence:** Dolt sends anonymous usage metrics to DoltHub unless they're turned off.[^dolt-faq] Remotes can be directories, Git servers, cloud storage or SSH, so DoltHub isn't required.[^dolt-remotes]
-- **Licence:** Apache 2.0.[^dolt-license] Apache 2.0 code can be included in GPLv3 projects, but the FSF has never considered it compatible with GPLv2.[^apache-gpl]
+- **Licence:** Apache 2.0.[^dolt-license] Apache 2.0 code can be included in GPLv3 projects, but the FSF has never considered it compatible with GPLv2.[^apache-gpl] Mangrove's code is under the AGPL, version 3, which lets it be combined with code under the GPL, version 3.[^agpl-13]
 - **Maturity:** actively maintained, with several releases in the month before it was read, the latest being 2.9.1.[^dolt-releases]
 
 ## A database of our own
@@ -233,3 +233,5 @@ A database of our own would fit patch theory exactly, but everything would have 
 [^libsql]: [libSQL](https://github.com/tursodatabase/libsql) and its [user guide](https://github.com/tursodatabase/libsql/blob/main/docs/USER_GUIDE.md), read 2026-12-25; its licence and last change from GitHub's API on 2026-12-26.
 
 [^terminus]: [TerminusDB explanation](https://terminusdb.com/docs/terminusdb-explanation/) and [TerminusDB on GitHub](https://github.com/terminusdb/terminusdb), read 2026-12-25; its licence and latest release from GitHub's API on 2026-12-26.
+
+[^agpl-13]: [GNU Affero General Public License, version 3](../../LICENSE), section 13.

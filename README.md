@@ -17,3 +17,14 @@ The commands for installing, checking, testing and running the app are in the De
 The [wiki](wiki/pages/index.md) records what we decided and why, what we researched, and how things work. Its conventions are in [`wiki/CLAUDE.md`](wiki/CLAUDE.md).
 
 Work is tracked on the Mangrove project board, following the [Definition of Workflow](wiki/pages/reference-definition-of-workflow.md).
+
+## License
+
+Copyright (C) 2026-2027 Kybernetic Systems Private Limited.
+
+- **The code,** which is everything in this repository except the wiki's pages and the project's own media, is licensed under the [GNU Affero General Public License](LICENSE), version 3 or any later version.
+- **The wiki's pages** in `wiki/pages/`, and the media in `wiki/media/` that the project made, are licensed under [Creative Commons Attribution-ShareAlike 4.0](wiki/LICENSE). Media from outside the project keep the licenses their captions give.
+- **What you make with Mangrove is yours.** The license covers Mangrove itself, not the systems, data and templates people make with it, unless they copy parts of Mangrove, such as a template Mangrove ships.
+- **Contributions** are licensed under the license of the part of the repository they change.
+
+The reasons are in the wiki's [licensing decisions](wiki/pages/index-licensing.md).
