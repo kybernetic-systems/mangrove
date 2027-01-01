@@ -33,6 +33,10 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 - [A Categorical Theory of Patches](publication-categorical-theory-of-patches.md) — Mimram and Di Giusto's paper on merging patches into files that can hold conflicts
 - [Coordination Avoidance in Database Systems](publication-coordination-avoidance.md) — Bailis and others' paper on which database invariants survive merging divergent copies
 
+### Trust and access
+
+- [How Mangrove decides whom to trust](explanation-distributed-trust.md) — How each copy chooses whose patches to accept, with no copy in charge
+
 ### The database
 
 - [Database options](reference-database-options.md) — How SQLite, Dolt, a database of our own and three other candidates meet Mangrove's needs
