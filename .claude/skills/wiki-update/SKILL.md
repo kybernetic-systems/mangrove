@@ -28,7 +28,7 @@ Record this in the project's wiki:
    - A `# Title`, then a lead paragraph that answers the page's main question first.
    - The sections its type requires. For documentation, write and test it as the `diataxis` skill describes for its kind.
    - Citations: on description and source pages, every claim gets a footnote citing a wiki page, a source page, a repository file, an issue, a pull request, a commit, or a web page with the date you read it. If a fact comes from a paper, book or other external source without a source page, create one.
-   - Records link to their context, such as the issue, the pull request, or the research behind them. Their front matter has the `date` of the decision and the names of its `deciders`; ask the user for either when the conversation doesn't say.
+   - Records link to their context, such as the issue, the pull request, or the research behind them. Their front matter has the `date` you write the record, changed to the day of any later change to its text until it merges, and the names of its `deciders`; ask the user for the deciders when the conversation doesn't say.
    - Media go in `wiki/media/`, named after their content, with alt text. Media from outside the project need a license that allows copying, and a credit under every image, as `wiki/CLAUDE.md` describes.
    - An optional, short `## See also` list of related pages the body doesn't already link to.
 4. **When superseding a record**, set `supersedes` on the new record, and add `superseded_by` to the old record's front matter as its one change. The new record replaces the old one in full: restate in its Decision section whatever of the old decision still holds, and say in its Context what changed.

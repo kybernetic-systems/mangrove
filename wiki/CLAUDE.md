@@ -146,12 +146,12 @@ aliases:
 - `description` (required): a short description of the page, in 100 characters or fewer. Index entries repeat it word for word.
 - `aliases` (optional): other names and abbreviations people might search for.
 - For record kinds only:
-  - `date` (required): the day the decision was made, as `YYYY-MM-DD`.
+  - `date` (required): the day the record was written, as `YYYY-MM-DD`. Until it merges, change it to the day of any change to its text.
   - `deciders` (required): a list of the names of the people who made it.
   - `supersedes` (optional): the file name of the record this one replaces.
   - `superseded_by` (optional): the file name of the record that replaces this one.
 
-  Git can't supply the date or the deciders: a record is often written after the decision, and committed by someone other than the people who made it.
+  Git can't supply the date or the deciders: review rewrites a branch's commits, so their dates don't show when a record's text last changed, and a record is often committed by someone other than the people who decided.
 
 - For source kinds only:
   - `url` (required): where to find the source, such as a DOI link.
