@@ -15,6 +15,8 @@ Two people with the same authority revoke each other concurrently. If each revoc
 
 Where a team shares one policy with several people allowed to change it, two of them can remove each other while offline. The copies must end with the same team, or the team splits without anyone choosing to. Our reading: without a trusted order, a revocation made after seeing the other can't be told from one made concurrently, since the one revoked can claim not to have seen it. It also arises without a team too, wherever a copy applies rules from two people who can each revoke the other: a copy that follows two people's policies, a cycle of linked rules, or one person's devices, when a thief with one device revokes the others.
 
+Mangrove's answer among grants in one tree: a grant can be revoked only from at or above its parent, as [Order authority by a tree of grants](decision-order-authority-by-a-tree-of-grants.md) decides. The case remains across followed policies and among one person's devices.
+
 ## What a solution must do
 
 - Give one outcome on every copy that applies the same rule, such as every copy that follows one team's policy, within its scope.

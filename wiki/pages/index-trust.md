@@ -4,7 +4,7 @@ description: "Whose changes peers accept with no central copy: the reference, co
 
 # Trust without a central copy
 
-This index lists the research on how peers decide whose changes to accept without a central copy: the model Mangrove agreed, the reference that compares systems, the problems it found open, the concepts drawn from the sources, and the sources themselves.
+This index lists the research on how peers decide whose changes to accept without a central copy: the model Mangrove agreed, the reference that compares systems, the problems it found open, the concepts drawn from the sources, and the sources themselves. The decisions Mangrove made on trust are listed with the explanation in [The product](index-product.md).
 
 ## Indexes
 

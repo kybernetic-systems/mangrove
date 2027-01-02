@@ -14,6 +14,8 @@ A change usually depends on earlier ones. When a peer trusts the author of a cha
 
 The agreed example states this problem. Alice trusts Bob and distrusts Charlie, and Bob builds on Charlie's patch. Alice may reject Bob's patch too, because she distrusts Charlie, or accept Charlie's patch, because she trusts Bob, and both are valid policies.[^explanation] Patches that depend on others can't be applied without them, so the choice decides which of Bob's work Alice can have.
 
+Mangrove's answer: by default a patch counts only if what it depends on counts, and a copy can choose to accept what a trusted author builds on, or an endorsed patch, as [Count a patch through its author's grants](decision-count-patches-through-grants.md) decides.
+
 ## What a solution must do
 
 - Let a policy choose between rejecting the dependent change and accepting what it builds on, as the agreed example requires.

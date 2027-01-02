@@ -16,6 +16,8 @@ Mangrove's copies have no trusted clock, and a patch names the patches it depend
 
 Our reading: the sources assume each change names everything its author had seen. A Mangrove patch that edits a row nobody else touched names nothing recent, so under dependencies alone nearly every patch looks concurrent with a given revocation, and back-dating is the normal case rather than an attack. A revocation can only reach concurrent patches usefully if patches also record what their author had seen, separately from what they depend on, or if the revocation names instead which of the revoked person's patches keep counting, so that nothing else of theirs counts whatever it claims.
 
+Mangrove's answer: a revocation names what keeps counting, so a back-dated patch counts only if the revocation names it, as [Name what a revocation keeps](decision-name-what-a-revocation-keeps.md) decides.
+
 ## What a solution must do
 
 - Keep a revoked person from making new changes count, whatever they claim to follow.

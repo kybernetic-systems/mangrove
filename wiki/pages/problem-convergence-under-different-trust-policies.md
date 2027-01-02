@@ -15,6 +15,8 @@ Replicated data types promise that copies which have received the same changes r
 
 Each copy chooses whom it trusts, and its policy decides which patches it accepts.[^explanation] Alice and Bob can hold the same patches and see different data, and that's intended. But Mangrove still has to say what holds between such copies: whether two copies with the same policy agree, what a patch means on a copy that rejected the patches it builds on, and how two copies can tell whether they differ by policy or by what they've received.
 
+Mangrove's answer: each copy computes what it accepts from the patches it stores and its effective policy, so copies with the same policy and patches agree, as [Compute the accepted set from stored patches](decision-compute-the-accepted-set-from-stored-patches.md) decides; what copies with different policies share is still open.
+
 ## What a solution must do
 
 - State what converges: the set of patches held, the state under one policy, or both.

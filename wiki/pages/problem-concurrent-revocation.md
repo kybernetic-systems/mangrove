@@ -14,6 +14,8 @@ When someone's authority is revoked, some of their changes may be concurrent wit
 
 Copies exchange patches with no server to order them, so a patch and a revocation of its author's trust can reach different copies in different orders. If the patch counted wherever it arrived first, the revoked person could keep changing data by sending patches that claim to be concurrent, which is [back-dating](problem-back-dating.md).
 
+Mangrove's answer: a patch concurrent with a revocation stops counting unless the revocation names it, as [Name what a revocation keeps](decision-name-what-a-revocation-keeps.md) decides.
+
 ## What a solution must do
 
 - Give every copy that applies the same policy the same answer, whatever order the two arrive in.

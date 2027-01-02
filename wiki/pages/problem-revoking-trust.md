@@ -13,7 +13,7 @@ When a peer stops trusting someone, it has to decide what becomes of that person
 
 ## Why it matters for Mangrove
 
-In Mangrove each copy chooses whom it trusts, and trust can change. The explanation leaves open what happens to patches already accepted from someone a copy stops trusting.[^explanation] Patches depend on earlier patches, so the answer decides whether revoking one person can unravel other people's work.
+In Mangrove each copy chooses whom it trusts, and trust can change. Mangrove recomputes what each copy accepts when trust changes, and a revocation names what keeps counting, by a default that depends on its reason; the questions those decisions leave are below.[^explanation][^d-keeps] Patches depend on earlier patches, so the answer decides whether revoking one person can unravel other people's work.
 
 ## What a solution must do
 
@@ -45,7 +45,7 @@ _None yet._
 
 ## Still open
 
-- Which behaviour Mangrove's copies should offer: forward-only, retroactive or per-policy. Settled by a decision record after the reference on trust.
+- Which reason a revocation defaults to when its issuer gives none, and whether a copy may choose forward-only revocation instead. [Order authority by a tree of grants](decision-order-authority-by-a-tree-of-grants.md) ties what a revocation keeps to its reason, and leaves the default open. Settled by a decision that adds to it.
 
 ## Not yet read
 
@@ -102,3 +102,5 @@ _None yet._
 [^rivest-ack]: [Can We Eliminate Certificate Revocation Lists?](publication-can-we-eliminate-certificate-revocation-lists.md), "Acknowledgments".
 
 [^rivest-rest]: [Can We Eliminate Certificate Revocation Lists?](publication-can-we-eliminate-certificate-revocation-lists.md), Sections 3, 4 and 7.
+
+[^d-keeps]: [Name what a revocation keeps](decision-name-what-a-revocation-keeps.md)

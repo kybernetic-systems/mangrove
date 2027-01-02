@@ -88,10 +88,10 @@ We read it on 2027-01-02, as text converted from its PDF. Each page prints two n
 
 Research on trust for changes, in [#70](https://github.com/kybernetic-systems/mangrove/issues/70), uses it for:
 
-- **Storage:** it charges a cost to store what untrusted writers send, which [Storage and execution authorization](concept-storage-and-execution-authorization.md) and the still-open question on floods in [Trust in peer-to-peer systems](reference-trust-in-peer-to-peer-systems.md) need. Our reading: a Mangrove copy could ask for work only from keys its policy doesn't cover, before it stores and relays their patches. Its policy would still decide what counts.
+- **Storage:** it charges a cost to store what untrusted writers send, which [Storage and execution authorization](concept-storage-and-execution-authorization.md) and the still-open question on floods in [Trust in peer-to-peer systems](reference-trust-in-peer-to-peer-systems.md) need. Our reading: a Mangrove copy could ask for work only from keys its policy doesn't cover, before it stores and relays their patches. Its policy would still decide what counts, as [Compute the accepted set from stored patches](decision-compute-the-accepted-set-from-stored-patches.md) records.
 - **Costs for each writer:** the cost function takes the issuer's key, and the hybrid charges unknown participants more.
 - **Back-dating:** a back-dated update looks like one from an honest node that was partitioned, which [Back-dating](problem-back-dating.md) collects.
-- **Endorsements:** its warning about farmed reputation and nodes that endorse each other bears on the endorsements that [Trust in peer-to-peer systems](reference-trust-in-peer-to-peer-systems.md) recommends.
+- **Endorsements:** its warning about farmed reputation and nodes that endorse each other bears on [Count a patch through its author's grants](decision-count-patches-through-grants.md).
 - **Convergence:** its difficulty converges only under one shared rule, which bears on [Convergence under different trust policies](problem-convergence-under-different-trust-policies.md).
 - **Earlier work:** it builds on [Making CRDTs Byzantine Fault Tolerant](publication-making-crdts-byzantine-fault-tolerant.md), and says [Byzantine Eventual Consistency](publication-byzantine-eventual-consistency.md) covers "applications inherently immune to Sybil attacks".[^p5-related]
 
