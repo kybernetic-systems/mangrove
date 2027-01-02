@@ -141,11 +141,11 @@ A copy can also resolve a conflict before integrating the patches, rather than k
 
 ## Patches split by scope
 
-[#70](https://github.com/kybernetic-systems/mangrove/issues/70) asks whether a patch can be split into parts by scope, so that a peer receives only what it may read. Its proposal is a signed Merkle root over a patch's parts, with salted hashes for the parts a peer can't see. What the models imply, as our inference:
+[#92](https://github.com/kybernetic-systems/mangrove/issues/92) asks whether a patch can be split into parts by scope, so that a peer receives only what it may read. Its proposal, first made in [#70](https://github.com/kybernetic-systems/mangrove/issues/70), is a signed Merkle root over a patch's parts, with salted hashes for the parts a peer can't see. What the models imply, as our inference:
 
 - **Darcs:** a named patch is already a list of primitive patches,[^darcs-model] so a split would be along the primitive patches. Each primitive patch's line numbers depend on the patches before it, though, so a part could be hard to apply without the others.[^darcs-model][^darcs-commuting]
 - **Pijul:** content is identified by a change's hash and a position in it, not by the content.[^pijul-theory] If the hash were the Merkle root, a peer could identify the parts it holds, and refer to the others, without seeing them.
-- **The table model:** each operation concerns one row, cell, column or table, and mostly depends on patches in the same scope. Two kinds of dependency cross scopes: one a foreign key adds, from a child row to its parent's insert, and one where an update that moves a row into a peer's view needs the row's insert, which the peer never received. Both are open problems for #70.
+- **The table model:** each operation concerns one row, cell, column or table, and mostly depends on patches in the same scope. Two kinds of dependency cross scopes: one a foreign key adds, from a child row to its parent's insert, and one where an update that moves a row into a peer's view needs the row's insert, which the peer never received. Both are open problems for #92.
 
 ## Still open
 

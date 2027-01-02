@@ -18,7 +18,7 @@ Every transaction is invertible, including a `DELETE`: each patch stores the old
 
 ## Copies and history
 
-Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes.[^agreed] So a deleted row's values stay readable in the history, in the patches that inserted and deleted it, until those patches are pruned.[^inverting] Each person can also keep snapshots of their copy, and prune the patches before a snapshot, if and when their policy says.[^snapshots]
+Anyone with read access can see the history, as anyone who clones a git repository can read its log. They can do whatever they like with their own copy, and each person decides which patches their copy includes,[^agreed] as [How Mangrove decides whom to trust](explanation-distributed-trust.md) explains. So a deleted row's values stay readable in the history, in the patches that inserted and deleted it, until those patches are pruned.[^inverting] Each person can also keep snapshots of their copy, and prune the patches before a snapshot, if and when their policy says.[^snapshots]
 
 When you give someone access, you choose a policy for integrating their patches into your copy, such as by hand or automatically.[^agreed] Which policy should be the default, and whether it depends on the person's role, is researched in [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 
