@@ -40,9 +40,16 @@ Someone who isn't allowed to read some information never receives it, so peers c
 
 ## Still open
 
-- How a peer's policy is expressed, whether patches carry endorsements, how trust is delegated, what revoking trust does, and what policy a new copy starts with: [#70](https://github.com/kybernetic-systems/mangrove/issues/70) researches these.
+- How a peer's policy is expressed, whether patches carry endorsements, how trust is delegated, what revoking trust does, and what policy a new copy starts with: [Trust in peer-to-peer systems](reference-trust-in-peer-to-peer-systems.md) compares how other systems answer, and recommends a design for Aadit to decide on.
 - Which policy integrates a trusted person's patches, by hand or automatically, and its default: [#65](https://github.com/kybernetic-systems/mangrove/issues/65).
 - How identities are created, rotated and revoked: [#66](https://github.com/kybernetic-systems/mangrove/issues/66).
+
+## See also
+
+- [Local trust policy](concept-local-trust-policy.md)
+- [Convergence under different trust policies](problem-convergence-under-different-trust-policies.md)
+- [Changes built on distrusted changes](problem-changes-built-on-distrusted-changes.md)
+- [Revoking trust](problem-revoking-trust.md)
 
 [^agreed]: [#70](https://github.com/kybernetic-systems/mangrove/issues/70), "What was agreed".
 

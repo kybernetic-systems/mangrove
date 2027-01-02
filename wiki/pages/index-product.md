@@ -9,6 +9,7 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 ## Indexes
 
 - [Inverting patches](index-inverting-patches.md) — How patches could be inverted, and the research on undo and keeping old values behind it
+- [Trust without a central copy](index-trust.md) — Whose changes peers accept with no central copy: the reference, concepts, problems and sources
 
 ## Pages
 
@@ -36,6 +37,7 @@ Pages about Mangrove itself: what it is and who it's for, how it records changes
 ### Trust and access
 
 - [How Mangrove decides whom to trust](explanation-distributed-trust.md) — How each copy chooses whose patches to accept, with no copy in charge
+- [Trust in peer-to-peer systems](reference-trust-in-peer-to-peer-systems.md) — How the systems in 51 sources decide whose changes to accept, and what it means for Mangrove
 
 ### The database
 
